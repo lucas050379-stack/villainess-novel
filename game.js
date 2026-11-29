@@ -7,7 +7,7 @@ const DEBUG = location.search.includes("debug");
 const KEY = NS + "-save";
 const SEEN_KEY = NS + "-endings";
 const NUM = "①②③④⑤";
-const BEAT = "abcd";
+const BEAT = "abcde";
 
 const steps = [];
 STORY.forEach((c, ci) => {
@@ -64,7 +64,7 @@ const ENDINGS = {
 // 원작에서 죽거나 멀어지는 사람을 바꿨으면, 실패 엔딩이 아닐 때 끝에 한 줄씩 붙는다
 const EXTRAS = [
   [(p) => p["7-10b"] === 0, "그 이름을 들은 대부는 못마땅한 얼굴로, 그러나 끝까지 승강장을 떠나지 않는다."],
-  [(p) => p["5-20b"] === 1 || p["5-20c"] === 0, "시리우스가 아이들을 오토바이에 태워 주겠다고 했다가 드라코니아에게 혼나고 있다."],
+  [(p) => p["5-20c"] === 1 || p["5-20d"] === 0, "시리우스가 아이들을 오토바이에 태워 주겠다고 했다가 드라코니아에게 혼나고 있다."],
   [(p) => p["7-07b"] === 0, "도비는 오늘도 포터 가의 부엌에서, 아무도 시키지 않은 양말을 뜨고 있다."],
   [(p) => p["7-06a"] === 2, "헤르미온느가 드라코니아에게 팔짱을 끼고 수다를 떤다. 론은 아직도 그 광경이 낯설다."],
   [(p) => p["7-09a"] === 0, "지니가 드라코니아의 막내를 번쩍 안아 올린다. \"이모라고 불러!\""],
@@ -731,7 +731,7 @@ function gameInScene(ev, bi, beat) {
       app.classList.remove("playing");
       area.remove();
       choose(ev, bi, ok ? 0 : 1);
-    }, beat.game.prompt); // 장면 설명: 피하기 장애물 그림을 고를 때 씀
+    }, beat.game.prompt, beat.game); // 장면 설명: 피하기 장애물 그림 · 결투 상대(foe · lvl)
   });
   const skip = button("건너뛰기 (실패로 처리)", () => { area.remove(); choose(ev, bi, 1); });
   skip.classList.add("skip");

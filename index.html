@@ -113,6 +113,35 @@
   .mg-red { background: #c0503f !important; }
   .mg-snitch { position: absolute; width: 12px; height: 12px; border-radius: 50%; background: var(--gold); transform: translate(-50%, -50%);
     box-shadow: 0 0 10px var(--gold); }
+  /* 결투: 왼쪽 상대 · 오른쪽 드라코니아 · 위 체력 · 상대 지팡이 빛 · 맞부딪침 막대 */
+  .mg-duel { position: relative; height: 330px; border: 1px solid var(--line); border-radius: 8px; overflow: hidden;
+    background: radial-gradient(ellipse at 50% 120%, #2a3a30, #0b110e 70%); }
+  .mg-duel .d-foe, .mg-duel .d-me { position: absolute; bottom: 0; height: 88%; max-width: 40%; object-fit: contain; object-position: bottom; filter: drop-shadow(0 4px 10px #000); }
+  .mg-duel .d-foe { left: 2%; }
+  .mg-duel .d-me { right: 2%; }
+  .mg-duel .hurt { animation: d-hurt .45s; }
+  @keyframes d-hurt { 0%, 100% { transform: none; } 20% { transform: translateX(-10px); filter: drop-shadow(0 0 16px #e0503c) brightness(1.5); } 50% { transform: translateX(8px); } 75% { transform: translateX(-4px); } }
+  .d-hp { position: absolute; top: 8px; width: 40%; font-size: 13px; color: var(--silver); z-index: 2; }
+  .d-hp.foe { left: 10px; } .d-hp.me { right: 10px; text-align: right; }
+  .d-hp i { display: block; height: 8px; margin-top: 3px; border-radius: 4px; background: #5fbf8a; box-shadow: 0 0 0 1px var(--line); transition: width .3s; }
+  .d-hp.foe i { background: #c0503f; }
+  .d-hp.me i { margin-left: auto; }
+  .d-tell { position: absolute; left: 24%; top: 26%; width: 38px; height: 38px; margin-left: -19px; border-radius: 50%; z-index: 2;
+    display: grid; place-items: center; font-weight: 700; color: #fff; background: var(--c); box-shadow: 0 0 22px 6px var(--c); opacity: 0; transition: opacity .15s; }
+  .d-tell.on { opacity: 1; }
+  .d-msg { position: absolute; left: 0; right: 0; top: 46%; text-align: center; font-size: 17px; color: var(--gold); text-shadow: 0 2px 6px #000; z-index: 3; }
+  .mg-duel .d-clash { position: absolute; left: 25%; right: 25%; bottom: 14px; display: none; z-index: 3; background: rgba(11, 17, 14, .9); }
+  .mg-duel .d-clash.on { display: block; }
+  .mg .d-bolt { position: absolute; top: 40%; width: 110px; height: 110px; margin: -55px 0 0 -55px; z-index: 2; pointer-events: none; }
+  .mg .d-shield { position: absolute; top: 22%; width: 130px; height: 130px; z-index: 2; opacity: .85; animation: d-pop .7s forwards; pointer-events: none; }
+  .d-shield.me { right: 22%; } .d-shield.foe { left: 22%; }
+  @keyframes d-pop { 0% { transform: scale(.4); opacity: 0; } 25% { transform: scale(1); opacity: .9; } 100% { opacity: 0; } }
+  .mg .d-wand { position: absolute; top: 40%; width: 70px; height: 70px; z-index: 2; animation: d-wand .9s ease-out forwards; pointer-events: none; }
+  .d-wand.foe { left: 18%; } .d-wand.me { right: 18%; }
+  @keyframes d-wand { to { transform: translateY(-140px) rotate(720deg); opacity: 0; } }
+  .d-pad { margin-top: 4px; }
+  body:has(.mg-duel) #stage .slot { opacity: 0; } /* 결투 중엔 무대 인물을 숨김(결투 창 안에 같은 인물이 있음) */
+  .d-btn { flex: 1; max-width: 180px; border-left: 4px solid var(--c); }
 
   /* 대사 · 메뉴 · 기록 */
   .who { display: block; font-size: 14px; font-weight: 700; color: var(--gold); margin-bottom: 2px; letter-spacing: .04em; }

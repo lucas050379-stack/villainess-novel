@@ -9,9 +9,9 @@ ROOT = Path(__file__).resolve().parent.parent
 PLAN = ROOT / "docs" / "plan.md"
 OUT = ROOT / "story.js"
 NUM = "①②③④⑤"
-BEAT = "abcd"
+BEAT = "abcde"
 GAUGES = ["의심", "호감", "헤르미온느", "지니", "초", "볼드모트"]
-GAMES = ["타이밍", "피하기", "순서", "주문", "마법약", "스니치"]
+GAMES = ["타이밍", "피하기", "순서", "주문", "마법약", "스니치", "결투"]
 # 대사 줄 `이름: "…"` 의 이름. 여기 없는 이름으로 대사를 쓰면 빌드가 멈춤(오타 잡기)
 SPEAKERS = set("드라코니아 해리 론 헤르미온느 지니 네빌 루나 프레드 조지 퍼시 아버지 어머니 대부 덤블도어 맥고나걸 해그리드 크래브 고일 판지 플린트 루핀 시리우스 그분 이모 도비 크룸 엄브릿지 리타 슬러그혼 퀴렐 필치 무디 트릴로니 올리밴더 모자 록하트 머틀 퍼지 아서 몰리 세드릭 초 크리처 루시우스 나시사 스네이프 톰 후치 그레이백 아라고그 버크 플리트윅 스프라우트 우드 앤젤리나 라벤더 파르바티 블레이즈 노트 마리에타 킹즐리 통스 빌 플뢰르 찰리 그롭 버논 마지 카카로프 막심 크라우치 페티그루 레귤러스 아리아나 그린그래스 아스토리아 다프네 자비니 리 올리버 해너 어니 콜린 데니스 거미 말킨 피브스 피렌체 로넌 베인 위즐리부인".split())
 SPEECH = re.compile(r"^([^\s:\[\]\"]{1,8}(?:\([^)\s]{1,4}\))?): (.+)$")
@@ -96,8 +96,12 @@ def parse():
         elif ev is None:
             chap["intro"].append(speech({"t": line}, n))
         elif line.startswith("@게임 "):
+            duel = re.match(r"결투:([^:]+):([1-4]) (.+)$", line[4:])  # 상대 이름에 띄어쓰기가 있을 수 있음
+            if duel:
+                opening()["game"] = {"kind": "결투", "prompt": duel[3], "foe": duel[1], "lvl": int(duel[2])}
+                continue
             kind, _, prompt = line[4:].partition(" ")
-            assert kind in GAMES, f"plan.md:{n} 모르는 미니게임 {kind}"
+            assert kind in GAMES and kind != "결투", f"plan.md:{n} 모르는 미니게임(결투는 결투:상대:난이도 설명) {kind}"
             opening()["game"] = {"kind": kind, "prompt": prompt}
         elif line.startswith("- "):
             m = CHOICE.match(line)
@@ -125,7 +129,7 @@ def parse():
     keys = {}
     for c in chapters:
         for e in c["events"]:
-            assert len(e["beats"]) <= 4, f"{e['id']}: 장면이 4개를 넘음"
+            assert len(e["beats"]) <= 5, f"{e['id']}: 장면이 5개를 넘음"
             assert not e["jealous"] or len(e["beats"]) == 1, f"{e['id']}: 질투 사건은 장면 하나만"
             for bi, b in enumerate(e["beats"]):
                 keys[e["id"] + BEAT[bi]] = len(b["choices"])

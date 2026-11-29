@@ -265,5 +265,13 @@ const Stage = (() => {
       S.bgm(grade === "실패" ? "sad" : "ending");
     },
     view(url) { show(cg, url); document.body.classList.toggle("cg-on", !!url); },
+    // 지금 장면 기준(어린 판 · 옷 포함) 인물 그림 주소 — 결투 화면이 씀
+    portrait(who, face) {
+      const keep = faces[who];
+      faces[who] = face;
+      const n = sprite(who);
+      if (keep) faces[who] = keep; else delete faces[who];
+      return n ? src("char", n) : "";
+    },
   };
 })();

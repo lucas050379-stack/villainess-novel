@@ -90,7 +90,7 @@ if __name__ == "__main__":
     (DST / "props").mkdir(parents=True, exist_ok=True)
     man["props"] = []
     for p in pngs("props"):
-        key = "green" if p.stem in ("stun_spell", "potion_purple", "potion_red") else "magenta"  # gen_props.py 와 같게
+        key = "green" if p.stem in ("stun_spell", "potion_purple", "potion_red", "disarm_spell") else "magenta"  # gen_props.py 와 같게
         im = clean_sprite(p, key)
         im = im.crop(im.getbbox())
         im.thumbnail((256, 256))

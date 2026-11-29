@@ -379,5 +379,193 @@ const MINIGAMES = (() => {
     return () => finish(false);
   }
 
-  return { "타이밍": timing, "피하기": dodge, "순서": sequence, "주문": spell, "마법약": potion, "스니치": snitch };
+  // 결투(11-29): 상대 지팡이 빛(공격 빨강 · 방어 파랑 · 무장해제 금색, 안 보이면 ?)을 읽고 A S D(1 2 3 · 버튼)로 고름.
+  // 공격 > 무장해제 > 방어 > 공격. 같은 주문끼리면 맞부딪침 — 스페이스 타이밍. game = {foe, lvl(1~4)}
+  // 왼쪽 = 상대, 오른쪽 = 드라코니아(무대 배치와 같게)
+  const MOVES = { atk: ["공격", "스투페파이", "#e0503c"], def: ["방어", "프로테고", "#7fb6ff"], dis: ["무장해제", "엑스펠리아르무스", "#e8b84a"] };
+  const ORDER = ["atk", "def", "dis"];
+  const WINS = { atk: "dis", dis: "def", def: "atk" }; // 키가 값을 이김
+  function duel(box, done, prompt, game = {}) {
+    const foe = game.foe || "해리", L = Math.max(1, Math.min(4, game.lvl || 2));
+    const dark = foe !== "해리"; // 죽음을 먹는 자 · 그분은 어둠의 저주
+    const ally = foe === "그분"; // 최종 결투: 해리가 곁에 있어 맞부딪침에서 이기면 두 배
+    const MAX_ME = 5, MAX_FOE = 3 + L, READ = 0.95 - 0.15 * L, THINK = 5 - 0.6 * L, ZONE = 24 - 3 * L;
+    const info = mk("div", "mg-info", "A 공격 · S 방어 · D 무장해제 — 공격은 무장해제를, 무장해제는 방어를, 방어는 공격을 이깁니다");
+    const arena = mk("div", "mg-duel");
+    const bar = (cls, name) => { const b = mk("div", "d-hp " + cls); b.append(mk("span", "", name), mk("i")); return b; };
+    const hpFoe = bar("foe", foe), hpMe = bar("me", "드라코니아");
+    const art = (who, face) => (typeof Stage !== "undefined" && Stage.portrait ? Stage.portrait(who, face) : "");
+    const imgFoe = mk("img", "d-foe"), imgMe = mk("img", "d-me");
+    imgFoe.src = art(foe, "angry"); imgMe.src = art("드라코니아", "serious");
+    const tell = mk("div", "d-tell"), msg = mk("div", "d-msg");
+    const track = mk("div", "mg-track d-clash"), zone = mk("div", "mg-zone"), mark = mk("div", "mg-mark");
+    track.append(zone, mark);
+    arena.append(imgFoe, imgMe, hpFoe, hpMe, tell, msg, track);
+    const tbar = mk("div", "mg-timebar"), fill = mk("div", "mg-timefill");
+    tbar.append(fill);
+    const pad = mk("div", "mg-pad d-pad");
+    const btns = ORDER.map((k, i) => {
+      const b = mk("button", "d-btn", `${"ASD"[i]} ${MOVES[k][0]}`);
+      b.style.setProperty("--c", MOVES[k][2]);
+      b.onclick = () => pick(k);
+      pad.append(b);
+      return b;
+    });
+    box.append(info, arena, tbar, pad);
+    let me = MAX_ME, hp = MAX_FOE, round = 0, intent = "atk", lastMine = null, phase = "", left = 0, pos = 0, dir = 1, zoneAt = 0, last = 0, raf = 0, over = false;
+    let timers = [];
+    const later = (fn, ms) => timers.push(setTimeout(fn, ms));
+    const sfx = (k) => { try { Stage.sound.play(k); } catch (e) {} };
+    const drawHp = () => {
+      hpFoe.querySelector("i").style.width = (hp / MAX_FOE) * 100 + "%";
+      hpMe.querySelector("i").style.width = (me / MAX_ME) * 100 + "%";
+    };
+    // 주문 그림이 시전자 → 대상으로 날아감. 그림 방향: disarm 오른쪽 · dark 왼쪽 · stun 아래
+    const TURN = { stun_spell: [90, -90], disarm_spell: ["flip", ""], dark_spell: ["", "flip"] }; // [내 것(←), 상대 것(→)]
+    const bolt = (fromMe, name) => {
+      const n = pic(mk("div", "d-bolt"), name);
+      const t = TURN[name][fromMe ? 0 : 1];
+      n.style.transform = t === "flip" ? "scaleX(-1)" : t ? `rotate(${t}deg)` : "";
+      arena.append(n);
+      const [a, b] = fromMe ? ["72%", "22%"] : ["22%", "72%"];
+      n.animate([{ left: a, opacity: 0.6 }, { left: b, opacity: 1 }], { duration: 380, easing: "ease-in", fill: "forwards" });
+      later(() => n.remove(), 520);
+      sfx("spell");
+    };
+    const shield = (onMe) => {
+      const n = pic(mk("div", "d-shield " + (onMe ? "me" : "foe")), "shield");
+      arena.append(n);
+      later(() => n.remove(), 700);
+    };
+    const hurt = (onMe, n = 1) => {
+      if (onMe) me = Math.max(0, me - n); else hp = Math.max(0, hp - n);
+      const img = onMe ? imgMe : imgFoe;
+      img.classList.remove("hurt"); void img.offsetWidth; img.classList.add("hurt");
+      sfx("hit");
+      drawHp();
+    };
+    const say = (t) => { msg.textContent = t; };
+    // 상대의 주문: 가끔 내 지난 주문을 이기는 쪽을 고름(같은 버릇을 벌줌)
+    const foeMove = () => lastMine && Math.random() < 0.15 + 0.1 * L
+      ? ORDER.find((k) => WINS[k] === lastMine) : ORDER[Math.floor(Math.random() * 3)];
+    const castOf = (fromMe, k) => (k === "atk" ? (fromMe || !dark ? "stun_spell" : "dark_spell") : "disarm_spell");
+
+    const next = () => {
+      if (hp <= 0 || me <= 0 || round >= 14) return finish(hp <= 0 || (me > 0 && hp / MAX_FOE < me / MAX_ME));
+      round++;
+      intent = foeMove();
+      const seen = Math.random() < READ;
+      tell.textContent = seen ? "" : "?";
+      tell.style.setProperty("--c", seen ? MOVES[intent][2] : "#8a6fb0");
+      tell.classList.add("on");
+      say(`${round}합 — 상대 지팡이 빛을 읽으세요`);
+      track.classList.remove("on");
+      btns.forEach((b) => (b.disabled = false));
+      left = THINK;
+      phase = "pick";
+    };
+    const pick = (mine) => {
+      if (phase !== "pick" || over) return;
+      phase = "show";
+      lastMine = mine;
+      btns.forEach((b) => (b.disabled = true));
+      tell.classList.remove("on");
+      const foeName = dark && intent === "atk" ? "어둠의 저주" : MOVES[intent][1];
+      if (!mine) { // 시간 초과
+        say(`망설였다! 상대의 ${foeName}`);
+        if (intent !== "def") { bolt(false, castOf(false, intent)); later(() => hurt(true), 380); }
+        return later(next, 1100);
+      }
+      say(`${MOVES[mine][1]}! ↔ ${foeName}!`);
+      if (mine === intent) {
+        if (mine === "def") { shield(true); shield(false); say("둘 다 방패를 세운다"); return later(next, 1000); }
+        bolt(true, castOf(true, mine)); bolt(false, castOf(false, intent));
+        return later(clash, 420);
+      }
+      const win = WINS[mine] === intent;
+      const [atkMe, k] = win ? [true, mine] : [false, intent];
+      // 방어가 이기면 상대 주문을 튕겨 냄: 날아온 쪽으로 되돌아감
+      if (k === "def") {
+        bolt(!atkMe, castOf(!atkMe, atkMe ? intent : mine));
+        shield(atkMe);
+        later(() => { bolt(atkMe, castOf(atkMe, atkMe ? intent : mine)); }, 300);
+        later(() => { hurt(!atkMe); say(atkMe ? "프로테고 — 주문을 튕겨 냈다!" : "막혔다 — 주문이 되튕겨 온다!"); }, 680);
+        return later(next, 1500);
+      }
+      bolt(atkMe, castOf(atkMe, k));
+      if ((atkMe ? intent : mine) === "def") shield(!atkMe);
+      later(() => {
+        hurt(!atkMe);
+        if (k === "dis") { const w = pic(mk("div", "d-wand " + (atkMe ? "foe" : "me")), "wand_spin"); arena.append(w); later(() => w.remove(), 900); }
+        say(win ? "명중!" : "맞았다!");
+      }, 380);
+      later(next, 1300);
+    };
+    // 같은 주문이 맞부딪침: 움직이는 표시를 목표 칸에서 스페이스(또는 클릭)
+    const clash = () => {
+      phase = "clash";
+      zoneAt = 15 + Math.random() * (70 - ZONE);
+      zone.style.left = zoneAt + "%"; zone.style.width = ZONE + "%";
+      pos = 0; dir = 1; left = 2.4;
+      track.classList.add("on");
+      say(ally ? "주문이 맞부딪친다 — 해리와 함께, 스페이스!" : "주문이 맞부딪친다 — 스페이스!");
+    };
+    const push = () => {
+      if (phase !== "clash") return;
+      phase = "show";
+      const hit = pos >= zoneAt && pos <= zoneAt + ZONE;
+      track.classList.add(hit ? "mg-hit" : "mg-miss");
+      later(() => track.classList.remove("on", "mg-hit", "mg-miss"), 500);
+      hurt(!hit, hit && ally ? 2 : 1);
+      say(hit ? (ally ? "두 사람의 주문이 하나로 — 밀어낸다!" : "밀어냈다!") : "밀렸다!");
+      later(next, 1100);
+    };
+    const tick = (t) => {
+      const dt = last ? Math.min(0.05, (t - last) / 1000) : 0;
+      last = t;
+      if (phase === "pick") {
+        left -= dt;
+        if (left <= 0) pick(null);
+      }
+      if (phase === "clash") {
+        pos += dir * (70 + 18 * L) * dt;
+        if (pos > 100) { pos = 100; dir = -1; }
+        if (pos < 0) { pos = 0; dir = 1; }
+        mark.style.left = pos + "%";
+        left -= dt;
+        if (left <= 0) push();
+      }
+      fill.style.width = (phase === "pick" ? left / THINK : phase === "clash" ? left / 2.4 : 0) * 100 + "%";
+      if (!over) raf = requestAnimationFrame(tick);
+    };
+    const key = (e) => {
+      const k = (e.key || "").toLowerCase();
+      const i = "asd".indexOf(k) >= 0 ? "asd".indexOf(k) : "123".indexOf(k);
+      if (i >= 0 && k) { e.preventDefault(); return pick(ORDER[i]); }
+      if (e.code === "Space" || e.key === "Enter") { e.preventDefault(); push(); }
+    };
+    const finish = (ok, quiet) => {
+      if (over) return;
+      over = true;
+      phase = "";
+      cancelAnimationFrame(raf);
+      removeEventListener("keydown", key);
+      btns.forEach((b) => (b.disabled = true));
+      timers.forEach(clearTimeout);
+      timers = [];
+      if (quiet) return; // 화면을 떠나며 멈춤: 결과를 넘기지 않음
+      say(ok ? "이겼다!" : "졌다……");
+      later(() => done(ok), 700);
+    };
+    track.onclick = push;
+    addEventListener("keydown", key);
+    drawHp();
+    btns.forEach((b) => (b.disabled = true));
+    say("지팡이를 든다");
+    later(next, 700);
+    raf = requestAnimationFrame(tick);
+    return () => finish(false, true);
+  }
+
+  return { "타이밍": timing, "피하기": dodge, "순서": sequence, "주문": spell, "마법약": potion, "스니치": snitch, "결투": duel };
 })();
