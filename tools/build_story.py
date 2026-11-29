@@ -13,7 +13,7 @@ BEAT = "abcde"
 GAUGES = ["의심", "호감", "헤르미온느", "지니", "초", "볼드모트"]
 GAMES = ["타이밍", "피하기", "순서", "주문", "마법약", "스니치", "결투"]
 # 대사 줄 `이름: "…"` 의 이름. 여기 없는 이름으로 대사를 쓰면 빌드가 멈춤(오타 잡기)
-SPEAKERS = set("드라코니아 해리 론 헤르미온느 지니 네빌 루나 프레드 조지 퍼시 아버지 어머니 대부 덤블도어 맥고나걸 해그리드 크래브 고일 판지 플린트 루핀 시리우스 그분 이모 도비 크룸 엄브릿지 리타 슬러그혼 퀴렐 필치 무디 트릴로니 올리밴더 모자 록하트 머틀 퍼지 아서 몰리 세드릭 초 크리처 루시우스 나시사 스네이프 톰 후치 그레이백 아라고그 버크 플리트윅 스프라우트 우드 앤젤리나 라벤더 파르바티 블레이즈 노트 마리에타 킹즐리 통스 빌 플뢰르 찰리 그롭 버논 마지 카카로프 막심 크라우치 페티그루 레귤러스 아리아나 그린그래스 아스토리아 다프네 자비니 리 올리버 해너 어니 콜린 데니스 거미 말킨 피브스 피렌체 로넌 베인 위즐리부인".split())
+SPEAKERS = set("드라코니아 해리 론 헤르미온느 지니 네빌 루나 프레드 조지 퍼시 아버지 어머니 대부 덤블도어 맥고나걸 해그리드 크레이브 고일 팬지 플린트 루핀 시리우스 그분 이모 도비 크룸 엄브리지 리타 슬러그혼 퀴렐 필치 무디 트릴로니 올리밴더 모자 록하트 머틀 퍼지 아서 몰리 세드릭 초 크리처 루시우스 나르시사 스네이프 톰 후치 그레이백 아라고그 버크 플리트윅 스프라우트 우드 앤젤리나 라벤더 파르바티 블레이즈 노트 마리에타 킹즐리 통스 빌 플뢰르 찰리 그롭 버논 마지 카카로프 막심 크라우치 페티그루 레귤러스 아리아나 그린그래스 아스토리아 다프네 자비니 리 올리버 해너 어니 콜린 데니스 거미 말킨 피브스 피렌체 로넌 베인 위즐리부인".split())
 SPEECH = re.compile(r"^([^\s:\[\]\"]{1,8}(?:\([^)\s]{1,4}\))?): (.+)$")
 CHOICE = re.compile(rf"^- ([{NUM}]) (★ )?(.+?) — (의심 [+-]?\d+(?: · \S+ [+-]?\d+)*)$")
 COND = re.compile(rf"^\[(\d-\d\d)([{BEAT}]?)([{NUM}]+)\] ?(.*)$")
@@ -22,6 +22,7 @@ JEAL = re.compile(r"\s*\(질투 (헤르미온느|지니|초)\)")  # 그 라이�
 GNAME = "|".join(GAUGES)
 CNEED = re.compile(rf"^\(({GNAME}) (\d+) 이상\)\s*")          # 선택지 앞: 그 값 이상일 때만 보임
 GCOND = re.compile(rf"^\[({GNAME}) (\d+) (이상|미만)\] (.+)$")  # 글 줄: 게이지 조건
+VER = re.compile(r"^\{([123]{1,3})\}\s*")  # 분량: 이 줄이 보이는 판(1 라이트 · 2 미디움 · 3 하드). {23} · {3} · {1} · {12} … 표시 없음 = 세 판 모두
 
 
 def pairs(s, n):
@@ -69,6 +70,15 @@ def parse():
 
     for n, raw in enumerate(PLAN.read_text(encoding="utf-8").splitlines(), 1):
         line = raw.strip()
+        vm = VER.match(line)
+        ver = "".join(sorted(set(vm[1]))) if vm else None
+        if vm:
+            assert not line[vm.end():].startswith(("- ", "@", "### ")), f"plan.md:{n} 분량 표시는 글 줄 · 사건 머리에만(선택지 · 게임 줄엔 안 됨)"
+            line = line[vm.end():]
+        hm = re.match(r"^(#### \d-\d\d )\{([123]{1,3})\}\s*", line)  # 사건 머리: #### 2-31 {3} 제목
+        if hm:
+            ver = "".join(sorted(set(hm[2])))
+            line = hm[1] + line[hm.end():]
         if line.startswith("## "):
             inside = line == "## 사건과 선택지"
             continue
@@ -92,9 +102,11 @@ def parse():
             need, jeal = NEED.search(title), JEAL.search(title)
             ev = {"id": m[1], "title": JEAL.sub("", NEED.sub("", title)), "need": int(need[1]) if need else None,
                   "jealous": jeal[1] if jeal else None, "beats": []}
+            if ver:
+                ev["v"] = ver
             chap["events"].append(ev)
         elif ev is None:
-            chap["intro"].append(speech({"t": line}, n))
+            chap["intro"].append(speech({"t": line, **({"v": ver} if ver else {})}, n))
         elif line.startswith("@게임 "):
             duel = re.match(r"결투:([^:]+):([1-4]) (.+)$", line[4:])  # 상대 이름에 띄어쓰기가 있을 수 있음
             if duel:
@@ -111,6 +123,7 @@ def parse():
             body = CNEED.sub("", body)
             label, *result = re.split(r" → | — ", body, maxsplit=1)
             result = "".join(result).strip()
+            assert not VER.match(result), f"plan.md:{n} 고른 뒤 글의 첫 조각엔 분량 표시를 붙이지 않음"
             mood = {"☁": "sad", "♡": "flutter"}.get(result[:1])
             beat()["choices"].append({"label": label.strip(), "result": result[1:].strip() if mood else result,
                                       "mood": mood,
@@ -118,13 +131,15 @@ def parse():
                                       "need": [need[1], int(need[2])] if need else None})
         elif GCOND.match(line):
             g = GCOND.match(line)
-            opening()["text"].append(speech({"t": g[4], "g": [g[1], int(g[2]), g[3]]}, n))
+            opening()["text"].append(speech({"t": g[4], "g": [g[1], int(g[2]), g[3]], **({"v": ver} if ver else {})}, n))
         else:
             m = COND.match(line)
             if m and not m[4]:  # 조건만 있는 줄 = 장면 조건
+                assert not ver, f"plan.md:{n} 장면 조건 줄엔 분량 표시를 붙이지 않음"
                 opening()["if"] = cond(m)
             else:
-                opening()["text"].append(speech({"t": m[4], "if": cond(m)} if m else {"t": line}, n))
+                item = {"t": m[4], "if": cond(m)} if m else {"t": line}
+                opening()["text"].append(speech({**item, **({"v": ver} if ver else {})}, n))
 
     keys = {}
     for c in chapters:
@@ -138,6 +153,10 @@ def parse():
                     assert len(b["choices"]) == 2, f"{e['id']}{BEAT[bi]}: 미니게임은 성공 · 실패 두 줄"
                 if b["choices"]:
                     assert any(not c["need"] for c in b["choices"]), f"{e['id']}{BEAT[bi]}: 조건 없는 선택지가 하나는 있어야 함"
+                # 사건을 통째로 짧은 판에서 뺄 때: 미니게임 · ★ 이 있으면 안 됨(다른 곳의 참조는 check_data.js 가 봄)
+                assert not (e.get("v") and ("game" in b or any(c["star"] for c in b["choices"]))), f"{e['id']}: 분량 표시를 붙인 사건엔 미니게임 · ★ 이 없어야 함"
+                # 선택 있는 사건은 하드엔 꼭 있고, 짧은 판에 있으면 긴 판에도 있어야 함({3} · {23} 만)
+                assert not (e.get("v") and b["choices"] and e["v"] not in ("3", "23")), f"{e['id']}: 선택 있는 사건의 분량 표시는 {{3}} · {{23}} 만"
     live = set()
     for c in chapters:
         live |= set(c["appear"])

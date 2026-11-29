@@ -68,6 +68,8 @@ if __name__ == "__main__":
     for d in ("bg", "cg", "ending"):
         for p in pngs(d):
             man[d].append(save_wide(p, d, p.stem))
+    # 움직이는 CG(11-29): 시작 장면 <CG>_start → 잠깐 보였다가 CG 로 스르륵(고개 · 팔만 움직이는 정도)
+    man["cgmove"] = [save_wide(p, "cgmove", p.stem) for p in sorted((SRC / "cg" / "_vid").glob("*_start.png"))]
     # 깜빡임: 눈 감은 판에서 '기본 판과 달라진 얼굴 부분'만 남긴 겹침 그림(stage.js 가 잠깐씩 얹음)
     from PIL import ImageFilter
     for base_src, blink_src, name in [(SRC / "draconia_robe.png", SRC / "blink" / "draconia.png", "blink_draconia"),
@@ -96,6 +98,27 @@ if __name__ == "__main__":
         im.thumbnail((256, 256))
         im.save(DST / "props" / f"{p.stem}.webp", quality=90, method=5)
         man["props"].append(p.stem)
+    # 결투 동작 그림(gen_duel.py, 대기 · 공격 · 피격): 캔버스 그대로 둠(동작을 바꿔도 크기 · 발 자리가 같게).
+    # 지팡이 끝 = 머리~허리 높이에서 상대 쪽으로 가장 멀리 나온 점(드라코니아는 왼쪽, 상대는 오른쪽) → ART.wand[이름] = [x, y] 비율
+    (DST / "duel").mkdir(parents=True, exist_ok=True)
+    man["duel"], man["wand"], man["body"] = [], {}, {}
+    for p in pngs("duel"):
+        im = clean_sprite(p, "magenta")
+        a = np.array(im)[..., 3] > 128
+        h, w = a.shape
+        top, bot = int(h * .12), int(h * .62)
+        band = a[top:bot]
+        cols = np.where(band.any(0))[0]
+        x = int(cols.min() if "draconia" in p.stem else cols.max())
+        y = top + int(np.where(band[:, x])[0].mean())
+        im.save(DST / "duel" / f"{p.stem}.webp", quality=88, method=5)
+        man["duel"].append(p.stem)
+        man["wand"][p.stem] = [round(x / w, 3), round(y / h, 3)]
+        # 타격점 = 가슴: 머리(맨 위 6% 띠의 가운데) 바로 아래, 키의 27% 높이. 대기 · 공격 자세에서만 씀
+        rows = np.where(a.any(1))[0]
+        t, bh = int(rows.min()), int(rows.max() - rows.min())
+        hx = float(np.median(np.where(a[t:t + int(bh * .06)].any(0))[0]))
+        man["body"][p.stem] = [round(hx / w, 3), round((t + bh * .27) / h, 3)]
     save_wide(SRC / "title" / "title_bg.png", "title", "title_bg")
     Image.open(SRC / "title" / "logo.png").convert("RGBA").save(DST / "title" / "logo.webp", quality=90, method=5)
     # file:// 에서도 읽히게 JSON 대신 스크립트로(stage.js 가 CHARS 로 표정 · 어린 판이 있는지 봄)

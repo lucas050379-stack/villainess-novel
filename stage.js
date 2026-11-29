@@ -8,7 +8,7 @@ const Stage = (() => {
       <div class="slot left"><img class="ch"><img class="blink"></div>
       <div class="slot right"><img class="ch"><img class="blink"></div>
     </div>
-    <img class="cg"><img class="logo"><canvas class="fx"></canvas><div class="tint"></div>`;
+    <img class="cg"><img class="cg cgx"><img class="logo"><canvas class="fx"></canvas><div class="tint"></div>`;
   document.body.prepend(root);
   // 장면 전환 카드: 무대 · 글 위를 덮음(누르면 바로 걷힘)
   const curtain = document.createElement("div");
@@ -16,7 +16,7 @@ const Stage = (() => {
   curtain.innerHTML = `<div class="c-chap"></div><div class="c-place"></div><div class="c-title"></div>`;
   document.body.append(curtain);
   const q = (s) => root.querySelector(s);
-  const bg = q(".bg"), cg = q(".cg"), logo = q(".logo"), tint = q(".tint"), canvas = q(".fx");
+  const bg = q(".bg"), cg = q(".cg"), cgx = q(".cgx"), logo = q(".logo"), tint = q(".tint"), canvas = q(".fx");
   const L = q(".left"), R = q(".right");
   const CG_SEEN_KEY = NS + "-cg";
   let seen;
@@ -27,7 +27,23 @@ const Stage = (() => {
 
   const src = (dir, name) => `art/${dir}/${name}.webp`;
   const nameOf = (img) => (img.getAttribute("src") || "").replace(/^.*\/|\.webp$/g, "");
+  let moveT = 0, moveAt = null, moveNow = null, cgT0 = 0, waitCg = null;
+  const hits = (t, s) => [].concat(s).some((x) => t.includes(x));
+  // 움직이는 CG: 시작 장면(<CG>_start)을 CG 위에 겹쳐 두었다가 CG_MOVE 의 대사 줄에서 스르륵 바꿈(고개 · 팔만 움직이는 정도).
+  // 거꾸로(rev)는 CG 를 먼저 보여 주고 그 줄에서 시작 장면으로. 앨범(auto)은 대사가 없으니 잠깐 뒤 바로
+  function startMove(name, auto = false) {
+    if (!(ART.cgmove || []).includes(name + "_start")) return;
+    const [text, delay = 0, rev = false] = CG_MOVE[name] || [];
+    const overlay = () => { cgx.style.animationDelay = `-${(performance.now() - cgT0) / 1000}s`; show(cgx, src("cgmove", name + "_start")); cgx.classList.add("kb"); };
+    const swap = () => (rev && !auto ? overlay() : cgx.classList.remove("on"));
+    if (!rev || auto) { cgx.style.transition = "none"; overlay(); void cgx.offsetWidth; cgx.style.transition = ""; }
+    // 바뀌는 도중 다음 줄로 넘기면 끝 장면으로 바로(막지 않음)
+    const go = (ms) => { moveT = setTimeout(swap, ms); moveNow = () => { clearTimeout(moveT); cgx.style.transition = "none"; swap(); void cgx.offsetWidth; cgx.style.transition = ""; moveNow = null; }; };
+    if (auto || !text) go(1200);
+    else moveAt = { text, go: () => go(delay) };
+  }
   function show(img, url) {
+    if (img === cg) { clearTimeout(moveT); moveAt = null; moveNow = null; cgx.classList.remove("on", "kb"); } // CG 가 바뀌면 움직이는 CG 의 시작 장면도 걷음
     if (!url) { img.classList.remove("on"); img.removeAttribute("src"); return; }
     if (img.getAttribute("src") !== url) img.setAttribute("src", url);
     img.classList.add("on");
@@ -75,7 +91,8 @@ const Stage = (() => {
   function resize() { canvas.width = innerWidth; canvas.height = innerHeight; }
   addEventListener("resize", resize); resize();
   function weather() {
-    const m = WEATHER[ctx.beat] || WEATHER[ctx.ev] || WEATHER[nameOf(bg)] || null;
+    const c = cg.classList.contains("on") ? CG_FX[nameOf(cg)] : null; // CG 가 떠 있으면 CG 의 입자가 먼저
+    const m = c || WEATHER[ctx.beat] || WEATHER[ctx.ev] || WEATHER[nameOf(bg)] || null;
     if (m === mode) return;
     mode = m; parts = parts.filter((p) => p.k === "heart");
     if (!raf) tick();
@@ -86,24 +103,35 @@ const Stage = (() => {
     if (k === "rain") return { k, x: r() * W * 1.2, y: -20, vx: -2, vy: 12 + r() * 6, r: 10 + r() * 10, a: .25 + r() * .25 };
     if (k === "candle") return { k, x: r() * W, y: H * (.15 + r() * .5), vx: 0, vy: -.15 - r() * .25, r: 1.5 + r() * 2, a: 0, life: 0 };
     if (k === "dust") return { k, x: r() * W, y: r() * H, vx: .1 + r() * .2, vy: -.05, r: .8 + r() * 1.4, a: 0, life: 0 };
+    if (k === "sparkle") return { k, x: r() * W, y: r() * H, vx: 0, vy: -.1 - r() * .15, r: 1 + r() * 2, a: 0, life: 0, ph: r() * 7 };
+    if (k === "ember") return { k, x: r() * W, y: H + 10, vx: r() * 1.2 - .6, vy: -1 - r() * 2, r: 1 + r() * 2, a: 0, life: 0 };
+    if (k === "confetti" || k === "petal") return { k, x: r() * W, y: -10, vx: r() * 1.4 - .7, vy: .8 + r() * 1.4, r: 3 + r() * 4, a: .9, rot: r() * 7, vr: r() * .2 - .1, c: k === "petal" ? "#f6b8c8" : ["#c8323c", "#e8b83a", "#f4e3b0", "#2f6b45"][r() * 4 | 0] };
     return { k, x, y, vx: (r() - .5) * 3, vy: -1.5 - r() * 2.5, r: 7 + r() * 8, a: 1, life: 0 }; // heart
   }
-  const RATE = { snow: 2, rain: 6, candle: .15, dust: .25 };
+  const RATE = { snow: 2, rain: 6, candle: .15, dust: .25, sparkle: .3, ember: .8, confetti: 1.5, petal: .4 };
+  const FADE = ["candle", "dust", "sparkle", "ember"]; // 천천히 나타났다 사라지는 입자
   function tick() {
     raf = 0;
     if (!g) return;
     const W = canvas.width, H = canvas.height;
     g.clearRect(0, 0, W, H);
     for (let n = RATE[mode] || 0; n > 0; n -= 1) if (n >= 1 || Math.random() < n) parts.push(spawn(mode));
-    parts = parts.filter((p) => p.y < H + 30 && p.y > -40 && p.x > -60 && p.x < W + 60 && (p.k !== "heart" || p.life < 90) && (!["candle", "dust"].includes(p.k) || p.life < 400));
+    parts = parts.filter((p) => p.y < H + 30 && p.y > -40 && p.x > -60 && p.x < W + 60 && (p.k !== "heart" || p.life < 90) && (!FADE.includes(p.k) || p.life < 400));
     for (const p of parts) {
       p.x += p.vx; p.y += p.vy; p.life = (p.life || 0) + 1;
-      if (p.k === "candle" || p.k === "dust") p.a = Math.min(.8, p.life / 60) * (p.life > 340 ? (400 - p.life) / 60 : 1);
+      if (FADE.includes(p.k)) p.a = Math.min(.8, p.life / 60) * (p.life > 340 ? (400 - p.life) / 60 : 1);
+      if (p.k === "sparkle") p.a *= .55 + .45 * Math.sin(p.life / 9 + p.ph); // 반짝임
+      if (p.k === "confetti" || p.k === "petal") {
+        p.rot += p.vr; p.x += Math.sin(p.life / 25 + p.rot) * .6;
+        g.globalAlpha = p.a; g.fillStyle = p.c; g.save(); g.translate(p.x, p.y); g.rotate(p.rot);
+        if (p.k === "petal") { g.beginPath(); g.ellipse(0, 0, p.r, p.r * .55, 0, 0, 7); g.fill(); } else g.fillRect(-p.r / 2, -p.r, p.r, p.r * 2 * Math.abs(Math.cos(p.life / 12 + p.rot)) + 1);
+        g.restore(); continue;
+      }
       if (p.k === "heart") { p.vy += .02; p.a = 1 - p.life / 90; }
       g.globalAlpha = Math.max(0, p.a);
       if (p.k === "rain") { g.strokeStyle = "#cfe3ff"; g.lineWidth = 1.2; g.beginPath(); g.moveTo(p.x, p.y); g.lineTo(p.x + p.vx * 1.5, p.y + p.r); g.stroke(); continue; }
       if (p.k === "heart") { g.fillStyle = "#f29cbf"; g.font = `${p.r * 2}px serif`; g.fillText("♥", p.x, p.y); continue; }
-      g.fillStyle = p.k === "candle" ? "#ffd27a" : p.k === "dust" ? "#fff2cf" : "#ffffff";
+      g.fillStyle = p.k === "candle" ? "#ffd27a" : p.k === "dust" ? "#fff2cf" : p.k === "ember" ? "#ff9a3c" : p.k === "sparkle" ? "#e6f0ff" : "#ffffff";
       g.beginPath(); g.arc(p.x, p.y, p.r, 0, 7); g.fill();
     }
     g.globalAlpha = 1;
@@ -125,6 +153,8 @@ const Stage = (() => {
     let ac = null;
     const ok = () => { try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); if (ac.state === "suspended") ac.resume(); return true; } catch (e) { return false; } };
     function tone(freq, t0, dur, type = "sine", vol = .08, slide = 0) {
+      vol *= settings.sfx ?? 1;
+      if (!vol) return;
       const o = ac.createOscillator(), v = ac.createGain(), t = ac.currentTime + t0;
       o.type = type; o.frequency.setValueAtTime(freq, t);
       if (slide) o.frequency.exponentialRampToValueAtTime(freq * slide, t + dur);
@@ -132,6 +162,8 @@ const Stage = (() => {
       o.connect(v).connect(ac.destination); o.start(t); o.stop(t + dur + .05);
     }
     function noise(t0, dur, vol, from, to) {
+      vol *= settings.sfx ?? 1;
+      if (!vol) return;
       const b = ac.createBuffer(1, Math.ceil(ac.sampleRate * dur), ac.sampleRate), d = b.getChannelData(0), t = ac.currentTime + t0;
       for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
       const s = ac.createBufferSource(), f = ac.createBiquadFilter(), v = ac.createGain();
@@ -150,8 +182,9 @@ const Stage = (() => {
     };
     const music = new Audio();
     music.loop = true; music.volume = 0;
-    let want, fade = 0;
+    let want, asked = null, fade = 0;
     function bgm(name) {
+      if (name) asked = name; // 소리를 다시 켰을 때 이어 틀 곡
       if (!settings.sound) name = null;
       if (name === want) return;
       want = name;
@@ -164,11 +197,15 @@ const Stage = (() => {
           if (!name) { music.pause(); clearInterval(fade); return; }
           music.src = `sound/bgm/${name}.mp3`; music.play().catch(() => {});
         }
-        music.volume = Math.min(.4, music.volume + .03);
-        if (music.volume >= .4) clearInterval(fade);
+        const cap = .4 * (settings.bgm ?? 1);
+        music.volume = Math.min(cap, music.volume + .03);
+        if (music.volume >= cap) clearInterval(fade);
       }, 60);
     }
-    return { play: (k) => { if (settings.sound && ok() && SFX[k]) SFX[k](); }, bgm, unlock: () => { ok(); if (want) music.play().catch(() => {}); } };
+    return { play: (k) => { if (settings.sound && ok() && SFX[k]) SFX[k](); }, bgm, now: () => want,
+      // 설정을 바꾼 직후: 음악 음량 · 소리 끔을 바로 반영
+      volume() { if (!settings.sound) return bgm(null); music.volume = Math.min(music.volume, .4 * (settings.bgm ?? 1)); want = undefined; bgm(asked); },
+      unlock: () => { ok(); if (want) music.play().catch(() => {}); } };
   })();
   addEventListener("pointerdown", () => S.unlock(), { once: true });
   addEventListener("keydown", () => S.unlock(), { once: true });
@@ -203,11 +240,11 @@ const Stage = (() => {
       document.body.dataset.mode = m;
       if (m !== "dialog") { [L, R].forEach((s) => s.classList.remove("on")); tint.className = "tint"; root.classList.remove("interlude"); }
     },
-    title() { setBg("title_bg"); show(logo, "art/title/logo.webp"); show(cg, null); document.body.classList.remove("cg-on"); this.mode("title"); S.bgm("title"); },
-    plain(name, music) { setBg(name); show(logo, null); show(cg, null); document.body.classList.remove("cg-on"); if (music) S.bgm(music); },
+    title() { show(cg, null); setBg("title_bg"); show(logo, "art/title/logo.webp"); document.body.classList.remove("cg-on"); this.mode("title"); S.bgm("title"); },
+    plain(name, music) { show(cg, null); setBg(name); show(logo, null); document.body.classList.remove("cg-on"); if (music) S.bgm(music); },
     // 사건 시작. info = {chap, title, quick} 이면 전환 카드
     event(evId, ci, picks, info) {
-      ctx = { ev: evId, ci, beat: evId + "a", picks };
+      ctx = { ev: evId, ci, beat: evId + "a", picks }; waitCg = null;
       other = null; mood = null; speaking = null; faces = {};
       interlude = /-9\d$/.test(evId); // 해리 시점 막간: 회상 톤, 해리만
       root.classList.toggle("interlude", interlude);
@@ -215,7 +252,7 @@ const Stage = (() => {
       tint.className = "tint";
       const b = BG_OF[evId] || "great_hall_day";
       if (info) openCurtain(info.chap, interlude ? "— 그날, 해리는 —" : PLACE[b] || "", info.title, info.quick);
-      setBg(b); show(logo, null); show(cg, null); document.body.classList.remove("cg-on");
+      show(cg, null); setBg(b); show(logo, null); document.body.classList.remove("cg-on");
       redraw();
       S.bgm(musicFor());
     },
@@ -223,15 +260,17 @@ const Stage = (() => {
     beat(key, picks) {
       ctx.beat = key; ctx.picks = picks;
       if (BG_OF[key] && BG_OF[key] !== nameOf(bg)) { setBg(BG_OF[key]); S.play("page"); } else weather();
-      const c = CG_AT[key], need = CG_IF[key];
-      this.cg(c && (!need || picks[need[0]] === need[1]) ? c : null);
+      const c = CG_AT[key], need = CG_IF[key], ok = c && (!need || picks[need[0]] === need[1]);
+      waitCg = ok && CG_WAIT[c] ? c : null; // 그림 속 순간을 말하는 줄에서 띄움
+      this.cg(ok && !waitCg ? c : null);
       mood = null; tint.className = "tint"; redraw();
     },
     // 고른 뒤: 결과 CG · 표정 · 감정 색 · 하트
     result(key, idx, m) {
       mood = m || null; faces = {};
       S.play("choose");
-      if (CG_AT[`${key}:${idx}`]) this.cg(CG_AT[`${key}:${idx}`]);
+      const rc = CG_AT[`${key}:${idx}`];
+      if (rc && CG_WAIT[rc]) waitCg = rc; else if (rc) this.cg(rc);
       tint.className = "tint" + (m ? " " + m : "");
       if (m === "flutter") { hearts(); setTimeout(() => S.play("heart"), 200); }
       if (m === "sad") setTimeout(() => S.play("sad"), 200);
@@ -248,23 +287,32 @@ const Stage = (() => {
       } else if (!item.cls) speaking = null;
       redraw();
       const t = item.t || "";
+      const lc = CG_LINE[ctx.beat]; // 그 순간을 말하는 줄에서 CG
+      if (lc && t.includes(lc[0]) && nameOf(cg) !== lc[1]) this.cg(lc[1]);
+      if (item.result) this.result(...item.result); // 다시 보기: 고른 줄에서 결과 연출 · CG
+      if (moveNow) moveNow(); // 앞 줄에서 시작한 움직임은 끝 장면으로
+      if (waitCg && hits(t, CG_WAIT[waitCg])) { this.cg(waitCg); waitCg = null; }
+      if (moveAt && hits(t, moveAt.text)) { moveAt.go(); moveAt = null; } // 움직이는 CG: 이 줄에서 고개 · 팔이 움직임
       if (SPELL.test(t)) { pulse("flash", 500); S.play("spell"); } else if (HIT.test(t)) { pulse("shake", 450); S.play("hit"); } else S.play("line");
     },
     cg(name) {
+      if (name) show(logo, null); // 타이틀 로고가 CG 위에 남지 않게
       show(cg, name ? src("cg", name) : null);
-      if (name) { cg.classList.remove("kb"); void cg.offsetWidth; cg.classList.add("kb"); }
-      document.body.classList.toggle("cg-on", !!name);
-      if (name) S.bgm(/^(7_09|7_13|2_17|2_16|5_20|6_11|6_09)$/.test(name) ? musicFor() : "romance");
+      if (name) { cg.classList.remove("kb"); void cg.offsetWidth; cg.classList.add("kb"); cgT0 = performance.now(); }
+      if (name) startMove(name);
+      document.body.classList.toggle("cg-on", !!name); weather();
+      if (name) S.bgm(/^(7_09|7_13[bc]?|7_12|2_17|2_16|5_20|6_11|6_09)$/.test(name) ? musicFor() : "romance");
       if (name && !seen.has(name)) { seen.add(name); try { localStorage.setItem(CG_SEEN_KEY, JSON.stringify([...seen])); } catch (e) {} }
     },
     ending(key, grade) {
       const a = ENDING_ART[key];
       show(logo, null); show(cg, a ? src("ending", a) : null);
       if (a) { cg.classList.remove("kb"); void cg.offsetWidth; cg.classList.add("kb"); }
-      document.body.classList.toggle("cg-on", !!a); this.mode("ending");
+      document.body.classList.toggle("cg-on", !!a); this.mode("ending"); weather();
       S.bgm(grade === "실패" ? "sad" : "ending");
     },
-    view(url) { show(cg, url); document.body.classList.toggle("cg-on", !!url); },
+    view(url) { show(cg, url); if (url) startMove(nameOf(cg), true); document.body.classList.toggle("cg-on", !!url); weather(); }, // 앨범 크게 보기
+    bgUrl: () => bg.getAttribute("src") || "", // 결투 화면 배경
     // 지금 장면 기준(어린 판 · 옷 포함) 인물 그림 주소 — 결투 화면이 씀
     portrait(who, face) {
       const keep = faces[who];

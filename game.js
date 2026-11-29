@@ -22,43 +22,282 @@ STORY.forEach((c) => c.events.forEach((e) => e.beats.forEach((b, bi) => b.choice
   if (ch.star) STARS.push([e.id + BEAT[bi], i]);
 }))));
 
-// [이름, 등급, 글...] — 목록 순서 = 엔딩 목록 순서
+// [이름, 등급] — 목록 순서 = 엔딩 목록 순서
 const ENDINGS = {
-  "진엔딩": ["운명을 바꾼 아이", "진엔딩",
-    "호그와트 전투가 끝난 아침. 대연회장 한가운데서 루시우스와 나시사가 딸을 끌어안는다. 그 옆에 해리가 서 있다.",
-    "19년 후 승강장. 드라코니아 포터가 아이들의 목도리를 고쳐 매 준다. 막내의 이름은 세베루스다.",
-    "딱총나무 지팡이는 덤블도어의 무덤 곁에 잠들었다. 그 지팡이의 마지막 주인이 누구였는지는 두 사람만 안다.",
-    "원작에는 없는 아침이다. 매번 드라코니아는 운명이 정해 둔 길 대신 다른 길을 골랐고, 마지막에는 해리 옆에 섰다."],
-  "해리": ["해리 엔딩", "성공",
-    "19년 후, 킹스 크로스 9와 3/4 승강장. 드라코니아는 아이들의 목도리를 고쳐 매 주고, 해리가 그 옆에서 웃는다.",
-    "승강장 건너편에서 루시우스 말포이가 어색하게, 그러나 분명히 고개를 끄덕인다."],
-  "사랑의 도피": ["사랑의 도피", "성공",
-    "말포이라는 이름을 내려놓은 지 19년. 해리 옆에 선 드라코니아에게 저택의 편지는 한 통도 오지 않았다.",
-    "그래도 그녀는 웃는다. 기차가 떠날 때까지 해리의 손을 놓지 않는다."],
-  "생존": ["생존 엔딩", "보통",
-    "살아남았다. 가문도, 자신도. 해리와는 좋은 친구로 남았다.",
-    "승강장에서 손을 흔드는 해리 옆에는 다른 사람이 서 있다. 드라코니아는 고개를 한 번 까딱하고 돌아선다."],
-  "엇갈린 마음 · 헤르미온느": ["엇갈린 마음 · 헤르미온느", "실패",
-    "해리는 분명 드라코니아를 좋아했다. 다만 그보다 조금 더 오래, 조금 더 가까이 곁에 있던 사람이 있었다.",
-    "19년 후 승강장. 해리 옆에는 헤르미온느가 서 있다. 드라코니아는 웃으며 손을 흔든다. 조금 늦게."],
-  "엇갈린 마음 · 지니": ["엇갈린 마음 · 지니", "실패",
-    "해리는 분명 드라코니아를 좋아했다. 다만 버로우의 부엌에는, 언제나 해리의 자리를 비워 두는 사람이 있었다.",
-    "19년 후 승강장. 해리 옆에는 지니가 서 있다. 드라코니아는 웃으며 손을 흔든다. 조금 늦게."],
-  "엇갈린 마음 · 초": ["엇갈린 마음 · 초", "실패",
-    "해리는 분명 드라코니아를 좋아했다. 다만 첫사랑이라는 건, 생각보다 오래 남는 법이었다.",
-    "19년 후 승강장. 해리 옆에는 초가 서 있다. 드라코니아는 웃으며 손을 흔든다. 조금 늦게."],
-  "원작 몰락": ["원작 몰락", "실패",
-    "19년 후 승강장. 드라코니아는 해리에게 고개만 까딱하고 지나간다.",
-    "말포이 가는 예전 같지 않다. 모든 걸 바꿀 기회가 있었다는 건, 아무도 모른다."],
-  "철천지원수": ["철천지원수", "실패",
-    "학년이 끝나는 날, 해리는 드라코니아를 똑바로 보며 말했다. \"다시는 말 걸지 마.\"",
-    "그 뒤로 남은 학년들은 원작보다도 길고 차가웠다."],
-  "가문 파탄": ["가문 파탄", "실패",
-    "아버지가 모든 걸 알아 버렸다.",
-    "그날 밤 드라코니아 말포이라는 이름은 저택에서, 그리고 가계도에서 지워졌다."],
-  "처형": ["처형", "실패",
-    "그분은 처음부터 알고 있었다는 듯 웃었다.",
-    "말포이 저택 응접실의 긴 탁자 위로 초록빛이 번쩍였다. 그 뒤로 드라코니아를 본 사람은 없다."],
+  "진엔딩": ["운명을 바꾼 아이", "진엔딩"], "해리": ["해리 엔딩", "성공"], "사랑의 도피": ["사랑의 도피", "성공"], "생존": ["생존 엔딩", "보통"],
+  "엇갈린 마음 · 헤르미온느": ["엇갈린 마음 · 헤르미온느", "실패"], "엇갈린 마음 · 지니": ["엇갈린 마음 · 지니", "실패"], "엇갈린 마음 · 초": ["엇갈린 마음 · 초", "실패"],
+  "원작 몰락": ["원작 몰락", "실패"], "철천지원수": ["철천지원수", "실패"], "가문 파탄": ["가문 파탄", "실패"], "처형": ["처형", "실패"],
+};
+
+// 엔딩 장면(11-29): 엔딩마다 장면 몇 개를 대사로 재생 → THE END 카드. 장면 = { 제목, 배경, 그림(ENDING_ART 키, 없으면 인물이 보임), 줄 }
+// 줄: 글 · [말한 사람, 대사, 표정] · { t, when(p, g) } (고른 기록 · 게이지로 나올지)
+const MORNING = "전투가 끝난 아침";
+const ENDING_SCENES = {
+  "진엔딩": [
+    { title: MORNING, bg: "great_hall_ruined", art: "진엔딩", lines: [
+      "전투가 끝난 아침. 깨진 창으로 들어온 햇빛이 대연회장 바닥의 돌가루 위에 길게 눕는다.",
+      "누군가 드라코니아의 이름을 부른다. 돌아보기도 전에 어머니가 먼저 달려와 그녀를 끌어안는다. 아버지는 한 걸음 늦게, 그러나 끝까지 와서 두 사람을 함께 감싼다.",
+      ["어머니", "……살아 있구나. 살아 있어.", "sad"],
+      ["아버지", "말포이는 우는 걸 들키지 않는다. ……그러니 다들 보지 마라."],
+      "그 옆에 해리가 서 있다. 안경 한쪽 알이 깨져 있다.",
+      ["해리", "말포이 씨. 따님이 저를 몇 번이나 살렸어요.", "smile"],
+      ["아버지", "……포터. 그 얘기는 나중에 하지. 차라도 마시면서."],
+      "원작에는 없는 아침이다. 매번 드라코니아는 운명이 정해 둔 길 대신 다른 길을 골랐고, 마지막에는 해리 옆에 섰다.",
+    ] },
+    { title: "그 뒤의 일 · 재판", bg: "courtroom", lines: [
+      "전쟁이 끝나고 석 달. 마법부 지하 재판정에 말포이 가 세 사람이 나란히 앉는다.",
+      "증인석에 해리가 선다. 방청석이 웅성거린다. 포터가 말포이 편을 든다고.",
+      ["해리", "마지막 밤에 말포이 가는 우리 편에 섰습니다. 저는 그 자리에 있었어요. 저를 몇 번이나 살린 사람도 이 집 딸이고요.", "serious"],
+      ["아버지", "……포터 군. 그건 굳이 말하지 않아도 되는 부분이네."],
+      ["어머니", "루시우스. 고맙다고 하세요.", "smile"],
+      ["아버지", "…………고맙네."],
+      { who: "대부", t: "증인으로 하나 덧붙이지. 그 아이는 내가 가르친 학생 중 가장 성가신 아이였다. 그리고 가장 옳았다.", when: (p) => p["7-10b"] === 0 },
+      "판결은 짧았다. 벌금은 무거웠지만, 아즈카반이라는 말은 끝내 나오지 않았다.",
+    ] },
+    { title: "그 뒤의 일 · 1년 뒤 크리스마스", bg: "manor_drawing_room", lines: [
+      "1년 뒤 크리스마스. 말포이 저택 만찬 식탁에 처음으로 자리가 하나 더 놓인다.",
+      ["해리", "……포크가 왜 네 개야?", "surprised"],
+      ["드라코니아", "바깥쪽부터 써. 아버지가 보고 계셔.", "smirk"],
+      ["아버지", "포터 군. 오러 훈련은 할 만한가."],
+      ["해리", "네. 어제는 교관을 무장해제시켰어요.", "smile"],
+      ["아버지", "……그 주문은 내 딸에게 배웠겠지."],
+      ["어머니", "드라코니아, 성 뭉고 일은 어떠니?", "smile"],
+      ["드라코니아", "좋아요. 무언가를 부수는 일보다 고치는 일이 훨씬 제게 맞아요.", "smile"],
+      { who: "시리우스", t: "(벽난로 불길 속 얼굴로) 루시우스! 내 대자 접시에 칠면조 다리 하나 더!", when: (p) => p["5-20c"] === 1 || p["5-20d"] === 0 },
+      { who: "아버지", t: "……블랙. 우리 집 벽난로에서 당장 나가게.", face: "angry", when: (p) => p["5-20c"] === 1 || p["5-20d"] === 0 },
+      { t: "왼팔의 덴 자국은 끝내 지워지지 않았다. 드라코니아는 그 팔의 소매를 걷고 다니고, 해리는 가끔 그 자국을 손끝으로 쓸어 본다.", when: (p) => p["7-13b"] === 1 },
+      "딱총나무 지팡이는 덤블도어의 무덤 곁에 잠들었다. 그 지팡이의 마지막 주인이 누구였는지는 두 사람만 안다.",
+      "만찬이 끝날 무렵, 아버지가 아무도 모르게 해리의 잔에 저택에서 가장 좋은 포도주를 따른다.",
+    ] },
+    { title: "19년 후", bg: "platform", art: "해리", lines: [
+      "19년 후, 킹스 크로스 9와 3/4 승강장. 붉은 기관차가 증기를 내뿜고, 부엉이 새장들이 덜컹거린다.",
+      "드라코니아 포터가 아이들의 목도리를 고쳐 매 준다. 초록과 빨강이 섞인 목도리다. 막내의 이름은 세베루스다.",
+      ["드라코니아", "슬리데린이든 그리핀도르든, 모자가 고르는 게 아니야. 네가 고르는 거야.", "smile"],
+      ["해리", "……그거 내가 하려던 말인데.", "smile"],
+      ["드라코니아", "늦었잖아. 늘 그렇듯이.", "smirk"],
+      "승강장 건너편에서 루시우스 말포이가 어색하게, 그러나 분명히 고개를 끄덕인다.",
+    ] },
+  ],
+  "해리": [
+    { title: MORNING, bg: "great_hall_ruined", art: "해리 아침", lines: [
+      "전투가 끝난 아침. 대연회장에는 산 사람과 죽은 사람이 나란히 누워 있다.",
+      "해리가 사람들 사이를 헤치고 온다. 누군가를 찾는 얼굴이다. 그리고, 찾았다.",
+      ["해리", "……여기 있었구나.", "smile"],
+      ["드라코니아", "어디 가겠어. 넌 또 죽은 척이나 하고.", "smirk"],
+      ["해리", "다시는 안 그럴게.", "sad"],
+      ["드라코니아", "……약속했어. 이번엔 지켜.", "blush"],
+      "해리가 드라코니아의 이마에 이마를 댄다. 주변의 소란이 멀어진다.",
+    ] },
+    { title: "그 뒤의 일 · 재판", bg: "courtroom", lines: [
+      "전쟁이 끝나고 석 달. 마법부 지하 재판정. 말포이 가 세 사람이 피고석에 앉는다.",
+      "드라코니아는 증인석의 해리를 본다. 해리는 긴장하면 늘 귀를 만진다. 지금도.",
+      ["해리", "드라코니아는 마지막 밤에 제 옆에 있었습니다. 그게 전부예요. 그거면 충분하잖아요.", "serious"],
+      ["어머니", "……저 아이, 말을 참 짧게 하는구나.", "smile"],
+      ["드라코니아", "늘 그래요. 중요한 말일수록.", "blush"],
+      { who: "대부", t: "포터의 증언은 늘 그렇듯 엉성하군. 다만 이번만은 틀린 데가 없다.", when: (p) => p["7-10b"] === 0 },
+      "말포이 가는 가문을 지켰다. 마지막 밤에 딸이 어느 편에 섰는지가, 가문을 구했다.",
+    ] },
+    { title: "그 뒤의 일 · 저택의 손님", bg: "manor_drawing_room", lines: [
+      "아버지는 1년 동안 포터라는 이름을 입에 올리지 않았다. 2년째 크리스마스에, 만찬 식탁에 자리 하나를 더 놓으라고 했다.",
+      ["해리", "안녕하세요, 말포이 씨. 초대해 주셔서……", "blush"],
+      ["아버지", "초대한 적 없네. 자리가 하나 남았을 뿐이지."],
+      ["어머니", "그 자리를 놓으라고 한 게 이이랍니다, 포터 군.", "smile"],
+      ["아버지", "나르시사.", "angry"],
+      ["드라코니아", "……아버지, 귀 빨개지셨어요.", "smirk"],
+      { who: "도비", t: "해리 포터 님! 도비가 말포이 저택에 다시 왔어요! 이번엔 손님으로요!", when: (p) => p["7-07b"] === 0 },
+      "드라코니아는 치유사가, 해리는 오러가 되었다. 둘은 일주일에 세 번 싸우고, 네 번 화해한다.",
+    ] },
+    { title: "19년 후", bg: "platform", art: "해리", lines: [
+      "19년 후, 킹스 크로스 9와 3/4 승강장. 드라코니아는 아이들의 목도리를 고쳐 매 주고, 해리가 그 옆에서 웃는다.",
+      ["해리", "긴장돼? 아빠도 처음엔 그랬어. 기차에서 엄청 거만한 애를 만났거든.", "smile"],
+      ["드라코니아", "그 애가 먼저 손을 내밀었잖아. 기억 안 나?", "smirk"],
+      "승강장 건너편에서 루시우스 말포이가 어색하게, 그러나 분명히 고개를 끄덕인다.",
+    ] },
+  ],
+  "사랑의 도피": [
+    { title: MORNING, bg: "great_hall_ruined", art: "사랑의 도피 아침", lines: [
+      "전투가 끝난 아침. 환호 속에서 드라코니아는 말포이 가 쪽을 보지 않는다. 그쪽도 이쪽을 보지 않는다.",
+      "아버지는 이미 알고 있었다. 딸이 어느 편에 섰는지, 그리고 누구 때문인지.",
+      ["해리", "……같이 가자. 어디든."],
+      ["드라코니아", "말포이라는 이름 없이도 날 받아 줄 데가 있을까.", "sad"],
+      ["해리", "난 이모네 계단 밑 벽장에서 자랐어. 이름 같은 건 아무래도 돼.", "smile"],
+      "드라코니아가 웃는다. 울면서 웃는다.",
+    ] },
+    { title: "그 뒤의 일 · 고드릭 골짜기", bg: "muggle_street", lines: [
+      "둘은 그해 여름, 고드릭 골짜기의 작은 집으로 들어갔다. 지붕이 새고, 부엌 문이 잘 닫히지 않는 집이었다.",
+      ["해리", "레파로! ……어, 지붕이 아니라 양동이가 고쳐졌네.", "surprised"],
+      ["드라코니아", "비켜. 말포이는 지붕 하나 못 고치는 집에서 자라지 않았어.", "smirk"],
+      "주문 한 번에 지붕이 새것처럼 반짝인다. 해리가 박수를 친다. 드라코니아는 고개를 돌린다. 귀가 빨갛다.",
+      "저택에서는 편지가 오지 않았다. 드라코니아는 한동안 부엉이 소리가 날 때마다 창가로 갔다.",
+      ["해리", "……기다리는 편지 있어?"],
+      ["드라코니아", "아니. 그냥 바람 소리야.", "sad"],
+      "해리는 더 묻지 않는다. 대신 그날 밤, 창가에 부엉이용 물그릇을 하나 놓아 둔다.",
+    ] },
+    { title: "그 뒤의 일 · 일요일 점심", bg: "burrow", lines: [
+      "일요일마다 둘은 버로우의 점심에 불려 간다. 위즐리 부인은 드라코니아의 접시를 늘 두 번 채운다.",
+      ["론", "말포이가 우리 집 부엌에 앉아 있는 게 아직도 꿈 같아.", "surprised"],
+      { who: "헤르미온느", t: "론, 3년째야. 이제 익숙해질 때도 됐잖아.", face: "smile", when: (p) => p["7-06a"] === 2 },
+      { who: "지니", t: "드라코니아, 다음 경기 보러 와. 이번엔 진짜로 이길 테니까!", face: "smile", when: (p) => p["7-09a"] === 0 },
+      ["드라코니아", "……이 소스, 레시피 알려 주실 수 있어요?", "blush"],
+      "위즐리 부인이 눈물이 그렁그렁해서 레시피를 세 장이나 적어 준다. 저택에서는 아무도 그녀에게 요리를 가르쳐 준 적이 없었다.",
+    ] },
+    { title: "19년 후", bg: "platform", art: "사랑의 도피", lines: [
+      "말포이라는 이름을 내려놓은 지 19년. 해리 옆에 선 드라코니아에게 저택의 편지는 한 통도 오지 않았다.",
+      "그래도 그녀는 웃는다. 기차가 떠날 때까지 해리의 손을 놓지 않는다.",
+      "승강장 건너편 기둥 그늘에 은빛 머리의 여자가 서 있다가 사라진다. 어머니였는지, 드라코니아는 끝내 묻지 않았다.",
+    ] },
+  ],
+  "생존": [
+    { title: MORNING, bg: "great_hall_ruined", art: "생존 아침", lines: [
+      "전투가 끝난 아침. 말포이 가 세 사람은 대연회장 구석에 모여 앉아 있다. 살아 있다. 그거면 됐다.",
+      "해리가 지나가다 멈춘다.",
+      ["해리", "말포이. ……고마웠어. 여러 번."],
+      ["드라코니아", "갚은 거야. 빚지고는 못 사는 성격이라."],
+      ["해리", "그럼 이제 비긴 거네.", "smile"],
+      "해리가 그리핀도르 쪽으로 돌아간다. 거기에는 해리를 기다리는 사람이 있다.",
+      ["어머니", "……괜찮니?"],
+      ["드라코니아", "네. 정말로요.", "smile"],
+    ] },
+    { title: "그 뒤의 일 · 재판", bg: "courtroom", lines: [
+      "재판정에서 말포이 가는 벌금과 감시를 받았다. 원작보다 훨씬 가벼운 값이었다.",
+      ["아버지", "……살아남았군. 우리 셋 다."],
+      ["어머니", "그 애 덕분이에요, 루시우스. 당신도 알잖아요.", "sad"],
+      ["아버지", "…………알고 있네."],
+      "아버지는 그날 처음으로, 딸의 어깨에 손을 얹은 채 재판정을 나섰다.",
+    ] },
+    { title: "그 뒤의 일 · 마지막 학년", bg: "library", lines: [
+      "다음 해 9월, 드라코니아는 학교로 돌아가 마지막 한 해를 마친다. 해리도 돌아왔다.",
+      ["해리", "말포이, 이 문제 좀. 마법약은 아직도 모르겠어."],
+      ["드라코니아", "6년을 배우고도? 대부님이 들으시면 우실 거야.", "smirk"],
+      { who: "대부", t: "울지 않는다. 다만 포터의 점수를 깎을 뿐이지.", when: (p) => p["7-10b"] === 0 },
+      ["해리", "……고마워. 늘.", "smile"],
+      ["드라코니아", "친구 좋다는 게 뭐야.", "smile"],
+      "그 뒤로 둘은 가끔 카드를 주고받는다. 생일과 크리스마스에. 둘 다 끝에 「친구가」라고 적는다.",
+    ] },
+    { title: "19년 후", bg: "platform", art: "생존", lines: [
+      "19년 후, 킹스 크로스 9와 3/4 승강장.",
+      "승강장에서 손을 흔드는 해리 옆에는 다른 사람이 서 있다. 드라코니아는 고개를 한 번 까딱하고 돌아선다.",
+      "살아남았다. 가문도, 자신도. 그걸로 충분하다고, 드라코니아는 생각하기로 한다.",
+    ] },
+  ],
+  "엇갈린 마음 · 헤르미온느": [
+    { title: MORNING, bg: "great_hall_ruined", art: "엇갈린 마음 · 헤르미온느 아침", lines: [
+      "전투가 끝난 아침. 무너진 단상 계단에 해리가 주저앉자, 헤르미온느가 말없이 옆에 앉아 어깨를 내준다.",
+      ["해리", "헤르미온느, 너 없었으면 난……"],
+      ["헤르미온느", "알아. 그러니까 이제 좀 자.", "smile"],
+      "드라코니아는 부서진 기둥 뒤에서 그걸 본다. 들고 온 물병을 쥔 채, 들어갈 자리가 없다.",
+      "해리는 분명 드라코니아를 좋아했다. 다만 그보다 조금 더 오래, 조금 더 가까이 곁에 있던 사람이 있었다.",
+    ] },
+    { title: "그 뒤의 일 · 성 뭉고", bg: "hospital_wing", lines: [
+      "드라코니아는 성 뭉고 병원의 치유사가 되었다. 혼자 사는 작은 집과 병원 사이를 오가는 날들이다.",
+      "어느 겨울, 오러 훈련에서 팔을 다친 해리가 실려 온다. 헤르미온느가 따라 들어온다.",
+      ["해리", "……말포이? 여기서 일해?", "surprised"],
+      ["드라코니아", "가만있어. 뼈 붙이는 중이야. 2학년 때처럼 통째로 없어지고 싶지 않으면.", "smirk"],
+      ["헤르미온느", "고마워, 드라코니아. ……진심으로.", "smile"],
+      ["드라코니아", "치료비는 창구에 내. 고맙다는 말은 안 받아."],
+      { who: "헤르미온느", t: "그럼 다음 주에 차 마시러 와. 그건 거절 못 하게 할 거야.", face: "smile", when: (p) => p["7-06a"] === 2 },
+      "둘이 나가고 나서야, 드라코니아는 붕대를 감던 손이 떨리고 있었다는 걸 안다.",
+    ] },
+    { title: "19년 후", bg: "platform", art: "엇갈린 마음 · 헤르미온느", lines: [
+      "19년 후 승강장. 해리 옆에는 헤르미온느가 서 있다. 드라코니아는 웃으며 손을 흔든다. 조금 늦게.",
+      ["헤르미온느", "말포이! 이번 학기 학부모 회의, 너도 올 거지?", "smile"],
+      ["드라코니아", "……당연하지, 그레인저.", "smile"],
+    ] },
+  ],
+  "엇갈린 마음 · 지니": [
+    { title: MORNING, bg: "great_hall_ruined", art: "엇갈린 마음 · 지니 아침", lines: [
+      "전투가 끝난 아침. 붉은 머리 가족들 사이를 뚫고 지니가 달려와 해리의 목을 끌어안는다.",
+      ["지니", "살아 있었어. 살아 있었잖아, 이 바보야!", "sad"],
+      ["해리", "……응. 돌아왔어.", "smile"],
+      "드라코니아는 부서진 기둥 뒤에서 그걸 본다. 내밀려던 손을 망토 속으로 거둔다. 한 걸음 늦었다.",
+      "해리는 분명 드라코니아를 좋아했다. 다만 버로우의 부엌에는, 언제나 해리의 자리를 비워 두는 사람이 있었다.",
+    ] },
+    { title: "그 뒤의 일 · 경기장", bg: "quidditch_pitch", lines: [
+      "드라코니아는 치유사가 되었다. 어쩌다 보니 퀴디치 팀의 전속 치유사다. 지니 위즐리가 뛰는 팀이다.",
+      ["지니", "말포이, 손목 좀 봐 줘. 또 블러저 맞았어.", "sad"],
+      ["드라코니아", "막을 생각은 안 하고 몸으로 받으니까 그렇지.", "smirk"],
+      "관중석 맨 앞줄에 해리가 앉아 있다. 지니가 골을 넣을 때마다 제일 먼저 일어난다.",
+      ["지니", "……해리 얘기, 너랑은 해도 돼?"],
+      ["드라코니아", "해. 이제 아무렇지 않아.", "smile"],
+      "거짓말이다. 그래도 반쯤은, 정말이 되어 가고 있다.",
+      { t: "경기가 끝나면 지니는 늘 드라코니아를 끌고 버로우로 간다. 거절해도 소용없다.", when: (p) => p["7-09a"] === 0 },
+    ] },
+    { title: "19년 후", bg: "platform", art: "엇갈린 마음 · 지니", lines: [
+      "19년 후 승강장. 해리 옆에는 지니가 서 있다. 드라코니아는 웃으며 손을 흔든다. 조금 늦게.",
+      ["지니", "말포이, 우리 애가 너희 애랑 같은 칸에 탄대!", "smile"],
+      ["드라코니아", "잘됐네. 체스는 우리 애한테 배우라고 해.", "smirk"],
+    ] },
+  ],
+  "엇갈린 마음 · 초": [
+    { title: MORNING, bg: "great_hall_ruined", art: "엇갈린 마음 · 초 아침", lines: [
+      "전투가 끝난 아침. 깨진 창가에서 초가 소매로 해리의 뺨에 묻은 그을음을 닦아 준다.",
+      ["초", "……얼굴이 엉망이야.", "smile"],
+      ["해리", "너도.", "blush"],
+      "두 사람이 동시에 웃는다. 4학년 무도회에서 못다 한 웃음이다.",
+      "드라코니아는 그 손끝을 보다가, 돌아선다.",
+      "해리는 분명 드라코니아를 좋아했다. 다만 첫사랑이라는 건, 생각보다 오래 남는 법이었다.",
+    ] },
+    { title: "그 뒤의 일 · 찻집", bg: "tea_shop", lines: [
+      "드라코니아는 치유사가 되었다. 일요일 오후마다 호그스미드 찻집의 창가 자리에 혼자 앉는다.",
+      "어느 일요일, 문에 달린 종이 울리고 해리와 초가 들어온다. 셋 다 그 자리를 알아본다.",
+      ["초", "……드라코니아? 같이 앉아도 될까?", "smile"],
+      ["드라코니아", "찻집 자리에 주인이 어디 있어. 앉아."],
+      ["해리", "여기, 5학년 때 비 오던 날 왔던 데잖아.", "smile"],
+      ["드라코니아", "기억 안 나.", "smirk"],
+      "다 기억난다. 우산이 하나뿐이었던 날까지. 드라코니아는 찻잔으로 얼굴을 가린다.",
+    ] },
+    { title: "19년 후", bg: "platform", art: "엇갈린 마음 · 초", lines: [
+      "19년 후 승강장. 해리 옆에는 초가 서 있다. 드라코니아는 웃으며 손을 흔든다. 조금 늦게.",
+    ] },
+  ],
+  "원작 몰락": [
+    { title: MORNING, bg: "great_hall_ruined", art: "원작 몰락 아침", lines: [
+      "전투가 끝난 아침. 환호는 대연회장 한가운데에 있고, 말포이 가는 그 가장자리에 있다.",
+      "아무도 이쪽을 보지 않는다. 해리도.",
+      ["아버지", "……가자. 여기는 우리 자리가 아니다."],
+      "드라코니아는 마지막으로 대연회장을 돌아본다. 일곱 해 동안 몇 번이나, 다른 길이 있었던 것 같다.",
+    ] },
+    { title: "19년 후", bg: "platform", art: "원작 몰락", lines: [
+      "19년 후 승강장. 드라코니아는 해리에게 고개만 까딱하고 지나간다.",
+      "말포이 가는 예전 같지 않다. 모든 걸 바꿀 기회가 있었다는 건, 아무도 모른다.",
+    ] },
+  ],
+  "철천지원수": [
+    { title: "학년이 끝나는 날", bg: "platform", lines: [
+      "학년이 끝나는 날. 호그와트 급행 앞에서 해리가 걸음을 멈춘다.",
+      ["해리", "다시는 말 걸지 마, 말포이.", "angry"],
+      "해리가 등을 돌린다. 드라코니아는 뭐라고 받아치려다 입을 다문다. 할 말이 하나도 남아 있지 않다.",
+    ] },
+    { title: "그 뒤", bg: "platform", art: "철천지원수", lines: [
+      "그 뒤로 남은 학년들은 원작보다도 길고 차가웠다.",
+    ] },
+  ],
+  "가문 파탄": [
+    { title: "그날 밤", bg: "manor_study", lines: [
+      "부엉이 한 마리가 저택에 닿았다. 편지에는 드라코니아가 포터와 어울려 다닌다는 이야기가, 날짜와 장소까지 적혀 있었다.",
+      ["아버지", "변명해 보거라.", "angry"],
+      ["드라코니아", "……아버지."],
+      ["아버지", "말포이는 변명하지 않는다. 그렇게 가르쳤을 텐데."],
+      ["어머니", "루시우스, 제발……", "sad"],
+      "아버지가 모든 걸 알아 버렸다.",
+    ] },
+    { title: "그 뒤", bg: "manor_study", art: "가문 파탄", lines: [
+      "그날 밤 드라코니아 말포이라는 이름은 저택에서, 그리고 가계도에서 지워졌다.",
+    ] },
+  ],
+  "처형": [
+    { title: "말포이 저택", bg: "manor_drawing_room_dark", lines: [
+      "말포이 저택 응접실. 긴 탁자의 끝자리가 오늘따라 차갑다.",
+      ["그분", "말포이의 딸. 네 아비보다 영리하다고 들었다만."],
+      ["그분", "……포터의 냄새가 나는구나."],
+      ["이모", "꼬마 조카, 내가 말했잖니. 그분은 다 아신다고.", "smirk"],
+      ["어머니", "……안 돼.", "sad"],
+      "그분은 처음부터 알고 있었다는 듯 웃었다.",
+    ] },
+    { title: "그 뒤", bg: "manor_drawing_room_dark", art: "처형", lines: [
+      "말포이 저택 응접실의 긴 탁자 위로 초록빛이 번쩍였다. 그 뒤로 드라코니아를 본 사람은 없다.",
+    ] },
+  ],
 };
 
 // 원작에서 죽거나 멀어지는 사람을 바꿨으면, 실패 엔딩이 아닐 때 끝에 한 줄씩 붙는다
@@ -148,7 +387,8 @@ const store = {
   get(k, fb) { try { const v = JSON.parse(localStorage.getItem(k)); return v ?? fb; } catch (e) { return fb; } },
   set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} },
 };
-const SLOTS = ["1", "2", "3"];
+const SLOTS = ["1", "2", "3", "4", "5", "6"];
+const TEST_SLOTS = []; // 테스트판: 최선의 선택으로 간 학년 끝 상태(불러오기 전용, 열 때마다 새로 만듦)
 const READ_KEY = NS + "-read";       // 읽은 화면(빨리 넘기기)
 const CHOSEN_KEY = NS + "-chosen";   // 고른 적 있는 선택지(흐리게)
 const ALBUM_KEY = NS + "-album";     // 본 설렘 · 시무룩 장면
@@ -160,14 +400,17 @@ const chosen = new Set(store.get(CHOSEN_KEY, []));
 const album = new Set(store.get(ALBUM_KEY, []));
 const met = new Set(store.get(MET_KEY, ["드라코니아"]));
 let bestStage = store.get(BEST_KEY, 0);
-const settings = Object.assign({ typing: true, sound: true, auto: false }, store.get(SET_KEY, {}));
+// speed = 글자 하나에 ms(0 = 바로) · autoK = 자동 진행 기다림 배수 · bgm/sfx = 음량 0~1 · gain = 호감 변화 표시 · peek = 선택 결과 미리 보기(엔딩을 본 뒤)
+const settings = Object.assign({ ver: 3, typing: true, sound: true, auto: false, speed: 22, autoK: 1, bgm: 1, sfx: 1, gain: true, peek: false }, store.get(SET_KEY, {}));
+if (!settings.typing) { settings.speed = 0; settings.typing = true; } // 옛 '글자 효과 끔' 저장값
+const cleared = () => seenEndings().length > 0;
 const remember = (set, key, k) => { if (!set.has(k)) { set.add(k); store.set(key, [...set]); } };
 
 const validSave = (v) => v && v.g && v.picks && Number.isInteger(v.i) && v.i >= 0 && v.i < steps.length;
-function save() { store.set(KEY, st); }
+function save() { if (st && !st.practice) store.set(KEY, st); } // 결투 연습은 자동 저장하지 않음(이어하기가 연습 장면으로 덮였음)
 function loadSave(key = KEY) {
   const v = store.get(key, null);
-  if (!validSave(v)) return null;
+  if (!validSave(v) || v.practice) return null; // 예전에 연습 중 저장된 것은 버림
   v.drifted = v.drifted || [];
   v.log = v.log || [];
   return v;
@@ -201,7 +444,7 @@ function para(p) {
   if (p.nodeType || p.tag) return p;
   const n = el("p", p.who ? "line-talk" : p.cls || null);
   if (p.who) n.append(el("span", "who " + (HOUSE[p.who] || ""), p.who));
-  n.append(el("span", "tx", p.t));
+  n.append(el("span", "tx", (p.t || "").replace(/^[♡☁]\s*/, ""))); // 설렘 · 시무룩은 글 대신 연출(색 · 하트 · 소리)로만 — 11-29 사용자
   return n;
 }
 
@@ -214,7 +457,7 @@ function log(entry) {
 // 한 글자씩. 클릭 · 스페이스 · 엔터로 바로 끝까지
 function typeOut(card, box, instant) {
   const spans = [...card.querySelectorAll ? card.querySelectorAll(".tx") : []];
-  if (instant || !settings.typing || !spans.length) return;
+  if (instant || !settings.speed || !spans.length) return;
   const full = spans.map((s) => s.textContent);
   spans.forEach((s) => (s.textContent = ""));
   box.classList.add("typing");
@@ -224,7 +467,7 @@ function typeOut(card, box, instant) {
     ci++;
     spans[si].textContent = full[si].slice(0, ci);
     if (ci >= full[si].length) { si++; ci = 0; }
-  }, 22);
+  }, settings.speed);
   const finish = () => {
     clearInterval(timer);
     spans.forEach((s, i) => (s.textContent = full[i]));
@@ -260,6 +503,7 @@ function menuBar() {
     ff.classList.toggle("on", fastForward);
     if (fastForward && pending) pending();
   }, fastForward);
+  mk("설정", settingsScreen);
   mk("타이틀", titleScreen);
   return bar;
 }
@@ -335,14 +579,24 @@ function slotInfo(v) {
   return chap + ev + (v.at ? ` (${v.at})` : "");
 }
 
+// 저장 칸 그림 = 그 장면의 배경
+function slotThumb(v) {
+  if (!v) return "";
+  const s = steps[v.i];
+  const bg = s.k === "ev" ? BG_OF[STORY[s.ci].events[s.ei].id + BEAT[s.bi]] || BG_OF[STORY[s.ci].events[s.ei].id] : s.k === "yearend" ? BG_YEAREND : BG_CHAPTER;
+  return bg ? `url(art/bg/${bg}.webp)` : "";
+}
 function slotPicker(mode) {
-  const body = el("div");
+  const body = el("div", "slots");
   const w = overlay(mode === "저장" ? "저장하기" : "불러오기", body, []);
-  const keys = (mode === "저장" ? [] : [["자동 저장", KEY]]).concat(SLOTS.map((s) => [`${s}번 칸`, KEY + "-" + s]));
+  const keys = (mode === "저장" ? [] : [["자동 저장", KEY]]).concat(SLOTS.map((s) => [`${s}번 칸`, KEY + "-" + s]))
+    .concat(mode === "저장" ? [] : TEST_SLOTS.map((n, i) => [n, `${KEY}-test-${i + 1}`]));
   for (const [name, key] of keys) {
     const v = loadSave(key);
-    const b = el("button", "slot");
-    b.append(name, el("span", "sub", slotInfo(v)));
+    const b = el("button", "slot" + (v ? "" : " empty"));
+    b.style.setProperty("--thumb", slotThumb(v) || "none");
+    b.append(el("b", null, name), el("span", "sub", slotInfo(v)));
+    if (v && v.stage != null) b.append(el("span", "sub stage", "해리와의 사이 · " + STAGES[v.stage][1]));
     b.onclick = () => {
       if (mode === "저장") {
         const d = new Date();
@@ -365,19 +619,20 @@ function titleScreen() {
   st = null;
   document.querySelectorAll(".overlay").forEach((o) => o.remove());
   const saved = loadSave();
-  const btns = [button("처음부터", () => { st = fresh(); save(); render(); })];
+  const btns = [button("처음부터", pickVersion)];
   if (saved && saved.i > 0) btns.push(button("이어하기", () => { st = saved; render(); }));
   btns.push(button("불러오기", () => slotPicker("불러오기")));
   btns.push(button(`엔딩 목록 (${seenEndings().length}/${Object.keys(ENDINGS).length})`, endingList));
   btns.push(button(`설렘 앨범 (${album.size}/${MOODS.length})`, albumScreen));
   btns.push(button(`인물 사전 (${PROFILES.filter((p) => met.has(p.who)).length}/${PROFILES.length})`, profileScreen));
-  btns.push(button(`글자 효과: ${settings.typing ? "켬" : "끔"}`, () => { settings.typing = !settings.typing; store.set(SET_KEY, settings); titleScreen(); }));
-  btns.push(button(`소리: ${settings.sound ? "켬" : "끔"}`, () => { settings.sound = !settings.sound; store.set(SET_KEY, settings); titleScreen(); }));
+  btns.push(button("설정", settingsScreen));
   btns.push(button("음악 출처", creditsScreen));
+  if (UNLOCK) btns.push(button("미니게임 · 결투 연습", () => duelPractice(0))); // 테스트판만: 저장이 따로라 본 게임 기록을 건드리지 않음
   screen("해리포터 팬게임", { text: "악역영애 말포이", big: true }, [
     "원작 세계 그대로. 단 하나, 드레이코 말포이가 여자아이다.",
     "드라코니아 말포이. 가문의 의심을 피하면서, 해리 포터의 마음을 얻을 수 있을까.",
     { t: "비영리 팬 창작물입니다. 원작 저작권은 J.K. 롤링과 워너브라더스에 있습니다.", cls: "sub" },
+    ...(cleared() ? [{ t: `✦ 본 엔딩 ${seenEndings().length} / ${Object.keys(ENDINGS).length} — 엔딩 목록에 힌트가, 설정에 '선택 결과 미리 보기'가 열렸습니다.`, cls: "sub cleared" }] : []),
   ], btns);
   Stage.title();
 }
@@ -398,6 +653,76 @@ function paged(title, pages, page, reopen) {
   Stage.plain("title_bg");
 }
 
+// 새로 시작: 분량 고르기. 짧은 판은 줄 · 고른 뒤 글 조각 · 사건({2}·{3} 표시)을 건너뜀. 엔딩 조건 · ★ · 미니게임은 같음
+function pickVersion() {
+  const go = (v) => () => { settings.ver = v; store.set(SET_KEY, settings); st = fresh(); st.ver = v; save(); render(); };
+  screen(null, { text: "분량을 고르세요", big: true }, [
+    "엔딩 · 중요한 선택 · 미니게임은 세 판이 같습니다. 짧은 판일수록 글이 줄고, 작은 에피소드 몇 개를 건너뜁니다. 게임 중에도 설정에서 바꿀 수 있습니다.",
+  ], [button("라이트 — 핵심만 (약 2시간)", go(1)), button("미디움 — 대사와 장면을 적당히 (약 3시간)", go(2)),
+    button("하드 — 전부 (약 4~5시간)", go(3)), button("돌아가기", titleScreen)]);
+  Stage.plain("title_bg", "title"); // 타이틀 배치는 안내 글을 가림 → 일반 안내 화면으로
+}
+
+// 설정(겹창): 고르면 바로 적용 · 저장
+function settingsScreen() {
+  document.querySelectorAll(".overlay").forEach((o) => o.remove());
+  const body = el("div", "settings");
+  const keep = () => store.set(SET_KEY, settings);
+  const pick = (label, key, opts) => {
+    const row = el("div", "set-row");
+    row.append(el("span", "set-name", label));
+    for (const [name, val] of opts) {
+      const b = el("button", "set-opt" + (settings[key] === val ? " on" : ""), name);
+      b.onclick = () => { settings[key] = val; keep(); Stage.sound.volume(); settingsScreen(); };
+      row.append(b);
+    }
+    body.append(row);
+  };
+  const slide = (label, key) => {
+    const row = el("div", "set-row");
+    const r = el("input"), num = el("span", "set-num", Math.round(settings[key] * 100) + "");
+    r.type = "range"; r.min = 0; r.max = 100; r.step = 5; r.value = Math.round(settings[key] * 100);
+    r.oninput = () => { settings[key] = r.value / 100; num.textContent = r.value; keep(); Stage.sound.volume(); };
+    r.onchange = () => { if (key === "sfx") Stage.sound.play("choose"); };
+    row.append(el("span", "set-name", label), r, num);
+    body.append(row);
+  };
+  if (st) { // 게임 중: 이 판의 분량을 바꿈
+    const row = el("div", "set-row");
+    row.append(el("span", "set-name", "분량"));
+    for (const v of [1, 2, 3]) {
+      const b = el("button", "set-opt" + (verNow() === v ? " on" : ""), VER_NAME[v]);
+      b.onclick = () => { st.ver = v; settings.ver = v; store.set(SET_KEY, settings); save(); settingsScreen(); };
+      row.append(b);
+    }
+    body.append(row);
+  }
+  pick("글자 속도", "speed", [["느리게", 45], ["보통", 22], ["빠르게", 10], ["바로", 0]]);
+  pick("자동 진행", "autoK", [["느긋하게", 1.6], ["보통", 1], ["빠르게", 0.6]]);
+  pick("소리", "sound", [["켬", true], ["끔", false]]);
+  slide("음악 음량", "bgm");
+  slide("효과음 음량", "sfx");
+  pick("호감 변화 표시", "gain", [["켬", true], ["끔", false]]);
+  if (cleared()) pick("선택 결과 미리 보기", "peek", [["켬", true], ["끔", false]]);
+  else body.append(el("p", "sub", "엔딩을 한 번 보면 '선택 결과 미리 보기'가 열립니다."));
+  overlay("설정", body, []);
+}
+
+// 회차 요소: 엔딩을 하나라도 보면 못 본 엔딩의 조건 힌트가 보임
+const ENDING_HINT = {
+  "진엔딩": "학년마다 운명을 바꾸는 선택이 하나씩, 그리고 최종 결투. 여덟 번 모두 원작과 다른 길을 고르고 — 호감 90 이상 · 가문 의심 30 이하 · 그분의 의심 40 이하",
+  "해리": "호감 80 이상 · 라이벌보다 10 넘게 높게 · 가문 의심 50 이하",
+  "사랑의 도피": "호감 80 이상인데 가문 의심이 50을 넘은 채 끝난다",
+  "생존": "호감 30~79로 7학년을 마친다",
+  "엇갈린 마음 · 헤르미온느": "호감 80 이상이지만 헤르미온느가 바짝 따라붙었다",
+  "엇갈린 마음 · 지니": "호감 80 이상이지만 지니가 바짝 따라붙었다",
+  "엇갈린 마음 · 초": "호감 80 이상이지만 초가 바짝 따라붙었다",
+  "원작 몰락": "호감 30 미만으로 7학년을 마친다",
+  "철천지원수": "학년이 끝날 때 호감이 0",
+  "가문 파탄": "가문 의심이 100에 닿는다",
+  "처형": "그분의 의심이 100에 닿는다",
+};
+
 // 음악 출처(CC-BY 곡은 만든 사람 · 라이선스를 밝혀야 함)
 function creditsScreen() {
   const list = el("ul", "endings");
@@ -411,21 +736,54 @@ function creditsScreen() {
 
 function endingList(page = 0) {
   const seen = seenEndings();
-  const list = el("ul", "endings");
+  const items = [];
   for (const [key, [name, grade]] of Object.entries(ENDINGS)) {
     const li = el("li", seen.includes(key) ? "" : "locked");
     li.append(el("span", "grade", grade), seen.includes(key) ? name : "???");
     if (seen.includes(key)) { const b = el("button", "replay", "▶ 보기"); b.onclick = () => viewEnding(key); li.append(" ", b); }
-    list.append(li);
+    else if (seen.length && ENDING_HINT[key]) li.append(el("span", "hint", ENDING_HINT[key]));
+    items.push(li);
   }
-  paged("엔딩 목록", [[list]], page, endingList);
+  // 힌트가 붙으면 한 화면을 넘겨서 6개씩 쪽을 나눔
+  paged("엔딩 목록", chunk(items, 6).map((part) => { const list = el("ul", "endings"); part.forEach((li) => list.append(li)); return [list]; }), page, endingList);
+}
+
+// 결투 연습(테스트판): 결투 장면의 처음으로 바로 감. 그 장면이 나오는 조건(앞 선택)과 그 학년까지의 게이지를 맞춰 줌
+// 미니게임 · 결투 연습(테스트판): 미니게임이 있는 장면의 처음으로 바로 감. 그 장면이 나오는 조건(앞 선택)과 그 학년까지의 게이지를 맞춰 줌.
+// 끝나면(결과 글까지 보고) 이 목록의 같은 쪽으로 돌아옴. 판은 하드로(짧은 판에서 빠지는 사건도 있으니)
+const GAME_NAME = { "타이밍": "타이밍", "피하기": "피하기", "순서": "순서 기억", "주문": "주문 따라 쓰기", "마법약": "마법약 불 조절", "스니치": "스니치 추격", "결투": "결투" };
+function duelPractice(page = 0) {
+  if (!Number.isInteger(page)) page = (st && st.practicePage) || 0;
+  const items = [];
+  steps.forEach((s, i) => {
+    if (s.k !== "ev") return;
+    const ev = STORY[s.ci].events[s.ei], beat = ev.beats[s.bi];
+    if (!beat.game) return;
+    const g = beat.game, n = items.length;
+    const li = el("li");
+    li.append(el("span", "grade", `${s.ci + 1}학년`), `${ev.title} — ${GAME_NAME[g.kind] || g.kind}${g.kind === "결투" ? ` (${g.foe} · 난이도 ${g.lvl})` : ""} `);
+    const b = el("button", "replay", "▶ 해 보기");
+    b.onclick = () => {
+      st = fresh();
+      st.i = i;
+      st.ver = 3;
+      st.practice = true;
+      st.practicePage = Math.floor(n / 8);
+      for (let c = 0; c <= s.ci; c++) Object.assign(st.g, STORY[c].appear);
+      st.g["호감"] = Math.max(st.g["호감"] || 0, 60, ev.need || 0); // 호감 조건 글 · 사건이 막히지 않게
+      if (beat.if) st.picks[beat.if[0]] = beat.if[1][0];
+      render();
+    };
+    li.append(b);
+    items.push(li);
+  });
+  paged("미니게임 · 결투 연습", chunk(items, 8).map((part) => { const list = el("ul", "endings"); part.forEach((li) => list.append(li)); return [list]; }), page, duelPractice);
 }
 
 // 엔딩 다시 보기: 엔딩 그림 + 글(기록 · 저장은 건드리지 않음)
 function viewEnding(key) {
-  const [name, grade, ...lines] = ENDINGS[key];
-  screen(null, { text: name, big: true }, [el("p", "end-name", `${grade} · THE END`), ...lines], [button("엔딩 목록으로", endingList)]);
-  Stage.ending(key, grade);
+  endingReplay = true;
+  playEnding(key, [], [button("엔딩 목록으로", endingList)]);
 }
 
 // 설렘 · 시무룩 장면 전부 [열쇠, 장 제목, 사건 제목, 선택지]
@@ -433,12 +791,20 @@ const MOODS = [];
 STORY.forEach((c) => c.events.forEach((e) => e.beats.forEach((b, bi) => b.choices.forEach((ch, i) => {
   if (ch.mood) MOODS.push([`${e.id}${BEAT[bi]}:${i}`, c.title, e.title, ch]);
 }))));
-const CG_KEY = Object.fromEntries(Object.entries(CG_AT).map(([k, v]) => [v, k])); // CG 이름 → 그 CG 가 뜨는 장면(다시 보기용)
+// 앨범 CG 순서 = 이야기에서 뜨는 순서(사건 · 장면 차례, 같은 장면이면 고른 뒤 CG 가 뒤). 제목 표는 그림을 추가한 순서라 섞여 있었음
+const cgPlace = (key) => {
+  const [bk, idx] = key.split(":"), id = bk.slice(0, -1), bi = BEAT.indexOf(bk.slice(-1));
+  const i = steps.findIndex((s) => s.k === "ev" && STORY[s.ci].events[s.ei].id === id && s.bi === bi);
+  return (i < 0 ? 1e6 : i) * 10 + (idx == null ? 0 : 1 + +idx);
+};
+const CG_KEY = Object.fromEntries([...Object.entries(CG_AT), ...Object.entries(CG_LINE).map(([k, [, v]]) => [k, v])].map(([k, v]) => [v, k])); // CG 이름 → 그 CG 가 뜨는 장면(다시 보기용)
+const CG_ORDER = Object.entries(CG_TITLE).sort(([a], [b]) => (CG_KEY[a] ? cgPlace(CG_KEY[a]) : 1e9) - (CG_KEY[b] ? cgPlace(CG_KEY[b]) : 1e9));
 
 // 앨범: 1쪽 = CG 모음(그림 크게 보기 · ▶ 장면 다시 보기), 그다음 쪽들 = 설렘 · 시무룩 장면 5개씩(결과 글은 두 줄까지)
 function albumScreen(page = 0) {
-  const grid = el("div", "cg-grid");
-  for (const [id, name] of Object.entries(CG_TITLE)) {
+  const cells = [], PER = 15; // CG 는 15장씩 쪽을 나눔(38장이 한 화면을 넘김)
+  for (const [id, name] of CG_ORDER) {
+    const cgPage = Math.floor(cells.length / PER);
     const open = Stage.seen.has(id);
     const cell = el("div", "cg-cell");
     const b = el("button", "cg-thumb" + (open ? "" : " locked"));
@@ -449,17 +815,22 @@ function albumScreen(page = 0) {
     }
     b.append(el("span", "cap", open ? name : "?"));
     cell.append(b);
-    if (open && CG_KEY[id]) { const r = el("button", "cg-replay", "▶ 장면"); r.setAttribute("aria-label", name + " 장면 다시 보기"); r.onclick = () => replayScene(CG_KEY[id], 0); cell.append(r); }
-    grid.append(cell);
+    if (open && CG_KEY[id]) { const r = el("button", "cg-replay", "▶ 장면"); r.setAttribute("aria-label", name + " 장면 다시 보기"); r.onclick = () => replayScene(CG_KEY[id], cgPage); cell.append(r); }
+    cells.push(cell);
   }
-  const pages = [[el("p", "log-h", `CG (${Stage.seen.size}/${Object.keys(CG_TITLE).length}) · 그림을 누르면 크게, ▶ 장면 을 누르면 그 장면을 다시 봅니다`), grid]];
+  const pages = chunk(cells, PER).map((part) => {
+    const grid = el("div", "cg-grid");
+    part.forEach((c) => grid.append(c));
+    return [el("p", "log-h", `CG (${Stage.seen.size}/${Object.keys(CG_TITLE).length}) · 그림을 누르면 크게, ▶ 장면 을 누르면 그 장면을 다시 봅니다`), grid];
+  });
+  const cgPages = pages.length;
   let last = null;
   const items = MOODS.map(([key, chap, title, ch], n) => {
     const open = album.has(key);
     const item = el("div", "album-item" + (open ? "" : " locked"));
     if (chap !== last) { item.prepend(el("p", "log-h", chap)); last = chap; }
     item.append(el("div", "t", (ch.mood === "sad" ? "☁ " : "♡ ") + title), el("div", "r", open ? ch.result : "???"));
-    if (open) { const b = el("button", "replay", "▶ 장면 다시 보기"); b.onclick = () => replayScene(key, 1 + Math.floor(n / 5)); item.append(b); }
+    if (open) { const b = el("button", "replay", "▶ 장면 다시 보기"); b.onclick = () => replayScene(key, cgPages + Math.floor(n / 5)); item.append(b); }
     return item;
   });
   pages.push(...chunk(items, 5));
@@ -473,10 +844,13 @@ function replayScene(key, back = 0) {
   const chap = STORY.find((c) => c.events.some((e) => bk.startsWith(e.id)));
   const ev = chap.events.find((e) => bk.startsWith(e.id));
   const beat = ev.beats[BEAT.indexOf(bk.slice(-1))], c = idx != null ? beat.choices[+idx] : null;
-  const need = CG_IF[bk], picks = need ? { [need[0]]: need[1] } : {};
-  const items = beat.text.filter((t) => !t.g && (!t.if || (need && t.if[0] === need[0] && t.if[1].includes(need[1]))));
+  // 대사 줄에서 뜨는 CG(CG_LINE)가 조건 줄(예: 4-10b 에서 해리를 고른 길)에 있으면 그 조건으로 재생 — 안 그러면 그 줄이 빠져 CG 가 안 뜸
+  const lc = CG_LINE[bk], subs = lc ? [lc[0]] : [].concat(CG_WAIT[CG_AT[bk]] || []); // CG_WAIT 줄도 조건 줄이면 그 조건으로(7_13)
+  const lt = subs.length && beat.text.find((t) => subs.some((s) => (t.t || "").includes(s)));
+  const need = CG_IF[bk] || (lt && lt.if ? [lt.if[0], lt.if[1][0]] : null), picks = need ? { [need[0]]: need[1] } : {};
+  const items = beat.text.filter((t) => !t.g && verOk(t) && (!t.if || (need && t.if[0] === need[0] && t.if[1].includes(need[1]))));
   if (c) {
-    items.push({ t: `▸ ${c.label}`, cls: "picked" });
+    items.push({ t: `▸ ${c.label}`, cls: "picked", result: [bk, +idx, c.mood] }); // 결과 CG 는 고른 줄에서(장면 첫 줄부터 뜨지 않게)
     for (const line of c.result.split(" / ").filter(Boolean)) items.push({ t: line, cls: "result result-" + c.mood });
   }
   const { card, box } = screen("다시 보기 · " + chap.title, { text: ev.title }, [], []);
@@ -488,7 +862,6 @@ function replayScene(key, back = 0) {
   scene = { evId: null, card, flow, box };
   card.onclick = () => { if (pending) pending(); };
   playLines(items, () => { box.replaceChildren(button("앨범으로", () => albumScreen(back))); box.querySelector("button").focus(); }, true, null);
-  if (c) Stage.result(bk, +idx, c.mood);
 }
 
 // 인물 사전: 대사를 한 번이라도 들은 인물만 열림. 숨은 설정의 조건은 profiles.js 머리 참고
@@ -535,7 +908,7 @@ function openScene(chap, ev) {
 // 한 줄 타자. 끝나면(저절로든 클릭으로든) onEnd 한 번. 바로 보일 땐 null 을 돌려줌
 function typeLine(n, instant, onEnd) {
   const tx = n.querySelector ? n.querySelector(".tx") : null;
-  if (instant || !settings.typing || !tx || n.tag) { onEnd(); return null; }
+  if (instant || !settings.speed || !tx || n.tag) { onEnd(); return null; }
   const full = tx.textContent;
   let i = 0, over = false;
   tx.textContent = "";
@@ -546,7 +919,7 @@ function typeLine(n, instant, onEnd) {
     tx.textContent = full;
     onEnd();
   };
-  const timer = setInterval(() => { tx.textContent = full.slice(0, ++i); if (i >= full.length) finish(); }, 22);
+  const timer = setInterval(() => { tx.textContent = full.slice(0, ++i); if (i >= full.length) finish(); }, settings.speed);
   return finish;
 }
 
@@ -573,7 +946,7 @@ function playLines(items, done, waitAtEnd, readId) {
     // 빨리 넘기기 · 자동 진행: 줄이 다 나온 뒤 저절로 다음 줄(전환 카드가 떠 있으면 걷힐 때까지 기다림)
     const later = () => {
       const go = (ms) => setTimeout(() => { if (pending !== next) return; if (Stage.curtainUp()) return go(300); next(); }, ms);
-      if (fastForward) go(60); else if (settings.auto) go(1100 + (item.t || "").length * 45);
+      if (fastForward) go(60); else if (settings.auto) go((1100 + (item.t || "").length * 45) * settings.autoK);
     };
     typing = typeLine(n, fastForward || wasRead, () => {
       typing = null;
@@ -592,7 +965,19 @@ function playLines(items, done, waitAtEnd, readId) {
 }
 
 // ───────── 진행 ─────────
+// 고른 직후 게이지 변화를 잠깐 띄움(설정에서 끔)
+function showGain(d) {
+  const rows = GAUGE_VIEW.filter(([k]) => d[k]).map(([k, name, risky]) => [name, d[k], risky ? d[k] < 0 : d[k] > 0]);
+  if (!settings.gain || !rows.length) return;
+  document.querySelectorAll(".gain").forEach((n) => n.remove());
+  const box = el("div", "gain");
+  for (const [name, v, good] of rows) box.append(el("span", good ? "good" : "bad", `${name === "해리 호감" ? "♡ " : ""}${name} ${v > 0 ? "+" : ""}${v}`));
+  document.body.append(box);
+  setTimeout(() => box.remove(), 2400);
+}
+
 function advance() {
+  if (st.practice) return duelPractice(st.practicePage || 0); // 결투 연습: 결과까지 보고 목록으로(이야기를 이어 가면 마지막 결투는 바로 엔딩)
   st.after = null;
   st.i = dead(st.g) ? steps.length - 1 : st.i + 1;
   save();
@@ -608,12 +993,19 @@ function choose(ev, bi, idx) {
   remember(chosen, CHOSEN_KEY, `${key}:${idx}`);
   if (c.mood) remember(album, ALBUM_KEY, `${key}:${idx}`);
   log({ pick: ev.beats[bi].game ? (idx === 0 ? "성공" : "실패") : c.label });
+  showGain(c.d);
   save();
   if (scene) scene.box.replaceChildren();
   render();
 }
 
 const visible = (cond) => !cond || cond[1].includes(st.picks[cond[0]]);
+// 분량(라이트 1 · 미디움 2 · 하드 3): 줄 · 사건 · 고른 뒤 글 조각에 붙은 {23} 같은 표시 = 보이는 판
+const VER_NAME = { 1: "라이트", 2: "미디움", 3: "하드" };
+const verNow = () => (st && st.ver) || settings.ver || 3;
+const verOk = (x) => !x || !x.v || x.v.includes(String(verNow())); // v = 보이는 판의 모음("23" · "3" · "1" …)
+const resultParts = (r) => (r || "").split(" / ").filter(Boolean).map((p) => [p.match(/^\{([123]{1,3})\}\s*/), p])
+  .filter(([m]) => !m || m[1].includes(String(verNow()))).map(([m, p]) => (m ? p.slice(m[0].length) : p));
 const gaugeOk = (g) => !g || (g[2] === "미만" ? (st.g[g[0]] ?? 0) < g[1] : (st.g[g[0]] ?? 0) >= g[1]);
 const choiceOk = (c) => !c.need || (st.g[c.need[0]] ?? 0) >= c.need[1];
 // 질투 사건: 그 라이벌이 해리 호감에 RIVAL_MARGIN 이내로 따라붙었을 때만(엇갈린 마음 엔딩과 같은 선) — balance.py 와 같게
@@ -629,8 +1021,8 @@ function render() {
     if (st.stage == null) stageNote(step.ci); // 첫 학년: 알림 없이 시작 단계만
     save();
     log({ h: chap.title });
-    chap.intro.forEach((t) => log(t));
-    const r = screen(null, { text: chap.title, big: true }, chap.intro, [button("시작", advance)], null, "chap" + step.ci);
+    chap.intro.filter(verOk).forEach((t) => log(t));
+    const r = screen(null, { text: chap.title, big: true }, chap.intro.filter(verOk), [button("시작", advance)], null, "chap" + step.ci);
     Stage.plain(BG_CHAPTER, "school");
     Stage.mode("chapter");
     return r;
@@ -650,26 +1042,26 @@ function render() {
     return r;
   }
   const ev = chap.events[step.ei];
+  // 진엔딩 길이면 최종 결투가 끝나자마자 '전투가 끝난 아침'(폐허의 포옹)을 보여 줌 — 19년 후 승강장보다 먼저
+  if (ev.id === "7-90" && step.bi === 0 && st.after == null && !st.morning && ending(st.g) === "진엔딩") return trueMorning();
   const beat = ev.beats[step.bi];
   const key = ev.id + BEAT[step.bi];
   // 나올지 말지는 고르기 전에만 따짐 — 고른 뒤 게이지가 바뀌어 조건이 깨져도 결과 글은 보여 줘야 함
-  if (st.after == null && ((ev.need && st.g["호감"] < ev.need) || !visible(beat.if) || !jealousOk(ev))) { st.i++; return render(); }
+  if (st.after == null && ((ev.need && st.g["호감"] < ev.need) || !visible(beat.if) || !jealousOk(ev) || !verOk(ev))) { st.i++; return render(); }
 
   if (st.after != null) { // 고른 뒤: 같은 카드에 이어서
     const c = beat.choices[st.after];
     const sc = openScene(chap, ev);
     sc.box.replaceChildren();
     const items = [{ t: beat.game ? (st.after === 0 ? "성공!" : "실패……") : `▸ ${c.label}`, cls: "picked" }];
-    for (const line of (c.result || "").split(" / ").filter(Boolean)) items.push({ t: line, cls: "result" + (c.mood ? " result-" + c.mood : "") });
-    // 시무룩 · 두근 표시는 해리의 반응을 다 본 뒤에
-    if (c.mood) items.push({ t: c.mood === "sad" ? "☁ 시무룩……" : "♡ 두근", cls: "mood mood-" + c.mood });
+    for (const line of resultParts(c.result)) items.push({ t: line, cls: "result" + (c.mood ? " result-" + c.mood : "") });
     const note = stageNote(step.ci);
     if (note) { items.push(note); save(); }
     Stage.result(key, st.after, c.mood);
     return playLines(items, advance, true, `${key}:r${st.after}`); // 고른 뒤엔 늘 한 번 더 눌러야 넘어감
   }
 
-  const paras = beat.text.filter((t) => visible(t.if) && gaugeOk(t.g));
+  const paras = beat.text.filter((t) => visible(t.if) && gaugeOk(t.g) && verOk(t));
   if (!beat.choices.length && !paras.length) { st.i++; return render(); } // 보일 글이 없는 장면은 건너뜀
   const sc = openScene(chap, ev);
   Stage.beat(key, st.picks);
@@ -710,7 +1102,7 @@ function showChoices(ev, bi, beat, key) {
   scene.box.replaceChildren(...shown.map(([c, i], n) => {
     const b = button(c.label, () => choose(ev, bi, i), n);
     if (chosen.has(`${key}:${i}`)) b.classList.add("chosen");
-    if (DEBUG) b.append(el("span", "delta", fmt(c.d, true) + (c.star ? " ★" : "") + (c.need ? ` (${c.need[0]} ${c.need[1]}↑)` : "")));
+    if (DEBUG || (settings.peek && cleared())) b.append(el("span", "delta", fmt(c.d, true) + (c.star ? " ★" : "") + (c.need ? ` (${c.need[0]} ${c.need[1]}↑)` : "")));
     return b;
   }));
   fastForward = false; // 선택지에서 멈춤
@@ -723,16 +1115,23 @@ function gameInScene(ev, bi, beat) {
   fastForward = false; // 미니게임 앞에서 멈춤
   const area = el("div", "mg");
   scene.flow.append(el("p", "mg-prompt", beat.game.prompt), area);
-  const start = button("시작", () => {
+  const run = () => {
     scene.box.replaceChildren();
+    area.replaceChildren();
     app.classList.add("playing");
     stopGame = MINIGAMES[beat.game.kind](area, (ok) => {
       stopGame = null;
       app.classList.remove("playing");
-      area.remove();
-      choose(ev, bi, ok ? 0 : 1);
+      if (ok) { area.remove(); return choose(ev, bi, 0); }
+      // 실패: 바로 넘기지 않고 다시 할지 물음(되감기는 선택지까지만 돌아가서 미니게임 실패를 되돌리기 어려웠음)
+      area.replaceChildren(el("p", "mg-info", "실패했습니다. 다시 도전할 수 있습니다."));
+      const again = button("다시 도전", run), go = button("실패한 채로 진행", () => { area.remove(); choose(ev, bi, 1); });
+      go.classList.add("skip");
+      scene.box.replaceChildren(again, go);
+      again.focus({ preventScroll: true });
     }, beat.game.prompt, beat.game); // 장면 설명: 피하기 장애물 그림 · 결투 상대(foe · lvl)
-  });
+  };
+  const start = button("시작", run);
   const skip = button("건너뛰기 (실패로 처리)", () => { area.remove(); choose(ev, bi, 1); });
   skip.classList.add("skip");
   scene.box.replaceChildren(start, skip);
@@ -740,15 +1139,45 @@ function gameInScene(ev, bi, beat) {
   window.scrollTo(0, document.body.scrollHeight || 0);
 }
 
+const MIDGAME_END = new Set(["철천지원수", "가문 파탄", "처형"]); // 학년 중간에 끝나는 엔딩: 그때 학년 그림 그대로
+let endingReplay = false;
+// 엔딩 재생(11-29): 장면을 차례로 대사로 → THE END 카드. once = 이 장면 하나만 보고 부를 함수(진엔딩 아침은 최종 결투 바로 뒤에 봄)
+function playEnding(key, extras, buttons, from = 0, once = null) {
+  const [name, grade] = ENDINGS[key], parts = ENDING_SCENES[key], part = parts[from];
+  if (!part) {
+    screen(null, { text: name, big: true }, [el("p", "end-name", `${grade} · THE END`), ...extras], buttons);
+    return Stage.ending(parts[parts.length - 1].art || key, grade); // 마지막 장면의 그림을 그대로
+  }
+  const { card, box } = screen(null, { text: part.title }, [], []);
+  if (!MIDGAME_END.has(key) || endingReplay) Stage.event("7-13", 6, (st && st.picks) || {}, null); // 7학년 인물 그림(다시 보기에선 학년 정보가 비어 1학년이 나왔음)
+  Stage.plain(part.bg, grade === "실패" ? "sad" : "ending");
+  if (part.art) Stage.ending(part.art, grade);
+  Stage.mode("dialog");
+  const flow = el("div", "flow");
+  card.insertBefore(flow, box);
+  scene = { evId: `end:${key}:${from}`, card, flow, box };
+  card.onclick = (e) => { if (!(e.target.closest && e.target.closest("button")) && pending) pending(); };
+  const p = (st && st.picks) || {}, g = (st && st.g) || {};
+  const items = part.lines.map((l) => (typeof l === "string" ? { t: l } : Array.isArray(l) ? { who: l[0], t: l[1], face: l[2] } : l))
+    .filter((l) => !l.when || l.when(p, g));
+  playLines(items, () => {
+    const next = parts[from + 1];
+    box.replaceChildren(once ? button("계속", once) : button(next ? `${next.title} ▶` : "▶", () => playEnding(key, extras, buttons, from + 1)));
+  }, true);
+}
+function trueMorning() {
+  endingReplay = false;
+  playEnding("진엔딩", [], [], 0, () => { st.morning = true; save(); render(); });
+}
 function endScreen() {
   const key = ending(st.g);
-  const [name, grade, ...lines] = ENDINGS[key];
   markSeen(key);
+  if (key === "진엔딩") markSeen("해리"); // 진엔딩은 해리 엔딩의 승강장까지 보여 주므로 함께 열림
   fastForward = false;
-  const extras = grade === "실패" ? [] : EXTRAS.filter(([ok]) => ok(st.picks)).map(([, line]) => line);
-  screen(null, { text: name, big: true }, [el("p", "end-name", `${grade} · THE END`), ...lines, ...extras],
-    [button("처음부터 다시", () => { st = fresh(); save(); render(); }), button("타이틀로", titleScreen)]);
-  Stage.ending(key, grade);
+  endingReplay = false;
+  const extras = ENDINGS[key][1] === "실패" ? [] : EXTRAS.filter(([ok]) => ok(st.picks)).map(([, line]) => line);
+  // 진엔딩의 '전투가 끝난 아침'은 이미 최종 결투 직후에 봤으므로 그 다음부터
+  playEnding(key, extras, [button("처음부터 다시", () => { st = fresh(); save(); render(); }), button("타이틀로", titleScreen)], key === "진엔딩" ? 1 : 0);
 }
 
 // ───────── 편의 기능: 되감기 · 숨기기 · 빠른 저장/불러오기 ─────────
@@ -818,5 +1247,35 @@ if (UNLOCK) {
   store.set(SEEN_KEY, Object.keys(ENDINGS));
   PROFILES.forEach((p) => { met.add(p.who); p.secrets.forEach(([need]) => { if (typeof need === "string") (need.includes(":") ? chosen : read).add(need); }); });
   bestStage = STAGES.length - 1;
+  // 불러오기 칸에 '진엔딩으로 가는 선택(testpath.js, tools/balance.py --export)'으로 간 학년 끝 상태를 넣어 둠
+  if (typeof BEST_PICKS !== "undefined") {
+    st = fresh();
+    const snap = (name) => { TEST_SLOTS.push(name); store.set(`${KEY}-test-${TEST_SLOTS.length}`, { ...JSON.parse(JSON.stringify(st)), log: [], at: "최선의 선택" }); };
+    for (let i = 0; i < steps.length && steps[i].k !== "end"; i++) {
+      const s = steps[i], chap = STORY[s.ci];
+      st.i = i;
+      if (s.k === "chap") {
+        if (s.ci > 0) snap(`테스트 · ${s.ci}학년 끝`);
+        for (const [k, v] of Object.entries(chap.appear)) if (!(k in st.g)) st.g[k] = v;
+        stageNote(s.ci);
+        continue;
+      }
+      if (s.k === "yearend") {
+        for (const [k, v] of Object.entries(chap.drift || {})) if (k in st.g) st.g[k] = clamp(st.g[k] + v);
+        st.drifted.push(s.ci);
+        stageNote(s.ci);
+        continue;
+      }
+      const ev = chap.events[s.ei], beat = ev.beats[s.bi], key = ev.id + BEAT[s.bi];
+      if (ev.id === "7-13" && s.bi === 0) snap("테스트 · 최종 결투 앞");
+      if ((ev.need && st.g["호감"] < ev.need) || !visible(beat.if) || !jealousOk(ev) || !beat.choices.length) continue;
+      let idx = BEST_PICKS[key];
+      if (idx == null || !choiceOk(beat.choices[idx])) idx = beat.choices.findIndex(choiceOk);
+      for (const [k, v] of Object.entries(beat.choices[idx].d)) st.g[k] = clamp(st.g[k] + v);
+      st.picks[key] = idx;
+      stageNote(s.ci);
+    }
+    st = null;
+  }
 }
 titleScreen();

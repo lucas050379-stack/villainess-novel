@@ -55,7 +55,7 @@ const tally = {};
 let games = 0;
 for (let run = 0; run < 400; run++) {
   __api.titleScreen();
-  buttons().find((b) => label(b) === "처음부터").onclick();
+  buttons().find((b) => label(b) === "처음부터").onclick(); buttons().find((b) => label(b).startsWith(["라이트", "미디움", "하드"][run % 3])).onclick(); // 분량은 세 판을 번갈아
   for (let k = 0; ; k++) {
     if (k > 60000) throw new Error("끝나지 않음 at " + __api.st.i);
     if (text(app).includes("THE END")) break;
@@ -75,3 +75,4 @@ const seen = JSON.parse(store["villainess-malfoy-endings"]);
 console.log("400판 무작위 완주:", tally);
 console.log("미니게임 장면 지남:", games, "· 엔딩 목록에 모인 수:", seen.length);
 console.log("무대 호출:", JSON.stringify(stageCalls), "· 본 CG:", Stage.seen.size, "/", Object.keys(CG_AT).length);
+console.log("못 본 CG 자리:", Object.keys(CG_AT).filter((k) => !Stage.seen.has(CG_AT[k]) && !Stage.seen.has(k)).join(" · ") || "없음");
