@@ -1,0 +1,105 @@
+"""C:/dev/source/villainess-malfoy/art 의 생성 원본 → 게임 art/ (webp, 배경색 번짐 정리).
+C:/dev/tools/sprite-gen/.venv/Scripts/python.exe tools/import_art.py
+원본은 건드리지 않음. 결과 목록은 art/manifest.js(stage.js 가 읽음).
+"""
+import json
+from pathlib import Path
+import numpy as np
+from PIL import Image
+
+SRC = Path(r"C:\dev\source\villainess-malfoy\art")
+DST = Path(__file__).resolve().parent.parent / "art"
+GREEN_KEY = {"umbridge", "lockhart", "fudge"}  # cast_gen.py 와 같게: 분홍 옷은 초록 키로 뽑았음
+
+
+def clean_sprite(src, key):
+    """가장자리(반투명) 픽셀에 남은 키 색만 지움 — 안쪽(불투명)은 보라 · 분홍 옷이라 건드리지 않음."""
+    a = np.array(Image.open(src).convert("RGBA")).astype(int)
+    r, g, b, al = a[..., 0], a[..., 1], a[..., 2], a[..., 3]
+    edge = (al > 0) & (al < 250)
+    if key == "magenta":
+        m = edge & (r - g > 20) & (b - g > 20)
+        a[..., 2] = np.where(m, np.minimum(b, g), b)
+        a[..., 0] = np.where(m, np.minimum(r, g + 40), r)
+    else:
+        m = edge & (g - r > 40) & (g - b > 40)
+        a[..., 1] = np.where(m, np.maximum(r, b), g)
+    a[..., 3] = np.where(al >= 248, 255, al)  # 몸이 250~253 으로 살짝 비치던 것 막음
+    im = Image.fromarray(a.astype("uint8"), "RGBA")
+    return im
+
+
+def save_sprite(src, name, key="magenta"):
+    out = DST / "char" / f"{name}.webp"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    clean_sprite(src, key).save(out, quality=88, method=5)
+    return name
+
+
+def save_wide(src, folder, name):
+    out = DST / folder / f"{name}.webp"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    Image.open(src).convert("RGB").save(out, quality=84, method=5)
+    return name
+
+
+def pngs(d):
+    return sorted(p for p in (SRC / d).glob("*.png")
+                  if not p.name.endswith(".raw.png") and not p.name.startswith("_") and "_v1" not in p.name)
+
+
+if __name__ == "__main__":
+    man = {"char": [], "bg": [], "cg": [], "ending": []}
+    # 인물: 기본 판 · 표정 · 어린 판(young_) · 옷(outfit_)
+    man["char"].append(save_sprite(SRC / "draconia_robe.png", "draconia"))
+    man["char"].append(save_sprite(SRC / "harry_front.png", "harry"))
+    for p in pngs("cast"):
+        man["char"].append(save_sprite(p, p.stem, "green" if p.stem in GREEN_KEY else "magenta"))
+    for p in pngs("expr"):
+        who = p.stem.split("_")[0]
+        man["char"].append(save_sprite(p, p.stem, "green" if who in GREEN_KEY else "magenta"))
+    for p in pngs("young"):
+        man["char"].append(save_sprite(p, "young_" + p.stem))
+    for p in pngs("outfit"):
+        man["char"].append(save_sprite(p, "outfit_" + p.stem))
+    for n in ("harry_ball", "harry_quidditch"):  # 망토 없는 판은 생성 실패 — 망토 걸친 첫 판을 씀
+        if not (SRC / "outfit" / f"{n}.png").exists() and (SRC / "outfit" / "_v1" / f"{n}.png").exists():
+            man["char"].append(save_sprite(SRC / "outfit" / "_v1" / f"{n}.png", "outfit_" + n))
+    for d in ("bg", "cg", "ending"):
+        for p in pngs(d):
+            man[d].append(save_wide(p, d, p.stem))
+    # 깜빡임: 눈 감은 판에서 '기본 판과 달라진 얼굴 부분'만 남긴 겹침 그림(stage.js 가 잠깐씩 얹음)
+    from PIL import ImageFilter
+    for base_src, blink_src, name in [(SRC / "draconia_robe.png", SRC / "blink" / "draconia.png", "blink_draconia"),
+                                      (SRC / "young" / "draconia.png", SRC / "blink" / "young_draconia.png", "blink_young_draconia")]:
+        if not blink_src.exists():
+            continue
+        b, k = clean_sprite(base_src, "magenta"), clean_sprite(blink_src, "magenta")
+        A, K = np.array(b).astype(int), np.array(k).astype(int)
+        h, w = A.shape[:2]
+        diff = np.abs(A[..., :3] - K[..., :3]).sum(-1) > 45
+        face = np.zeros_like(diff)
+        face[int(h * .04):int(h * .32), int(w * .25):int(w * .75)] = True  # 얼굴 높이만(옷 · 머리 끝 흔들림은 무시)
+        m = Image.fromarray(((diff & face) * 255).astype("uint8")).filter(ImageFilter.MaxFilter(9)).filter(ImageFilter.GaussianBlur(3))
+        over = k.copy()
+        over.putalpha(Image.fromarray(np.minimum(np.array(m), K[..., 3]).astype("uint8")))
+        over.save(DST / "char" / f"{name}.webp", quality=90, method=5)
+        man["char"].append(name)
+        print(name, "달라진 픽셀", int((diff & face).sum()))
+    # 미니게임 소품: 둘레를 잘라 256px 안으로(art/props)
+    (DST / "props").mkdir(parents=True, exist_ok=True)
+    man["props"] = []
+    for p in pngs("props"):
+        key = "green" if p.stem in ("stun_spell", "potion_purple", "potion_red") else "magenta"  # gen_props.py 와 같게
+        im = clean_sprite(p, key)
+        im = im.crop(im.getbbox())
+        im.thumbnail((256, 256))
+        im.save(DST / "props" / f"{p.stem}.webp", quality=90, method=5)
+        man["props"].append(p.stem)
+    save_wide(SRC / "title" / "title_bg.png", "title", "title_bg")
+    Image.open(SRC / "title" / "logo.png").convert("RGBA").save(DST / "title" / "logo.webp", quality=90, method=5)
+    # file:// 에서도 읽히게 JSON 대신 스크립트로(stage.js 가 CHARS 로 표정 · 어린 판이 있는지 봄)
+    (DST / "manifest.js").write_text("// tools/import_art.py 가 만든 파일\nconst ART = " + json.dumps(man, ensure_ascii=False)
+                                     + ";\nconst CHARS = new Set(ART.char);\n", encoding="utf-8")
+    (DST / "manifest.json").unlink(missing_ok=True)
+    print({k: len(v) for k, v in man.items()})
