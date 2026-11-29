@@ -81,13 +81,19 @@ if __name__ == "__main__":
         h, w = A.shape[:2]
         diff = np.abs(A[..., :3] - K[..., :3]).sum(-1) > 45
         face = np.zeros_like(diff)
-        face[int(h * .04):int(h * .32), int(w * .25):int(w * .75)] = True  # 얼굴 높이만(옷 · 머리 끝 흔들림은 무시)
-        m = Image.fromarray(((diff & face) * 255).astype("uint8")).filter(ImageFilter.MaxFilter(9)).filter(ImageFilter.GaussianBlur(3))
+        face[int(h * .04):int(h * .32), int(w * .25):int(w * .75)] = True
+        # 11-29 사용자: 눈 감을 때 위쪽에 잔상 — 눈 감은 판은 머리카락 결까지 조금씩 달라 그 선들이 겹쳐 보였음.
+        # 눈 높이의 좁은 띠만 남기고(달라진 픽셀이 가장 몰린 줄 ± 2.5%), 가는 선(머리카락)은 깎아 내 덩어리(눈꺼풀)만 겹침
+        rows = (diff & face).sum(1); ey = int(np.argmax(np.convolve(rows, np.ones(15), "same")))
+        face[:max(0, ey - int(h * .028))] = False; face[ey + int(h * .025):] = False
+        solid = Image.fromarray(((diff & face) * 255).astype("uint8")).filter(ImageFilter.MinFilter(5))
+        m = solid.filter(ImageFilter.MaxFilter(15)).filter(ImageFilter.GaussianBlur(3))
+        m = Image.fromarray(np.minimum(np.array(m), face * 255).astype("uint8"))
         over = k.copy()
         over.putalpha(Image.fromarray(np.minimum(np.array(m), K[..., 3]).astype("uint8")))
         over.save(DST / "char" / f"{name}.webp", quality=90, method=5)
         man["char"].append(name)
-        print(name, "달라진 픽셀", int((diff & face).sum()))
+        print(name, "눈 줄", ey, "겹치는 픽셀", int((np.array(m) > 20).sum()))
     # 미니게임 소품: 둘레를 잘라 256px 안으로(art/props)
     (DST / "props").mkdir(parents=True, exist_ok=True)
     man["props"] = []
