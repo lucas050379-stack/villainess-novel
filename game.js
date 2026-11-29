@@ -44,7 +44,7 @@ const ENDING_SCENES = {
       ["아버지", "……포터. 그 얘기는 나중에 하지. 차라도 마시면서."],
       "원작에는 없는 아침이다. 매번 드라코니아는 운명이 정해 둔 길 대신 다른 길을 골랐고, 마지막에는 해리 옆에 섰다.",
     ] },
-    { title: "그 뒤의 일 · 재판", bg: "courtroom", lines: [
+    { casual: true, title: "그 뒤의 일 · 재판", bg: "courtroom", lines: [
       "전쟁이 끝나고 석 달. 마법부 지하 재판정에 말포이 가 세 사람이 나란히 앉는다.",
       "증인석에 해리가 선다. 방청석이 웅성거린다. 포터가 말포이 편을 든다고.",
       ["해리", "마지막 밤에 말포이 가는 우리 편에 섰습니다. 저는 그 자리에 있었어요. 저를 몇 번이나 살린 사람도 이 집 딸이고요.", "serious"],
@@ -54,7 +54,7 @@ const ENDING_SCENES = {
       { who: "대부", t: "증인으로 하나 덧붙이지. 그 아이는 내가 가르친 학생 중 가장 성가신 아이였다. 그리고 가장 옳았다.", when: (p) => p["7-10b"] === 0 },
       "판결은 짧았다. 벌금은 무거웠지만, 아즈카반이라는 말은 끝내 나오지 않았다.",
     ] },
-    { title: "그 뒤의 일 · 1년 뒤 크리스마스", bg: "manor_drawing_room", lines: [
+    { casual: true, title: "그 뒤의 일 · 1년 뒤 크리스마스", bg: "manor_drawing_room", lines: [
       "1년 뒤 크리스마스. 말포이 저택 만찬 식탁에 처음으로 자리가 하나 더 놓인다.",
       ["해리", "……포크가 왜 네 개야?", "surprised"],
       ["드라코니아", "바깥쪽부터 써. 아버지가 보고 계셔.", "smirk"],
@@ -88,7 +88,7 @@ const ENDING_SCENES = {
       ["드라코니아", "……약속했어. 이번엔 지켜.", "blush"],
       "해리가 드라코니아의 이마에 이마를 댄다. 주변의 소란이 멀어진다.",
     ] },
-    { title: "그 뒤의 일 · 재판", bg: "courtroom", lines: [
+    { casual: true, title: "그 뒤의 일 · 재판", bg: "courtroom", lines: [
       "전쟁이 끝나고 석 달. 마법부 지하 재판정. 말포이 가 세 사람이 피고석에 앉는다.",
       "드라코니아는 증인석의 해리를 본다. 해리는 긴장하면 늘 귀를 만진다. 지금도.",
       ["해리", "드라코니아는 마지막 밤에 제 옆에 있었습니다. 그게 전부예요. 그거면 충분하잖아요.", "serious"],
@@ -97,7 +97,7 @@ const ENDING_SCENES = {
       { who: "대부", t: "포터의 증언은 늘 그렇듯 엉성하군. 다만 이번만은 틀린 데가 없다.", when: (p) => p["7-10b"] === 0 },
       "말포이 가는 가문을 지켰다. 마지막 밤에 딸이 어느 편에 섰는지가, 가문을 구했다.",
     ] },
-    { title: "그 뒤의 일 · 저택의 손님", bg: "manor_drawing_room", lines: [
+    { casual: true, title: "그 뒤의 일 · 저택의 손님", bg: "manor_drawing_room", lines: [
       "아버지는 1년 동안 포터라는 이름을 입에 올리지 않았다. 2년째 크리스마스에, 만찬 식탁에 자리 하나를 더 놓으라고 했다.",
       ["해리", "안녕하세요, 말포이 씨. 초대해 주셔서……", "blush"],
       ["아버지", "초대한 적 없네. 자리가 하나 남았을 뿐이지."],
@@ -123,7 +123,7 @@ const ENDING_SCENES = {
       ["해리", "난 이모네 계단 밑 벽장에서 자랐어. 이름 같은 건 아무래도 돼.", "smile"],
       "드라코니아가 웃는다. 울면서 웃는다.",
     ] },
-    { title: "그 뒤의 일 · 고드릭 골짜기", bg: "muggle_street", lines: [
+    { casual: true, title: "그 뒤의 일 · 고드릭 골짜기", bg: "muggle_street", lines: [
       "둘은 그해 여름, 고드릭 골짜기의 작은 집으로 들어갔다. 지붕이 새고, 부엌 문이 잘 닫히지 않는 집이었다.",
       ["해리", "레파로! ……어, 지붕이 아니라 양동이가 고쳐졌네.", "surprised"],
       ["드라코니아", "비켜. 말포이는 지붕 하나 못 고치는 집에서 자라지 않았어.", "smirk"],
@@ -133,7 +133,7 @@ const ENDING_SCENES = {
       ["드라코니아", "아니. 그냥 바람 소리야.", "sad"],
       "해리는 더 묻지 않는다. 대신 그날 밤, 창가에 부엉이용 물그릇을 하나 놓아 둔다.",
     ] },
-    { title: "그 뒤의 일 · 일요일 점심", bg: "burrow", lines: [
+    { casual: true, title: "그 뒤의 일 · 일요일 점심", bg: "burrow", lines: [
       "일요일마다 둘은 버로우의 점심에 불려 간다. 위즐리 부인은 드라코니아의 접시를 늘 두 번 채운다.",
       ["론", "말포이가 우리 집 부엌에 앉아 있는 게 아직도 꿈 같아.", "surprised"],
       { who: "헤르미온느", t: "론, 3년째야. 이제 익숙해질 때도 됐잖아.", face: "smile", when: (p) => p["7-06a"] === 2 },
@@ -158,7 +158,7 @@ const ENDING_SCENES = {
       ["어머니", "……괜찮니?"],
       ["드라코니아", "네. 정말로요.", "smile"],
     ] },
-    { title: "그 뒤의 일 · 재판", bg: "courtroom", lines: [
+    { casual: true, title: "그 뒤의 일 · 재판", bg: "courtroom", lines: [
       "재판정에서 말포이 가는 벌금과 감시를 받았다. 원작보다 훨씬 가벼운 값이었다.",
       ["아버지", "……살아남았군. 우리 셋 다."],
       ["어머니", "그 애 덕분이에요, 루시우스. 당신도 알잖아요.", "sad"],
@@ -188,7 +188,7 @@ const ENDING_SCENES = {
       "드라코니아는 부서진 기둥 뒤에서 그걸 본다. 들고 온 물병을 쥔 채, 들어갈 자리가 없다.",
       "해리는 분명 드라코니아를 좋아했다. 다만 그보다 조금 더 오래, 조금 더 가까이 곁에 있던 사람이 있었다.",
     ] },
-    { title: "그 뒤의 일 · 성 뭉고", bg: "hospital_wing", lines: [
+    { casual: true, title: "그 뒤의 일 · 성 뭉고", bg: "hospital_wing", lines: [
       "드라코니아는 성 뭉고 병원의 치유사가 되었다. 혼자 사는 작은 집과 병원 사이를 오가는 날들이다.",
       "어느 겨울, 오러 훈련에서 팔을 다친 해리가 실려 온다. 헤르미온느가 따라 들어온다.",
       ["해리", "……말포이? 여기서 일해?", "surprised"],
@@ -212,7 +212,7 @@ const ENDING_SCENES = {
       "드라코니아는 부서진 기둥 뒤에서 그걸 본다. 내밀려던 손을 망토 속으로 거둔다. 한 걸음 늦었다.",
       "해리는 분명 드라코니아를 좋아했다. 다만 버로우의 부엌에는, 언제나 해리의 자리를 비워 두는 사람이 있었다.",
     ] },
-    { title: "그 뒤의 일 · 경기장", bg: "quidditch_pitch", lines: [
+    { casual: true, title: "그 뒤의 일 · 경기장", bg: "quidditch_pitch", lines: [
       "드라코니아는 치유사가 되었다. 어쩌다 보니 퀴디치 팀의 전속 치유사다. 지니 위즐리가 뛰는 팀이다.",
       ["지니", "말포이, 손목 좀 봐 줘. 또 블러저 맞았어.", "sad"],
       ["드라코니아", "막을 생각은 안 하고 몸으로 받으니까 그렇지.", "smirk"],
@@ -237,7 +237,7 @@ const ENDING_SCENES = {
       "드라코니아는 그 손끝을 보다가, 돌아선다.",
       "해리는 분명 드라코니아를 좋아했다. 다만 첫사랑이라는 건, 생각보다 오래 남는 법이었다.",
     ] },
-    { title: "그 뒤의 일 · 찻집", bg: "tea_shop", lines: [
+    { casual: true, title: "그 뒤의 일 · 찻집", bg: "tea_shop", lines: [
       "드라코니아는 치유사가 되었다. 일요일 오후마다 호그스미드 찻집의 창가 자리에 혼자 앉는다.",
       "어느 일요일, 문에 달린 종이 울리고 해리와 초가 들어온다. 셋 다 그 자리를 알아본다.",
       ["초", "……드라코니아? 같이 앉아도 될까?", "smile"],
@@ -658,7 +658,7 @@ function pickVersion() {
   const go = (v) => () => { settings.ver = v; store.set(SET_KEY, settings); st = fresh(); st.ver = v; save(); render(); };
   screen(null, { text: "분량을 고르세요", big: true }, [
     "엔딩 · 중요한 선택 · 미니게임은 세 판이 같습니다. 짧은 판일수록 글이 줄고, 작은 에피소드 몇 개를 건너뜁니다. 게임 중에도 설정에서 바꿀 수 있습니다.",
-  ], [button("라이트 — 핵심만 (약 2시간)", go(1)), button("미디움 — 대사와 장면을 적당히 (약 3시간)", go(2)),
+  ], [button("라이트 — 핵심만 (약 2시간)", go(1)), button("노말 — 대사와 장면을 적당히 (약 3시간)", go(2)),
     button("하드 — 전부 (약 4~5시간)", go(3)), button("돌아가기", titleScreen)]);
   Stage.plain("title_bg", "title"); // 타이틀 배치는 안내 글을 가림 → 일반 안내 화면으로
 }
@@ -1000,8 +1000,8 @@ function choose(ev, bi, idx) {
 }
 
 const visible = (cond) => !cond || cond[1].includes(st.picks[cond[0]]);
-// 분량(라이트 1 · 미디움 2 · 하드 3): 줄 · 사건 · 고른 뒤 글 조각에 붙은 {23} 같은 표시 = 보이는 판
-const VER_NAME = { 1: "라이트", 2: "미디움", 3: "하드" };
+// 분량(라이트 1 · 노말 2 · 하드 3): 줄 · 사건 · 고른 뒤 글 조각에 붙은 {23} 같은 표시 = 보이는 판
+const VER_NAME = { 1: "라이트", 2: "노말", 3: "하드" };
 const verNow = () => (st && st.ver) || settings.ver || 3;
 const verOk = (x) => !x || !x.v || x.v.includes(String(verNow())); // v = 보이는 판의 모음("23" · "3" · "1" …)
 const resultParts = (r) => (r || "").split(" / ").filter(Boolean).map((p) => [p.match(/^\{([123]{1,3})\}\s*/), p])
@@ -1042,6 +1042,10 @@ function render() {
     return r;
   }
   const ev = chap.events[step.ei];
+  for (let j = st.i + 1, n = 0; j < steps.length && n < 3; j++) { // 다음 사건 셋의 그림을 미리 받기
+    const s = steps[j];
+    if (s.k === "ev" && s.bi === 0) { Stage.preload(STORY[s.ci].events[s.ei].id); n++; }
+  }
   // 진엔딩 길이면 최종 결투가 끝나자마자 '전투가 끝난 아침'(폐허의 포옹)을 보여 줌 — 19년 후 승강장보다 먼저
   if (ev.id === "7-90" && step.bi === 0 && st.after == null && !st.morning && ending(st.g) === "진엔딩") return trueMorning();
   const beat = ev.beats[step.bi];
@@ -1151,6 +1155,7 @@ function playEnding(key, extras, buttons, from = 0, once = null) {
   const { card, box } = screen(null, { text: part.title }, [], []);
   if (!MIDGAME_END.has(key) || endingReplay) Stage.event("7-13", 6, (st && st.picks) || {}, null); // 7학년 인물 그림(다시 보기에선 학년 정보가 비어 1학년이 나왔음)
   Stage.plain(part.bg, grade === "실패" ? "sad" : "ending");
+  if (part.casual) Stage.outfit({ draconia: "outfit_draconia_casual", harry: "outfit_harry_casual" }); // 시간이 흐른 장면은 사복
   if (part.art) Stage.ending(part.art, grade);
   Stage.mode("dialog");
   const flow = el("div", "flow");

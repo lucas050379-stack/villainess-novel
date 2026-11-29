@@ -55,7 +55,7 @@ const tally = {};
 let games = 0;
 for (let run = 0; run < 400; run++) {
   __api.titleScreen();
-  buttons().find((b) => label(b) === "처음부터").onclick(); buttons().find((b) => label(b).startsWith(["라이트", "미디움", "하드"][run % 3])).onclick(); // 분량은 세 판을 번갈아
+  buttons().find((b) => label(b) === "처음부터").onclick(); buttons().find((b) => label(b).startsWith(["라이트", "노말", "하드"][run % 3])).onclick(); // 분량은 세 판을 번갈아
   for (let k = 0; ; k++) {
     if (k > 60000) throw new Error("끝나지 않음 at " + __api.st.i);
     if (text(app).includes("THE END")) break;

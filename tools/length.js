@@ -1,5 +1,5 @@
-// 판별(라이트 1 · 미디움 2 · 하드 3) 한 판 분량: 진엔딩 길(testpath.js BEST_PICKS)로 지나갈 때 보이는 글자 · 줄 · 사건 · 선택 수와 학년별 글자.
-// node tools/length.js          — 목표: 라이트 ≈ 하드의 1/4, 미디움 ≈ 1/2
+// 판별(라이트 1 · 노말 2 · 하드 3) 한 판 분량: 진엔딩 길(testpath.js BEST_PICKS)로 지나갈 때 보이는 글자 · 줄 · 사건 · 선택 수와 학년별 글자.
+// node tools/length.js          — 목표: 라이트 ≈ 하드의 1/4, 노말 ≈ 1/2
 const vm = require("vm"), fs = require("fs"), path = require("path");
 const dir = path.join(__dirname, "..");
 const c = {};
@@ -39,5 +39,5 @@ function run(v) {
   return { chars, lines, events, choices, games, year };
 }
 const R = [1, 2, 3].map(run);
-const name = ["라이트", "미디움", "하드"];
+const name = ["라이트", "노말", "하드"];
 R.forEach((r, i) => console.log(`${name[i]}: 글 ${r.chars}자(하드의 ${Math.round((r.chars / R[2].chars) * 100)}%) · ${r.lines}줄 · 사건 ${r.events} · 선택 ${r.choices} · 미니게임 ${r.games} · 학년별 ${r.year.map((y, j) => `${j + 1}:${Math.round((y / R[2].year[j]) * 100)}%`).join(" ")}`));

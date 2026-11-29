@@ -105,6 +105,6 @@ for (const k of ext) refs.add(String(k).replace(/[a-e]?(:\d)?$/, ""));
 for (const c of STORY) for (const e of c.events)
   if (e.v && refs.has(e.id) && e.beats.some((b) => b.choices.length)) err(`${e.id}: 분량 표시({${e.v}})로 빠지는 사건인데 다른 곳이 이 사건의 선택을 씀`);
 const byVer = [1, 2, 3].map((v) => STORY.reduce((a, c) => a + c.events.filter((e) => (e.v || "123").includes(v)).length, 0));
-console.log(`판별 사건 수: 라이트 ${byVer[0]} · 미디움 ${byVer[1]} · 하드 ${byVer[2]}`);
+console.log(`판별 사건 수: 라이트 ${byVer[0]} · 노말 ${byVer[1]} · 하드 ${byVer[2]}`);
 console.log(bad.length ? `문제 ${bad.length}\n` + bad.join("\n") : "문제 0");
 process.exit(bad.length ? 1 : 0);

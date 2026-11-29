@@ -54,7 +54,7 @@ const Stage = (() => {
   function sprite(who, m) {
     const base = SPRITE_OF[who];
     if (!base) return null;
-    const outfit = (OUTFIT_OF[ctx.beat] || OUTFIT_OF[ctx.ev] || {})[base];
+    const outfit = (OUTFIT_OF[ctx.beat] || OUTFIT_OF[ctx.ev] || ctx.outfit || {})[base]; // ctx.outfit = 엔딩 '그 뒤의 일'의 사복
     if (outfit) return outfit;
     const young = ctx.ci <= 2 && YOUNG.has(base);
     const face = faces[who] || (m === "flutter" ? (base === "draconia" && !young ? "blush" : "smile") : m === "sad" ? "sad" : null);
@@ -230,7 +230,17 @@ const Stage = (() => {
   }
   curtain.addEventListener("click", (e) => { e.stopPropagation(); closeCurtain(); });
 
+  // 미리 받기(11-29): 웹에서 CG · 앞 그림이 뜨는 순간에 받느라 늦게 뜨거나 비어 보이지 않게, 다가올 사건의 그림을 먼저 받아 둠
+  const fetched = new Set();
+  const prefetch = (u) => { if (!fetched.has(u)) { fetched.add(u); new Image().src = u; } };
   return {
+    outfit(map) { ctx.outfit = map; redraw(); },
+    preload(evId) {
+      const mine = (k) => k === evId || (k.startsWith(evId) && /^[a-e](:|$)/.test(k.slice(evId.length)));
+      for (const [k, b] of Object.entries(BG_OF)) if (mine(k)) prefetch(src("bg", b));
+      const cgs = [...Object.entries(CG_AT).filter(([k]) => mine(k)).map(([, c]) => c), ...Object.entries(CG_LINE).filter(([k]) => mine(k)).map(([, v]) => v[1])];
+      for (const c of cgs) { prefetch(src("cg", c)); if ((ART.cgmove || []).includes(c + "_start")) prefetch(src("cgmove", c + "_start")); }
+    },
     seen,
     sound: S,
     curtainUp: () => curtain.classList.contains("show") && !curtain.classList.contains("out"),
