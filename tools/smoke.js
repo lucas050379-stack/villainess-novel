@@ -30,7 +30,7 @@ const text = (n) => [n.t || "", ...(n.children || []).map((c) => (typeof c === "
 const app = node("main");
 const store = { "villainess-malfoy-settings": '{"typing":false}' };
 global.document = { getElementById: () => app, createElement: (t) => node(t), addEventListener() {},
-  querySelectorAll: () => [], querySelector: () => null, body: { append() {} } };
+  querySelectorAll: () => [], querySelector: () => null, body: { append() {} }, documentElement: node("html") };
 global.window = { scrollTo() {} };
 global.location = { search: "" };
 global.localStorage = { getItem: (k) => store[k] ?? null, setItem: (k, v) => { store[k] = v; } };

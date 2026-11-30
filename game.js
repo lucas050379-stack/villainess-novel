@@ -416,6 +416,7 @@ const SLOTS = ["1", "2", "3", "4", "5", "6"];
 const TEST_SLOTS = []; // 테스트판: 최선의 선택으로 간 학년 끝 상태(불러오기 전용, 열 때마다 새로 만듦)
 const READ_KEY = NS + "-read";       // 읽은 화면(빨리 넘기기)
 const CHOSEN_KEY = NS + "-chosen";   // 고른 적 있는 선택지(흐리게)
+const YEARS_KEY = NS + "-years";     // 학년마다 시작할 때의 상태(학년 골라 다시 하기)
 const ALBUM_KEY = NS + "-album";     // 본 설렘 · 시무룩 장면
 const SET_KEY = NS + "-settings";
 const MET_KEY = NS + "-met";         // 대사를 들은 인물(인물 사전)
@@ -426,7 +427,9 @@ const album = new Set(store.get(ALBUM_KEY, []));
 const met = new Set(store.get(MET_KEY, ["드라코니아"]));
 let bestStage = store.get(BEST_KEY, 0);
 // speed = 글자 하나에 ms(0 = 바로) · autoK = 자동 진행 기다림 배수 · bgm/sfx = 음량 0~1 · gain = 호감 변화 표시 · peek = 선택 결과 미리 보기(엔딩을 본 뒤)
-const settings = Object.assign({ ver: 3, typing: true, sound: true, auto: false, speed: 22, autoK: 1, bgm: 1, sfx: 1, gain: true, peek: false }, store.get(SET_KEY, {}));
+const settings = Object.assign({ ver: 3, typing: true, sound: true, auto: false, speed: 22, autoK: 1, bgm: 1, sfx: 1, gain: true, peek: false, fs: 1 }, store.get(SET_KEY, {}));
+const applyFs = () => document.documentElement.style.setProperty("--fs", settings.fs);
+applyFs();
 if (!settings.typing) { settings.speed = 0; settings.typing = true; } // 옛 '글자 효과 끔' 저장값
 const cleared = () => seenEndings().length > 0;
 const remember = (set, key, k) => { if (!set.has(k)) { set.add(k); store.set(key, [...set]); } };
@@ -663,6 +666,7 @@ function titleScreen() {
   const btns = [button("처음부터", pickVersion)];
   if (saved && saved.i > 0) btns.push(button("이어하기", () => { st = saved; render(); }));
   btns.push(button("불러오기", () => slotPicker("불러오기")));
+  if (Object.keys(store.get(YEARS_KEY, {})).length > 1) btns.push(button("학년 골라 시작", yearPicker));
   btns.push(button(`엔딩 목록 (${seenEndings().length}/${Object.keys(ENDINGS).length})`, endingList));
   btns.push(button(`설렘 앨범 (${album.size}/${MOODS.length})`, albumScreen));
   btns.push(button(`인물 사전 (${PROFILES.filter((p) => met.has(p.who)).length}/${PROFILES.length})`, profileScreen));
@@ -703,6 +707,19 @@ function paged(title, pages, page, reopen) {
   Stage.plain("title_bg");
 }
 
+// 학년 골라 시작: 그 학년에 처음 들어섰을 때의 수치 · 선택 기록으로 다시(가장 최근에 지나간 판)
+function yearPicker() {
+  const y = store.get(YEARS_KEY, {});
+  const btns = Object.keys(y).sort((a, b) => a - b).map((ci) => {
+    const s = y[ci];
+    return button(`${STORY[ci].title} — ${VER_NAME[s.ver || 3]} · 호감 ${s.g["호감"] ?? 0}`, () => { st = JSON.parse(JSON.stringify(s)); save(); render(); });
+  });
+  screen(null, { text: "학년 골라 시작", big: true }, [
+    "그 학년에 들어섰을 때의 수치와 지난 선택 그대로 다시 시작합니다. 지금 이어하기 기록은 이걸로 바뀝니다.",
+  ], [...btns, button("돌아가기", titleScreen)]);
+  Stage.plain("title_bg", "title");
+}
+
 // 새로 시작: 분량 고르기. 짧은 판은 줄 · 고른 뒤 글 조각 · 사건({2}·{3} 표시)을 건너뜀. 엔딩 조건 · ★ · 미니게임은 같음
 function pickVersion() {
   const go = (v) => () => { settings.ver = v; store.set(SET_KEY, settings); st = fresh(); st.ver = v; save(); render(); };
@@ -723,7 +740,7 @@ function settingsScreen() {
     row.append(el("span", "set-name", label));
     for (const [name, val] of opts) {
       const b = el("button", "set-opt" + (settings[key] === val ? " on" : ""), name);
-      b.onclick = () => { settings[key] = val; keep(); Stage.sound.volume(); settingsScreen(); };
+      b.onclick = () => { settings[key] = val; keep(); Stage.sound.volume(); applyFs(); settingsScreen(); };
       row.append(b);
     }
     body.append(row);
@@ -747,6 +764,7 @@ function settingsScreen() {
     }
     body.append(row);
   }
+  pick("글자 크기", "fs", [["작게", 0.9], ["보통", 1], ["크게", 1.15], ["아주 크게", 1.3]]);
   pick("글자 속도", "speed", [["느리게", 45], ["보통", 22], ["빠르게", 10], ["바로", 0]]);
   pick("자동 진행", "autoK", [["느긋하게", 1.6], ["보통", 1], ["빠르게", 0.6]]);
   pick("소리", "sound", [["켬", true], ["끔", false]]);
@@ -1123,6 +1141,7 @@ function render() {
     if (st.yearCi !== step.ci) { st.yearStart = { ...st.g }; st.yearCi = step.ci; } // 학년 끝에 '이번 학년 변화'를 보여 주려고
     if (st.stage == null) stageNote(step.ci); // 첫 학년: 알림 없이 시작 단계만
     save();
+    if (!st.practice) { const y = store.get(YEARS_KEY, {}); y[step.ci] = JSON.parse(JSON.stringify({ ...st, log: [] })); store.set(YEARS_KEY, y); }
     log({ h: chap.title });
     chap.intro.filter(verOk).forEach((t) => log(t));
     const r = screen(null, { text: chap.title, big: true }, chap.intro.filter(verOk), [button("시작", advance)], null, "chap" + step.ci);

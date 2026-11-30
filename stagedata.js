@@ -20,7 +20,7 @@ const BG_OF = {
   "2-14": "corridor_day", "2-82": "library", "2-15": "slytherin_common_room", "2-16": "forbidden_forest", "2-17": "chamber_secret",
   "2-18": "corridor_day", "2-90": "corridor_night", "2-19": "manor_study", "2-80": "manor_bedroom",
   "2-31": "greenhouse", "2-32": "library", "2-33": "grounds_day", "2-34": "great_hall_night",
-  "3-01": "inn", "3-02": "train_compartment", "3-03": "divination_room", "3-04": "paddock", "3-05": "classroom",
+  "3-01": "magic_alley", "3-02": "train_compartment", "3-03": "divination_room", "3-04": "paddock", "3-05": "classroom",
   "3-06": "corridor_night", "3-07": "quidditch_pitch", "3-08": "pub", "3-09": "village_snow", "3-10": "corridor_day",
   "3-81": "village_snow", "3-11": "great_hall_day", "3-12": "classroom", "3-20": "quidditch_pitch", "3-21": "potions_dungeon",
   "3-13": "paddock", "3-14": "library", "3-15": "shrieking_shack", "3-16": "hospital_wing", "3-17": "great_hall_day",
