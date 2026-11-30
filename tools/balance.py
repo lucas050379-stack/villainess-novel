@@ -39,7 +39,7 @@ def dead(g):
 def apply(g, d):
     g = dict(g)
     for k, v in d.items():
-        g[k] = max(0, min(100, g[k] + v))
+        g[k] = max(0, min(100, round(g[k] + v, 1)))  # game.js clamp 과 같게(소수 한 자리)
     return g
 
 
@@ -187,7 +187,7 @@ if __name__ == "__main__":
             print(f"{p:.0%}", {k: f"{v / 5000:.0%}" for k, v in sorted(t.items(), key=lambda kv: -kv[1])})
         sys.exit()
     if "--savvy" in sys.argv:
-        hv = lambda d: d.get("호감", 0)
+        hv = lambda d: d.get("호감", 0) * 3  # 12-02 호감을 학년별 0.2~0.4 배로 줄였음 — 사람은 수치를 모르니 원래 크기로 견줌
         def player(know, careful, weight):
             def pick(c, g, gm):
                 r = range(len(c))

@@ -388,6 +388,16 @@ function stageOf(g, ci) {
   STAGES.forEach(([min], i) => { if ((g["호감"] ?? 0) >= min) s = i; });
   return s === STAGES.length - 1 && ci < 5 ? s - 1 : s;
 }
+// 12-02 사용자: 호감은 단계마다 0~100 으로 보임(다 차면 다음 단계 0 부터, 연인까지 500). 안쪽 값 · 경계(STAGES)는 그대로
+function heartView(v, ci) {
+  const s = stageOf({ "호감": v }, ci), lo = STAGES[s][0], hi = STAGES[s + 1] ? STAGES[s + 1][0] : 100;
+  const pct = Math.max(0, Math.min(100, Math.floor(((v ?? 0) - lo) / (hi - lo) * 100 + 1e-9)));
+  return { s, pct, pts: s * 100 + pct };
+}
+const nowCi = () => { const s = st && steps[st.i]; return s && s.ci != null ? s.ci : STORY.length - 1; };
+const heartDelta = (v, d) => heartView(clamp(v + d), nowCi()).pts - heartView(v, nowCi()).pts; // 호감 변화를 단계 점수로
+const fmtShowD = (d) => (st && "호감" in d ? { ...d, "호감": heartDelta(st.g["호감"] ?? 0, d["호감"]) } : d);
+const fmtShow = (d) => fmt(fmtShowD(d), true);
 // 단계가 바뀌었으면 알림 한 줄(처음엔 조용히 기억만). 가장 높이 간 단계는 판을 넘어 남김(인물 사전)
 function stageNote(ci) {
   const s = stageOf(st.g, ci), old = st.stage;
@@ -399,7 +409,7 @@ function stageNote(ci) {
 }
 
 // ───────── 상태 · 저장 ─────────
-const clamp = (v) => Math.max(0, Math.min(100, v));
+const clamp = (v) => Math.max(0, Math.min(100, Math.round(v * 10) / 10)); // 12-02 호감 · 라이벌은 소수 한 자리(0.1 을 더할 때 생기는 오차를 반올림)
 const fresh = () => ({ i: 0, g: {}, picks: {}, after: null, drifted: [], log: [] });
 let st = null;
 let stopGame = null;
@@ -515,8 +525,10 @@ function menuBar() {
   if (st.stage != null) { // 해리와의 사이: 하트 · 단계 이름 · 호감 막대(11-30)
     const s = el("span", "stage-now"), fill = el("i"), bar2 = el("span", "sn-bar");
     bar2.append(fill);
-    fill.style.width = Math.max(0, Math.min(100, st.g["호감"] ?? 0)) + "%";
-    s.append(el("b", null, "♥"), el("span", "sn-label", "해리와의 사이"), el("span", "sn-name", STAGES[st.stage][1]), bar2);
+    const hv = heartView(st.g["호감"], nowCi()); // 지금 단계와 그 단계 안에서 찬 정도(다 차면 다음 단계 0 부터)
+    fill.style.width = hv.pct + "%";
+    s.title = `${STAGES[hv.s][1]} ${hv.pct} / 100`;
+    s.append(el("b", null, "♥"), el("span", "sn-label", "해리와의 사이"), el("span", "sn-name", STAGES[hv.s][1]), bar2);
     bar.append(s);
   }
   // 12-01 아이콘 버튼 6개(그림 art/ui/icon_*.webp, 이름은 마우스를 올리면) — 나머지는 '메뉴' 안으로
@@ -712,7 +724,7 @@ function yearPicker() {
   const y = store.get(YEARS_KEY, {});
   const btns = Object.keys(y).sort((a, b) => a - b).map((ci) => {
     const s = y[ci];
-    return button(`${STORY[ci].title} — ${VER_NAME[s.ver || 3]} · 호감 ${s.g["호감"] ?? 0}`, () => { st = JSON.parse(JSON.stringify(s)); save(); render(); });
+    return button(`${STORY[ci].title} — ${VER_NAME[s.ver || 3]} · ${STAGES[heartView(s.g["호감"], +ci).s][1]}`, () => { st = JSON.parse(JSON.stringify(s)); save(); render(); });
   });
   screen(null, { text: "학년 골라 시작", big: true }, [
     "그 학년에 들어섰을 때의 수치와 지난 선택 그대로 다시 시작합니다. 지금 이어하기 기록은 이걸로 바뀝니다.",
@@ -778,14 +790,14 @@ function settingsScreen() {
 
 // 회차 요소: 엔딩을 하나라도 보면 못 본 엔딩의 조건 힌트가 보임
 const ENDING_HINT = {
-  "진엔딩": "학년마다 운명을 바꾸는 선택이 하나씩, 그리고 최종 결투. 여덟 번 모두 정해진 길 대신 다른 길을 고르고 — 호감 90 이상 · 가문 의심 30 이하 · 그분의 의심 40 이하",
-  "해리": "호감 80 이상 · 라이벌보다 10 넘게 높게 · 가문 의심 50 이하",
-  "사랑의 도피": "호감 80 이상인데 가문 의심이 50을 넘은 채 끝난다",
-  "생존": "호감 30~79로 7학년을 마친다",
-  "엇갈린 마음 · 헤르미온느": "호감 80 이상이지만 헤르미온느가 바짝 따라붙었다",
-  "엇갈린 마음 · 지니": "호감 80 이상이지만 지니가 바짝 따라붙었다",
-  "엇갈린 마음 · 초": "호감 80 이상이지만 초가 바짝 따라붙었다",
-  "원작 몰락": "호감 30 미만으로 7학년을 마친다",
+  "진엔딩": "학년마다 운명을 바꾸는 선택이 하나씩, 그리고 최종 결투. 여덟 번 모두 정해진 길 대신 다른 길을 고르고 — '연인' 단계 절반 이상 · 가문 의심 30 이하 · 그분의 의심 40 이하",
+  "해리": "'연인' 단계 · 라이벌이 바짝 따라붙지 않게 · 가문 의심 50 이하",
+  "사랑의 도피": "'연인' 단계인데 가문 의심이 50을 넘은 채 끝난다",
+  "생존": "'신경 쓰이는 애' ~ '특별한 사이' 단계로 7학년을 마친다",
+  "엇갈린 마음 · 헤르미온느": "'연인' 단계지만 헤르미온느가 바짝 따라붙었다",
+  "엇갈린 마음 · 지니": "'연인' 단계지만 지니가 바짝 따라붙었다",
+  "엇갈린 마음 · 초": "'연인' 단계지만 초가 바짝 따라붙었다",
+  "원작 몰락": "'라이벌' 단계 이하로 7학년을 마친다",
   "철천지원수": "학년이 끝날 때 호감이 0",
   "가문 파탄": "가문 의심이 100에 닿는다",
   "처형": "그분의 의심이 100에 닿는다",
@@ -841,7 +853,7 @@ function duelPractice(page = 0) {
       st.practice = true;
       st.practicePage = Math.floor(n / 8);
       for (let c = 0; c <= s.ci; c++) Object.assign(st.g, STORY[c].appear);
-      st.g["호감"] = Math.max(st.g["호감"] || 0, 60, ev.need || 0); // 호감 조건 글 · 사건이 막히지 않게
+      st.g["호감"] = 100; // 호감 조건 글 · 사건이 막히지 않게(12-02 조건이 학년별로 85 까지)
       if (beat.if) st.picks[beat.if[0]] = beat.if[1][0];
       render();
     };
@@ -1099,6 +1111,7 @@ function advance() {
 
 function choose(ev, bi, idx) {
   const c = ev.beats[bi].choices[idx];
+  const shown = fmtShowD(c.d); // 바뀌기 전 호감 기준 단계 점수
   for (const [k, v] of Object.entries(c.d)) st.g[k] = clamp(st.g[k] + v);
   const key = ev.id + BEAT[bi];
   st.picks[key] = idx;
@@ -1106,7 +1119,7 @@ function choose(ev, bi, idx) {
   remember(chosen, CHOSEN_KEY, `${key}:${idx}`);
   if (c.mood) remember(album, ALBUM_KEY, `${key}:${idx}`);
   log({ pick: ev.beats[bi].game ? (idx === 0 ? "성공" : "실패") : c.label });
-  showGain(c.d);
+  showGain(shown);
   save();
   if (scene) scene.box.replaceChildren();
   render();
@@ -1205,18 +1218,22 @@ function gaugeReport() {
   box.append(el("p", "log-h", "이번 학년 성적표"));
   for (const [k, name, risky] of GAUGE_VIEW) {
     if (!(k in st.g)) continue;
-    const v = st.g[k], d = v - ((st.yearStart || {})[k] ?? v);
+    let v = st.g[k], d = Math.round(v - ((st.yearStart || {})[k] ?? v)), shownV = Math.round(v);
+    if (k === "호감") { // 단계 안 0~100 · 변화는 단계 점수(단계를 넘으면 100 단위로)
+      const now = heartView(v, nowCi()), was = heartView((st.yearStart || {})[k] ?? v, nowCi());
+      v = now.pct; shownV = `${STAGES[now.s][1]} ${now.pct}`; d = now.pts - was.pts;
+    }
     const row = el("div", "gauge" + (risky ? " risky" : ""));
     const bar = el("div", "gauge-bar");
     const fill = el("div", "gauge-fill");
     fill.style.width = v + "%";
     bar.append(fill);
     const delta = el("span", "gauge-delta " + (d > 0 ? "up" : d < 0 ? "down" : ""), d ? (d > 0 ? `+${d}` : `${d}`) : "±0");
-    const num = el("span", "gauge-num", String(v));
+    const num = el("span", "gauge-num", String(shownV));
     row.append(el("span", "gauge-name", name), bar, num, delta);
     box.append(row);
   }
-  box.append(el("p", "sub", `해리와 이어지려면 7학년 끝에 호감 80 이상 · 라이벌보다 ${RIVAL_MARGIN} 넘게 높게 · 가문 의심 50 이하. 의심이나 볼드모트 의심이 100이 되면 그 자리에서 끝.`));
+  box.append(el("p", "sub", `해리와 이어지려면 7학년 끝에 '연인' 단계 · 라이벌이 바짝 따라붙지 않게 · 가문 의심 50 이하. 의심이나 볼드모트 의심이 100이 되면 그 자리에서 끝.`));
   return box;
 }
 
@@ -1231,7 +1248,7 @@ function showChoices(ev, bi, beat, key) {
     const b = button(c.label, () => choose(ev, bi, i), n);
     if (chosen.has(`${key}:${i}`)) b.classList.add("chosen");
     if (DEBUG || (settings.peek && cleared())) b.append(el("span", "delta", fmt(c.d, true) + (c.star ? " ★" : "") + (c.need ? ` (${c.need[0]} ${c.need[1]}↑)` : "")));
-    else if (chosen.has(`${key}:${i}`) && Object.keys(c.d || {}).length) b.append(el("span", "delta", fmt(c.d, true))); // 고른 적 있는 선택지는 수치만(12-02 사용자)
+    else if (chosen.has(`${key}:${i}`) && Object.keys(c.d || {}).length) b.append(el("span", "delta", fmtShow(c.d))); // 고른 적 있는 선택지는 수치만(12-02 사용자) — 호감은 단계 점수
     return b;
   }));
   fastForward = false; cgSkip = false; // 선택지에서 멈춤

@@ -76,10 +76,15 @@ const Stage = (() => {
     if (url && !slot.classList.contains("on")) { slot.classList.remove("enter"); void slot.offsetWidth; slot.classList.add("enter"); } // 처음 나올 때만 미끄러져 등장
     show(img, url);
     slot.classList.toggle("on", !!url);
-    slot.style.setProperty("--h", SMALL[SPRITE_OF[who]] || 1);
-    slot.classList.toggle("close", !(SPRITE_OF[who] in SMALL)); // 전신 그림이 아니면 가까이(허벅지에서 자름)
-    // 12-02 학년별 키(학생만, 바닥 맞춤): 그림은 3~7학년 크기가 같아 3학년부터 다 자라 보였음. 1~2학년은 그림 자체가 작음
-    slot.style.setProperty("--g", YOUNG.has(SPRITE_OF[who]) ? [1, 1, .92, .92, .96, .96, 1][ctx.ci] ?? 1 : 1);
+    const size = () => {
+      slot.style.setProperty("--h", SMALL[SPRITE_OF[who]] || 1);
+      slot.classList.toggle("close", !(SPRITE_OF[who] in SMALL)); // 전신 그림이 아니면 가까이(허벅지에서 자름)
+      // 12-02 학년별 키(학생만, 바닥 맞춤): 그림은 3~7학년 크기가 같아 3학년부터 다 자라 보였음. 1~2학년은 그림 자체가 작음
+      slot.style.setProperty("--g", YOUNG.has(SPRITE_OF[who]) ? [1, 1, .92, .92, .96, .96, 1][ctx.ci] ?? 1 : 1);
+    };
+    // 12-02 사용자: 해리 → 아라고그(1.3배 전신)에서 해리가 커졌다 작아짐 — 새 그림을 불러오는 동안 옛 그림이 새 자리 크기로 보였음 → 다 불러온 뒤 크기를 바꿈
+    img.onload = img.onerror = null; // 앞 인물의 예약이 뒤늦게 남은 크기로 덮지 않게
+    if (!url || img.complete) size(); else img.onload = img.onerror = () => { img.onload = img.onerror = null; size(); };
     slot.classList.toggle("dim", !active);
     // 깜빡임: blink_<그림 이름> 겹침 그림이 있으면(tools/import_art.py 가 blink/ 의 눈 감은 판에서 눈 띠만 잘라 만듦)
     const bl = name && CHARS.has("blink_" + name) ? src("char", "blink_" + name) : null; // 깜빡임 판이 있는 그림이면 누구든

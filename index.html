@@ -41,7 +41,7 @@
   .hud { color: var(--dim); font-size: 13px; text-align: right; margin-top: 10px; min-height: 1em; }
   .sub { color: var(--dim); font-size: 14px; }
   .gauges { margin: 18px 0 4px; padding-top: 6px; border-top: 1px solid var(--line); }
-  .gauge { display: grid; grid-template-columns: 140px 1fr 34px 44px; align-items: center; gap: 10px; margin: 8px 0; font-size: 14px; }
+  .gauge { display: grid; grid-template-columns: 140px 1fr 120px 48px; align-items: center; gap: 10px; margin: 8px 0; font-size: 14px; }
   .gauge-name { color: var(--ink); }
   .gauge-bar { height: 10px; background: #0b110e; border: 1px solid var(--line); border-radius: 5px; overflow: hidden; }
   .gauge-fill { height: 100%; background: var(--gold); }
@@ -331,15 +331,14 @@
   @keyframes flash { from { opacity: .85; } to { opacity: 0; } }
   /* 장면 도중 시간 · 장소가 넘어갈 때: 잠깐 어두워졌다 밝아짐(12-02) */
   body.skip #stage::before { content: ""; position: absolute; inset: 0; z-index: 5; background: #000; animation: skipfade .9s ease-in-out forwards; }
-  @keyframes skipfade { 0% { opacity: 0; } 35% { opacity: .92; } 100% { opacity: 0; } }
+  @keyframes skipfade { 0%, 30% { opacity: 1; } 100% { opacity: 0; } } /* 바뀐 배경이 먼저 보이지 않게 검게 시작 */
   body.shake #stage { animation: shake .45s ease-in-out; }
   @keyframes shake { 20% { transform: translate(-9px, 4px); } 40% { transform: translate(8px, -5px); } 60% { transform: translate(-6px, 3px); } 80% { transform: translate(4px, -2px); } }
   /* 장면 전환 카드 */
   #curtain { position: fixed; inset: 0; z-index: 20; background: #050807; display: none; flex-direction: column; align-items: center;
     justify-content: center; gap: 10px; color: #e6e1d3; text-align: center; cursor: pointer; }
-  #curtain.show { display: flex; animation: curtainIn .35s ease-out; }
+  #curtain.show { display: flex; } /* 12-02 바로 검게 — 서서히 나타나면 그 사이 새 배경 · 글이 비쳐 '먼저 나온 뒤 까매짐' */
   #curtain.out { animation: curtainOut .65s ease-in forwards; }
-  @keyframes curtainIn { from { opacity: 0; } }
   @keyframes curtainOut { to { opacity: 0; } }
   #curtain .c-chap { font-size: 14px; letter-spacing: .2em; color: var(--dim); }
   #curtain .c-place { font-size: 30px; font-weight: 900; letter-spacing: .08em; color: var(--gold); animation: rise .7s ease-out; }

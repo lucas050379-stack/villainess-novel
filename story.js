@@ -10,7 +10,7 @@ const STORY = [
   "drift": {
    "의심": 8,
    "호감": -3,
-   "헤르미온느": 5
+   "헤르미온느": 7.5
   },
   "intro": [],
   "events": [
@@ -282,7 +282,7 @@ const STORY = [
         "mood": "flutter",
         "d": {
          "의심": 4,
-         "호감": 6
+         "호감": 1.2
         },
         "star": false,
         "need": null
@@ -293,7 +293,7 @@ const STORY = [
         "mood": null,
         "d": {
          "의심": -6,
-         "호감": -2
+         "호감": -0.4
         },
         "star": false,
         "need": null
@@ -507,8 +507,8 @@ const STORY = [
         "mood": "sad",
         "d": {
          "의심": -5,
-         "호감": -6,
-         "헤르미온느": 3
+         "호감": -1.2,
+         "헤르미온느": 0.6
         },
         "star": false,
         "need": null
@@ -519,7 +519,7 @@ const STORY = [
         "mood": null,
         "d": {
          "의심": 4,
-         "호감": 8
+         "호감": 1.6
         },
         "star": true,
         "need": null
@@ -530,7 +530,7 @@ const STORY = [
         "mood": null,
         "d": {
          "의심": 1,
-         "호감": 4
+         "호감": 0.8
         },
         "star": false,
         "need": null
@@ -884,7 +884,7 @@ const STORY = [
         "mood": "sad",
         "d": {
          "의심": -5,
-         "호감": -4
+         "호감": -0.8
         },
         "star": false,
         "need": null
@@ -895,7 +895,7 @@ const STORY = [
         "mood": null,
         "d": {
          "의심": -3,
-         "호감": 2
+         "호감": 0.4
         },
         "star": false,
         "need": null
@@ -906,7 +906,7 @@ const STORY = [
         "mood": null,
         "d": {
          "의심": 4,
-         "호감": 3
+         "호감": 0.6
         },
         "star": false,
         "need": null
@@ -922,7 +922,7 @@ const STORY = [
         "mood": null,
         "d": {
          "의심": -2,
-         "호감": 3
+         "호감": 0.6
         },
         "star": false,
         "need": null
@@ -933,7 +933,7 @@ const STORY = [
         "mood": null,
         "d": {
          "의심": 0,
-         "호감": -1
+         "호감": -0.2
         },
         "star": false,
         "need": null
@@ -1190,8 +1190,8 @@ const STORY = [
         "mood": null,
         "d": {
          "의심": -2,
-         "호감": -2,
-         "헤르미온느": 8
+         "호감": -0.4,
+         "헤르미온느": 1.6
         },
         "star": false,
         "need": null
@@ -1202,8 +1202,8 @@ const STORY = [
         "mood": null,
         "d": {
          "의심": 2,
-         "호감": 3,
-         "헤르미온느": 2
+         "호감": 0.6,
+         "헤르미온느": 0.4
         },
         "star": false,
         "need": null
@@ -1214,7 +1214,7 @@ const STORY = [
         "mood": null,
         "d": {
          "의심": 3,
-         "호감": 4
+         "호감": 0.8
         },
         "star": false,
         "need": null
@@ -1250,7 +1250,7 @@ const STORY = [
         "mood": null,
         "d": {
          "의심": 0,
-         "호감": 3
+         "호감": 0.6
         },
         "star": false,
         "need": null
@@ -1261,7 +1261,7 @@ const STORY = [
         "mood": null,
         "d": {
          "의심": 0,
-         "호감": 2
+         "호감": 0.4
         },
         "star": false,
         "need": null
@@ -1388,7 +1388,7 @@ const STORY = [
         "mood": null,
         "d": {
          "의심": 2,
-         "호감": 2
+         "호감": 0.4
         },
         "star": false,
         "need": null
@@ -1399,8 +1399,8 @@ const STORY = [
         "mood": null,
         "d": {
          "의심": -1,
-         "호감": -1,
-         "헤르미온느": 5
+         "호감": -0.2,
+         "헤르미온느": 1
         },
         "star": false,
         "need": null
@@ -1411,8 +1411,8 @@ const STORY = [
         "mood": null,
         "d": {
          "의심": 7,
-         "호감": 5,
-         "헤르미온느": 3
+         "호감": 1,
+         "헤르미온느": 0.6
         },
         "star": false,
         "need": null
@@ -1575,7 +1575,7 @@ const STORY = [
         "mood": null,
         "d": {
          "의심": 6,
-         "호감": 6
+         "호감": 1.2
         },
         "star": false,
         "need": null
@@ -1586,7 +1586,7 @@ const STORY = [
         "mood": "flutter",
         "d": {
          "의심": 1,
-         "호감": 3
+         "호감": 0.6
         },
         "star": false,
         "need": null
@@ -1678,7 +1678,7 @@ const STORY = [
         "mood": "flutter",
         "d": {
          "의심": 2,
-         "호감": 6
+         "호감": 1.2
         },
         "star": false,
         "need": null
@@ -1689,7 +1689,7 @@ const STORY = [
         "mood": null,
         "d": {
          "의심": 0,
-         "호감": 1
+         "호감": 0.2
         },
         "star": false,
         "need": null
@@ -1700,7 +1700,7 @@ const STORY = [
         "mood": null,
         "d": {
          "의심": 1,
-         "호감": 3
+         "호감": 0.6
         },
         "star": false,
         "need": null
@@ -1762,7 +1762,7 @@ const STORY = [
         "t": "해리가 작게 웃는다. 드라코니아는 김 때문에 얼굴이 뜨거운 거라고 생각하기로 한다.",
         "g": [
          "호감",
-         35,
+         25,
          "이상"
         ]
        },
@@ -1770,7 +1770,7 @@ const STORY = [
         "t": "해리는 금세 제 솥으로 눈을 돌린다. 드라코니아는 김 때문에 얼굴이 뜨거운 거라고 생각하기로 한다.",
         "g": [
          "호감",
-         35,
+         25,
          "미만"
         ]
        },
@@ -1837,8 +1837,8 @@ const STORY = [
         "mood": "sad",
         "d": {
          "의심": -8,
-         "호감": -8,
-         "헤르미온느": 4
+         "호감": -1.6,
+         "헤르미온느": 0.8
         },
         "star": false,
         "need": null
@@ -1849,7 +1849,7 @@ const STORY = [
         "mood": null,
         "d": {
          "의심": 3,
-         "호감": 5
+         "호감": 1
         },
         "star": false,
         "need": null
@@ -1861,7 +1861,7 @@ const STORY = [
         "d": {
          "의심": 0,
          "호감": 0,
-         "헤르미온느": 2
+         "헤르미온느": 0.4
         },
         "star": false,
         "need": null
@@ -1972,8 +1972,8 @@ const STORY = [
         "mood": "sad",
         "d": {
          "의심": -2,
-         "호감": -4,
-         "헤르미온느": 3
+         "호감": -0.8,
+         "헤르미온느": 0.6
         },
         "star": false,
         "need": null
@@ -1984,7 +1984,7 @@ const STORY = [
         "mood": "flutter",
         "d": {
          "의심": 2,
-         "호감": 7
+         "호감": 1.4
         },
         "star": false,
         "need": null
@@ -1995,7 +1995,7 @@ const STORY = [
         "mood": null,
         "d": {
          "의심": 0,
-         "호감": 2
+         "호감": 0.4
         },
         "star": false,
         "need": null
@@ -2099,7 +2099,7 @@ const STORY = [
         "mood": "sad",
         "d": {
          "의심": -5,
-         "호감": -6
+         "호감": -1.2
         },
         "star": false,
         "need": null
@@ -2110,7 +2110,7 @@ const STORY = [
         "mood": null,
         "d": {
          "의심": 2,
-         "호감": 5
+         "호감": 1
         },
         "star": false,
         "need": null
@@ -2121,7 +2121,7 @@ const STORY = [
         "mood": "sad",
         "d": {
          "의심": 8,
-         "호감": 8
+         "호감": 1.6
         },
         "star": false,
         "need": null
@@ -2205,8 +2205,8 @@ const STORY = [
         "mood": null,
         "d": {
          "의심": 3,
-         "호감": 6,
-         "헤르미온느": -3
+         "호감": 1.2,
+         "헤르미온느": -0.6
         },
         "star": false,
         "need": null
@@ -2217,8 +2217,8 @@ const STORY = [
         "mood": null,
         "d": {
          "의심": 2,
-         "호감": 3,
-         "헤르미온느": 3
+         "호감": 0.6,
+         "헤르미온느": 0.6
         },
         "star": false,
         "need": null
@@ -2229,8 +2229,8 @@ const STORY = [
         "mood": null,
         "d": {
          "의심": 1,
-         "호감": 1,
-         "헤르미온느": 5
+         "호감": 0.2,
+         "헤르미온느": 1
         },
         "star": false,
         "need": null
@@ -2306,7 +2306,7 @@ const STORY = [
         "mood": null,
         "d": {
          "의심": 3,
-         "호감": 6
+         "호감": 1.2
         },
         "star": false,
         "need": null
@@ -2317,7 +2317,7 @@ const STORY = [
         "mood": null,
         "d": {
          "의심": 0,
-         "호감": 2
+         "호감": 0.4
         },
         "star": false,
         "need": null
@@ -2787,7 +2787,7 @@ const STORY = [
         "t": "해리가 기차에 오르다 말고 돌아와, 어색하게 드라코니아의 머리를 한 번 쓰다듬는다. 그리고 자기가 한 짓에 놀라 도망치듯 올라탄다.",
         "g": [
          "호감",
-         40,
+         28,
          "이상"
         ]
        },
@@ -2795,7 +2795,7 @@ const STORY = [
         "t": "해리가 고개를 끄덕이고 기차에 오른다.",
         "g": [
          "호감",
-         40,
+         28,
          "미만"
         ]
        },
@@ -2885,7 +2885,7 @@ const STORY = [
         "t": "프리벳가의 첫날 밤, 해리는 이상하게 학교가 그립다.",
         "g": [
          "호감",
-         50,
+         30,
          "이상"
         ]
        },
@@ -2893,7 +2893,7 @@ const STORY = [
         "t": "해리에게 드라코니아는 아직, 기차에서 위즐리를 비웃던 아이다.",
         "g": [
          "호감",
-         30,
+         22,
          "미만"
         ]
        }
@@ -2971,7 +2971,7 @@ const STORY = [
         "mood": null,
         "d": {
          "의심": 10,
-         "호감": 3
+         "호감": 0.6
         },
         "star": false,
         "need": null
@@ -3068,7 +3068,7 @@ const STORY = [
         "mood": null,
         "d": {
          "의심": 3,
-         "호감": 3
+         "호감": 0.6
         },
         "star": false,
         "need": null
@@ -3079,7 +3079,7 @@ const STORY = [
         "mood": "flutter",
         "d": {
          "의심": 3,
-         "호감": 4
+         "호감": 0.8
         },
         "star": false,
         "need": null
@@ -3090,7 +3090,7 @@ const STORY = [
         "mood": null,
         "d": {
          "의심": 0,
-         "호감": 1
+         "호감": 0.2
         },
         "star": false,
         "need": null
@@ -3109,7 +3109,7 @@ const STORY = [
   "drift": {
    "의심": 8,
    "호감": -3,
-   "헤르미온느": 5,
+   "헤르미온느": 7.5,
    "지니": 8
   },
   "intro": [
@@ -3306,7 +3306,7 @@ const STORY = [
         "mood": null,
         "d": {
          "의심": -6,
-         "호감": -5
+         "호감": -1
         },
         "star": false,
         "need": null
@@ -3317,7 +3317,7 @@ const STORY = [
         "mood": null,
         "d": {
          "의심": 10,
-         "호감": 8
+         "호감": 1.6
         },
         "star": false,
         "need": null
@@ -3328,7 +3328,7 @@ const STORY = [
         "mood": "flutter",
         "d": {
          "의심": 2,
-         "호감": 4
+         "호감": 0.8
         },
         "star": false,
         "need": null
@@ -3718,8 +3718,8 @@ const STORY = [
         "mood": "sad",
         "d": {
          "의심": -10,
-         "호감": -12,
-         "헤르미온느": 6
+         "호감": -2.4,
+         "헤르미온느": 1.2
         },
         "star": false,
         "need": null
@@ -3730,7 +3730,7 @@ const STORY = [
         "mood": null,
         "d": {
          "의심": -2,
-         "호감": 3
+         "호감": 0.6
         },
         "star": false,
         "need": null
@@ -3741,8 +3741,8 @@ const STORY = [
         "mood": null,
         "d": {
          "의심": 8,
-         "호감": 7,
-         "헤르미온느": 1
+         "호감": 1.4,
+         "헤르미온느": 0.2
         },
         "star": false,
         "need": null
@@ -4053,7 +4053,7 @@ const STORY = [
         "mood": null,
         "d": {
          "의심": 2,
-         "호감": 1
+         "호감": 0.2
         },
         "star": false,
         "need": null
@@ -4107,7 +4107,7 @@ const STORY = [
         "mood": "sad",
         "d": {
          "의심": -4,
-         "호감": -4
+         "호감": -0.8
         },
         "star": false,
         "need": null
@@ -4118,7 +4118,7 @@ const STORY = [
         "mood": "flutter",
         "d": {
          "의심": 7,
-         "호감": 8
+         "호감": 1.6
         },
         "star": false,
         "need": null
@@ -4129,7 +4129,7 @@ const STORY = [
         "mood": "flutter",
         "d": {
          "의심": 1,
-         "호감": 5
+         "호감": 1
         },
         "star": false,
         "need": null
@@ -4200,7 +4200,7 @@ const STORY = [
         "mood": null,
         "d": {
          "의심": 0,
-         "호감": 2
+         "호감": 0.4
         },
         "star": false,
         "need": null
@@ -4211,7 +4211,7 @@ const STORY = [
         "mood": null,
         "d": {
          "의심": 0,
-         "호감": 1
+         "호감": 0.2
         },
         "star": false,
         "need": null
@@ -4307,7 +4307,7 @@ const STORY = [
         "mood": null,
         "d": {
          "의심": 7,
-         "호감": 8
+         "호감": 1.6
         },
         "star": false,
         "need": null
@@ -4318,7 +4318,7 @@ const STORY = [
         "mood": "sad",
         "d": {
          "의심": 0,
-         "호감": -2
+         "호감": -0.4
         },
         "star": false,
         "need": null
@@ -4329,7 +4329,7 @@ const STORY = [
         "mood": null,
         "d": {
          "의심": 2,
-         "호감": 5
+         "호감": 1
         },
         "star": false,
         "need": null
@@ -4409,7 +4409,7 @@ const STORY = [
         "mood": "flutter",
         "d": {
          "의심": 2,
-         "호감": 4
+         "호감": 0.8
         },
         "star": false,
         "need": null
@@ -4420,7 +4420,7 @@ const STORY = [
         "mood": null,
         "d": {
          "의심": 1,
-         "호감": 2
+         "호감": 0.4
         },
         "star": false,
         "need": null
@@ -4431,7 +4431,7 @@ const STORY = [
         "mood": null,
         "d": {
          "의심": 0,
-         "호감": 1
+         "호감": 0.2
         },
         "star": false,
         "need": null
@@ -4507,7 +4507,7 @@ const STORY = [
         "mood": null,
         "d": {
          "의심": -2,
-         "호감": 3
+         "호감": 0.6
         },
         "star": false,
         "need": null
@@ -4518,7 +4518,7 @@ const STORY = [
         "mood": "flutter",
         "d": {
          "의심": 1,
-         "호감": 7
+         "호감": 1.4
         },
         "star": false,
         "need": null
@@ -4529,7 +4529,7 @@ const STORY = [
         "mood": null,
         "d": {
          "의심": 2,
-         "호감": 2
+         "호감": 0.4
         },
         "star": false,
         "need": null
@@ -4634,9 +4634,9 @@ const STORY = [
         "mood": null,
         "d": {
          "의심": -4,
-         "호감": 10,
-         "헤르미온느": 5,
-         "지니": -6
+         "호감": 2,
+         "헤르미온느": 1,
+         "지니": -1.2
         },
         "star": false,
         "need": null
@@ -4647,9 +4647,9 @@ const STORY = [
         "mood": null,
         "d": {
          "의심": 4,
-         "호감": 12,
-         "헤르미온느": -3,
-         "지니": 9
+         "호감": 2.4,
+         "헤르미온느": -0.6,
+         "지니": 1.8
         },
         "star": true,
         "need": null
@@ -4727,8 +4727,8 @@ const STORY = [
         "mood": null,
         "d": {
          "의심": 2,
-         "호감": 6,
-         "지니": -4
+         "호감": 1.2,
+         "지니": -0.8
         },
         "star": false,
         "need": null
@@ -4740,7 +4740,7 @@ const STORY = [
         "d": {
          "의심": 0,
          "호감": 0,
-         "지니": 6
+         "지니": 1.2
         },
         "star": false,
         "need": null
@@ -4751,7 +4751,7 @@ const STORY = [
         "mood": null,
         "d": {
          "의심": 1,
-         "호감": 4
+         "호감": 0.8
         },
         "star": false,
         "need": null
@@ -4893,8 +4893,8 @@ const STORY = [
         "mood": null,
         "d": {
          "의심": 2,
-         "호감": 3,
-         "헤르미온느": -4
+         "호감": 0.6,
+         "헤르미온느": -0.8
         },
         "star": false,
         "need": null
@@ -4905,8 +4905,8 @@ const STORY = [
         "mood": "sad",
         "d": {
          "의심": 0,
-         "호감": -1,
-         "헤르미온느": 3
+         "호감": -0.2,
+         "헤르미온느": 0.6
         },
         "star": false,
         "need": null
@@ -4918,7 +4918,7 @@ const STORY = [
         "d": {
          "의심": 1,
          "호감": 0,
-         "헤르미온느": -3
+         "헤르미온느": -0.6
         },
         "star": false,
         "need": null
@@ -4989,7 +4989,7 @@ const STORY = [
         "mood": null,
         "d": {
          "의심": -10,
-         "호감": -6
+         "호감": -1.2
         },
         "star": false,
         "need": null
@@ -5000,7 +5000,7 @@ const STORY = [
         "mood": null,
         "d": {
          "의심": 10,
-         "호감": 2
+         "호감": 0.4
         },
         "star": false,
         "need": null
@@ -5011,7 +5011,7 @@ const STORY = [
         "mood": "sad",
         "d": {
          "의심": 2,
-         "호감": 6
+         "호감": 1.2
         },
         "star": false,
         "need": null
@@ -5086,7 +5086,7 @@ const STORY = [
         "mood": null,
         "d": {
          "의심": 1,
-         "호감": 5
+         "호감": 1
         },
         "star": false,
         "need": null
@@ -5531,7 +5531,7 @@ const STORY = [
         "mood": null,
         "d": {
          "의심": -6,
-         "호감": -5
+         "호감": -1
         },
         "star": false,
         "need": null
@@ -5542,7 +5542,7 @@ const STORY = [
         "mood": null,
         "d": {
          "의심": 5,
-         "호감": 7
+         "호감": 1.4
         },
         "star": false,
         "need": null
@@ -5553,7 +5553,7 @@ const STORY = [
         "mood": null,
         "d": {
          "의심": 0,
-         "호감": 2
+         "호감": 0.4
         },
         "star": false,
         "need": null
@@ -5699,7 +5699,7 @@ const STORY = [
         "t": "해리는 자꾸 슬리데린 테이블 쪽을 보다가 론에게 들켰다.",
         "g": [
          "호감",
-         60,
+         38,
          "이상"
         ]
        },
@@ -5707,7 +5707,7 @@ const STORY = [
         "t": "해리에게 드라코니아는 아직, 말포이 집안의 딸일 뿐이다.",
         "g": [
          "호감",
-         30,
+         25,
          "미만"
         ]
        }
@@ -5789,7 +5789,7 @@ const STORY = [
         "mood": null,
         "d": {
          "의심": 12,
-         "호감": 3
+         "호감": 0.6
         },
         "star": false,
         "need": null
@@ -5843,7 +5843,7 @@ const STORY = [
         "t": "다리에 묶인 편지. '올해는 편지가 제대로 가네. 도비가 없어서 다행이야. 그런데 네 생일은 언제야? — 해리'",
         "g": [
          "호감",
-         50,
+         38,
          "이상"
         ]
        },
@@ -5851,7 +5851,7 @@ const STORY = [
         "t": "다리에 묶인 짧은 쪽지. '카드 보낼 거면 이번엔 도비 조심해. — H.P.'",
         "g": [
          "호감",
-         50,
+         38,
          "미만"
         ]
        },
@@ -5884,7 +5884,7 @@ const STORY = [
         "mood": "flutter",
         "d": {
          "의심": 3,
-         "호감": 4
+         "호감": 0.8
         },
         "star": false,
         "need": null
@@ -5895,7 +5895,7 @@ const STORY = [
         "mood": null,
         "d": {
          "의심": 1,
-         "호감": 3
+         "호감": 0.6
         },
         "star": false,
         "need": null
@@ -5906,7 +5906,7 @@ const STORY = [
         "mood": "sad",
         "d": {
          "의심": -3,
-         "호감": -2
+         "호감": -0.4
         },
         "star": false,
         "need": null
@@ -5923,7 +5923,7 @@ const STORY = [
   "drift": {
    "의심": 8,
    "호감": -3,
-   "헤르미온느": 5,
+   "헤르미온느": 7.5,
    "지니": 8
   },
   "intro": [],
@@ -6056,7 +6056,7 @@ const STORY = [
         "mood": "sad",
         "d": {
          "의심": -6,
-         "호감": -7
+         "호감": -2.5
         },
         "star": false,
         "need": null
@@ -6067,7 +6067,7 @@ const STORY = [
         "mood": null,
         "d": {
          "의심": 5,
-         "호감": 6
+         "호감": 2.1
         },
         "star": false,
         "need": null
@@ -6078,7 +6078,7 @@ const STORY = [
         "mood": null,
         "d": {
          "의심": 1,
-         "호감": 3
+         "호감": 1.1
         },
         "star": false,
         "need": null
@@ -6209,7 +6209,7 @@ const STORY = [
         "mood": null,
         "d": {
          "의심": -10,
-         "호감": -10
+         "호감": -3.5
         },
         "star": false,
         "need": null
@@ -6220,7 +6220,7 @@ const STORY = [
         "mood": "flutter",
         "d": {
          "의심": 5,
-         "호감": 7
+         "호감": 2.5
         },
         "star": true,
         "need": null
@@ -6231,7 +6231,7 @@ const STORY = [
         "mood": null,
         "d": {
          "의심": -2,
-         "호감": 4
+         "호감": 1.4
         },
         "star": false,
         "need": null
@@ -6435,7 +6435,7 @@ const STORY = [
         "mood": null,
         "d": {
          "의심": 2,
-         "호감": 2
+         "호감": 0.7
         },
         "star": false,
         "need": null
@@ -6572,7 +6572,7 @@ const STORY = [
         "mood": "flutter",
         "d": {
          "의심": 7,
-         "호감": 8
+         "호감": 2.8
         },
         "star": false,
         "need": null
@@ -6583,7 +6583,7 @@ const STORY = [
         "mood": null,
         "d": {
          "의심": 1,
-         "호감": 5
+         "호감": 1.8
         },
         "star": false,
         "need": null
@@ -6594,7 +6594,7 @@ const STORY = [
         "mood": "sad",
         "d": {
          "의심": -5,
-         "호감": -6
+         "호감": -2.1
         },
         "star": false,
         "need": null
@@ -6730,7 +6730,7 @@ const STORY = [
         "mood": "flutter",
         "d": {
          "의심": 4,
-         "호감": 6
+         "호감": 2.1
         },
         "star": false,
         "need": null
@@ -6752,7 +6752,7 @@ const STORY = [
         "mood": null,
         "d": {
          "의심": -4,
-         "호감": -5
+         "호감": -1.8
         },
         "star": false,
         "need": null
@@ -6884,7 +6884,7 @@ const STORY = [
         "mood": null,
         "d": {
          "의심": 2,
-         "호감": 5
+         "호감": 1.8
         },
         "star": false,
         "need": null
@@ -6895,7 +6895,7 @@ const STORY = [
         "mood": "sad",
         "d": {
          "의심": 0,
-         "호감": -1
+         "호감": -0.4
         },
         "star": false,
         "need": null
@@ -6906,12 +6906,12 @@ const STORY = [
         "mood": "flutter",
         "d": {
          "의심": 1,
-         "호감": 6
+         "호감": 2.1
         },
         "star": false,
         "need": [
          "호감",
-         50
+         40
         ]
        }
       ]
@@ -6975,7 +6975,7 @@ const STORY = [
         "mood": null,
         "d": {
          "의심": 2,
-         "호감": 3
+         "호감": 1.1
         },
         "star": false,
         "need": null
@@ -6986,7 +6986,7 @@ const STORY = [
         "mood": "flutter",
         "d": {
          "의심": 3,
-         "호감": 4
+         "호감": 1.4
         },
         "star": false,
         "need": null
@@ -6997,7 +6997,7 @@ const STORY = [
         "mood": null,
         "d": {
          "의심": 0,
-         "호감": 1
+         "호감": 0.4
         },
         "star": false,
         "need": null
@@ -7068,7 +7068,7 @@ const STORY = [
         "mood": "sad",
         "d": {
          "의심": 2,
-         "호감": -3
+         "호감": -1.1
         },
         "star": false,
         "need": null
@@ -7079,7 +7079,7 @@ const STORY = [
         "mood": null,
         "d": {
          "의심": 1,
-         "호감": 4
+         "호감": 1.4
         },
         "star": false,
         "need": null
@@ -7090,7 +7090,7 @@ const STORY = [
         "mood": null,
         "d": {
          "의심": -5,
-         "호감": -2
+         "호감": -0.7
         },
         "star": false,
         "need": null
@@ -7170,7 +7170,7 @@ const STORY = [
         "mood": "flutter",
         "d": {
          "의심": 2,
-         "호감": 6
+         "호감": 2.1
         },
         "star": false,
         "need": null
@@ -7303,7 +7303,7 @@ const STORY = [
         "mood": null,
         "d": {
          "의심": 2,
-         "호감": 3
+         "호감": 1.1
         },
         "star": false,
         "need": null
@@ -7314,7 +7314,7 @@ const STORY = [
         "mood": "sad",
         "d": {
          "의심": -6,
-         "호감": -6
+         "호감": -2.1
         },
         "star": false,
         "need": null
@@ -7325,7 +7325,7 @@ const STORY = [
         "mood": null,
         "d": {
          "의심": 2,
-         "호감": 5
+         "호감": 1.8
         },
         "star": false,
         "need": null
@@ -7349,7 +7349,7 @@ const STORY = [
         "mood": null,
         "d": {
          "의심": -8,
-         "호감": 2
+         "호감": 0.7
         },
         "star": false,
         "need": null
@@ -7360,7 +7360,7 @@ const STORY = [
         "mood": null,
         "d": {
          "의심": 2,
-         "호감": 2
+         "호감": 0.7
         },
         "star": false,
         "need": null
@@ -7384,7 +7384,7 @@ const STORY = [
         "t": "경기가 끝나고, 해리가 젖은 머리를 털며 다가온다. \"좋은 경기였어, 말포이.\" 드라코니아가 수건을 던져 주자, 해리가 수건 속에서 웃는다.",
         "g": [
          "호감",
-         60,
+         46,
          "이상"
         ]
        },
@@ -7392,7 +7392,7 @@ const STORY = [
         "t": "그리핀도르 아이들이 환호하며 지나간다. 해리는 이쪽을 보지 않는다.",
         "g": [
          "호감",
-         60,
+         46,
          "미만"
         ]
        }
@@ -7592,7 +7592,7 @@ const STORY = [
         "mood": null,
         "d": {
          "의심": 0,
-         "호감": 5
+         "호감": 1.8
         },
         "star": false,
         "need": null
@@ -7603,7 +7603,7 @@ const STORY = [
         "mood": "flutter",
         "d": {
          "의심": 1,
-         "호감": 7
+         "호감": 2.5
         },
         "star": false,
         "need": null
@@ -7614,7 +7614,7 @@ const STORY = [
         "mood": null,
         "d": {
          "의심": 0,
-         "호감": 4
+         "호감": 1.4
         },
         "star": false,
         "need": null
@@ -7685,7 +7685,7 @@ const STORY = [
         "t": "그날 밤 도서관. 책상에 엎드려 잠들었다 깨 보니, 그리핀도르 망토가 덮여 있다. 해리는 한 페이지도 넘기지 않은 채 옆에 앉아 있었다.",
         "g": [
          "호감",
-         50,
+         45,
          "이상"
         ]
        }
@@ -7854,7 +7854,7 @@ const STORY = [
         "mood": null,
         "d": {
          "의심": 0,
-         "호감": 3
+         "호감": 1.1
         },
         "star": false,
         "need": null
@@ -7865,7 +7865,7 @@ const STORY = [
         "mood": null,
         "d": {
          "의심": 0,
-         "호감": 2
+         "호감": 0.7
         },
         "star": false,
         "need": null
@@ -7941,7 +7941,7 @@ const STORY = [
         "mood": null,
         "d": {
          "의심": 1,
-         "호감": 7
+         "호감": 2.5
         },
         "star": false,
         "need": null
@@ -7952,8 +7952,8 @@ const STORY = [
         "mood": null,
         "d": {
          "의심": 0,
-         "호감": 1,
-         "헤르미온느": 7
+         "호감": 0.4,
+         "헤르미온느": 2.5
         },
         "star": false,
         "need": null
@@ -7989,7 +7989,7 @@ const STORY = [
         "mood": null,
         "d": {
          "의심": 0,
-         "호감": 3
+         "호감": 1.1
         },
         "star": false,
         "need": null
@@ -8000,7 +8000,7 @@ const STORY = [
         "mood": null,
         "d": {
          "의심": 0,
-         "호감": 3
+         "호감": 1.1
         },
         "star": false,
         "need": null
@@ -8340,7 +8340,7 @@ const STORY = [
         "t": "시리우스에게 보내는 편지에 한 줄을 썼다가 지운다. '좋아하는 애가 생긴 것 같아요.'",
         "g": [
          "호감",
-         60,
+         48,
          "이상"
         ]
        },
@@ -8451,7 +8451,7 @@ const STORY = [
         "t": "'시리우스한테서 편지가 왔어. 열대 새를 타고. 그런데 말이야, 며칠 전에 흉터가 아팠어. 꿈을 꿨는데 기억이 안 나. 이런 얘기 할 사람이 너밖에 없어서.'",
         "g": [
          "호감",
-         50,
+         46,
          "이상"
         ]
        },
@@ -8459,7 +8459,7 @@ const STORY = [
         "t": "'흉터가 좀 아팠어. 별일 아니겠지. 그냥 누구한테 말해 두고 싶었어.'",
         "g": [
          "호감",
-         50,
+         46,
          "미만"
         ]
        },
@@ -8495,7 +8495,7 @@ const STORY = [
         "mood": "flutter",
         "d": {
          "의심": 4,
-         "호감": 5
+         "호감": 1.8
         },
         "star": false,
         "need": null
@@ -8506,7 +8506,7 @@ const STORY = [
         "mood": null,
         "d": {
          "의심": 1,
-         "호감": 2
+         "호감": 0.7
         },
         "star": false,
         "need": null
@@ -8531,14 +8531,14 @@ const STORY = [
  {
   "title": "4학년 『불의 잔』",
   "appear": {
-   "초": 25
+   "초": 44
   },
   "drift": {
    "의심": 8,
    "호감": -3,
-   "헤르미온느": 5,
+   "헤르미온느": 7.5,
    "지니": 8,
-   "초": 12
+   "초": 13
   },
   "intro": [],
   "events": [
@@ -8605,7 +8605,7 @@ const STORY = [
         "mood": null,
         "d": {
          "의심": 4,
-         "호감": 7
+         "호감": 2.8
         },
         "star": false,
         "need": null
@@ -8627,7 +8627,7 @@ const STORY = [
         "mood": null,
         "d": {
          "의심": -6,
-         "호감": -4
+         "호감": -1.6
         },
         "star": false,
         "need": null
@@ -8684,7 +8684,7 @@ const STORY = [
         "mood": null,
         "d": {
          "의심": 0,
-         "호감": 3
+         "호감": 1.2
         },
         "star": false,
         "need": null
@@ -8695,7 +8695,7 @@ const STORY = [
         "mood": "flutter",
         "d": {
          "의심": 0,
-         "호감": 3
+         "호감": 1.2
         },
         "star": false,
         "need": null
@@ -8840,7 +8840,7 @@ const STORY = [
         "mood": null,
         "d": {
          "의심": 3,
-         "호감": 5
+         "호감": 2
         },
         "star": false,
         "need": null
@@ -8851,7 +8851,7 @@ const STORY = [
         "mood": "sad",
         "d": {
          "의심": -5,
-         "호감": -3
+         "호감": -1.2
         },
         "star": false,
         "need": null
@@ -8862,7 +8862,7 @@ const STORY = [
         "mood": null,
         "d": {
          "의심": 5,
-         "호감": 6
+         "호감": 2.4
         },
         "star": false,
         "need": null
@@ -8943,7 +8943,7 @@ const STORY = [
         "mood": null,
         "d": {
          "의심": 0,
-         "호감": 3
+         "호감": 1.2
         },
         "star": false,
         "need": null
@@ -8954,7 +8954,7 @@ const STORY = [
         "mood": null,
         "d": {
          "의심": 2,
-         "호감": 2
+         "호감": 0.8
         },
         "star": false,
         "need": null
@@ -9152,7 +9152,7 @@ const STORY = [
         "mood": null,
         "d": {
          "의심": -6,
-         "호감": -4
+         "호감": -1.6
         },
         "star": false,
         "need": null
@@ -9163,7 +9163,7 @@ const STORY = [
         "mood": null,
         "d": {
          "의심": 4,
-         "호감": 6
+         "호감": 2.4
         },
         "star": false,
         "need": null
@@ -9422,8 +9422,8 @@ const STORY = [
         "mood": "sad",
         "d": {
          "의심": -7,
-         "호감": -7,
-         "헤르미온느": 8
+         "호감": -2.8,
+         "헤르미온느": 3.2
         },
         "star": false,
         "need": null
@@ -9434,8 +9434,8 @@ const STORY = [
         "mood": "flutter",
         "d": {
          "의심": 3,
-         "호감": 8,
-         "헤르미온느": -3
+         "호감": 3.2,
+         "헤르미온느": -1.2
         },
         "star": false,
         "need": null
@@ -9446,8 +9446,8 @@ const STORY = [
         "mood": null,
         "d": {
          "의심": 2,
-         "호감": 5,
-         "헤르미온느": 3
+         "호감": 2,
+         "헤르미온느": 1.2
         },
         "star": false,
         "need": null
@@ -9768,7 +9768,7 @@ const STORY = [
         "mood": "flutter",
         "d": {
          "의심": 1,
-         "호감": 6
+         "호감": 2.4
         },
         "star": false,
         "need": null
@@ -9779,8 +9779,8 @@ const STORY = [
         "mood": null,
         "d": {
          "의심": 1,
-         "호감": 2,
-         "헤르미온느": 6
+         "호감": 0.8,
+         "헤르미온느": 2.4
         },
         "star": false,
         "need": null
@@ -9863,7 +9863,7 @@ const STORY = [
         "t": "드라코니아가 텐트 뒤로 몰래 찾아온다. \"넌 하늘에서 제일 잘하잖아.\" 해리가 그 손을 꽉 쥐고 일어선다.",
         "g": [
          "호감",
-         50,
+         52,
          "이상"
         ]
        },
@@ -9957,7 +9957,7 @@ const STORY = [
         "mood": null,
         "d": {
          "의심": 1,
-         "호감": 3
+         "호감": 1.2
         },
         "star": false,
         "need": null
@@ -9968,7 +9968,7 @@ const STORY = [
         "mood": null,
         "d": {
          "의심": 0,
-         "호감": 1
+         "호감": 0.4
         },
         "star": false,
         "need": null
@@ -10075,8 +10075,8 @@ const STORY = [
         "mood": null,
         "d": {
          "의심": 1,
-         "호감": 2,
-         "초": -4
+         "호감": 0.8,
+         "초": -1.6
         },
         "star": false,
         "need": null
@@ -10087,8 +10087,8 @@ const STORY = [
         "mood": null,
         "d": {
          "의심": 0,
-         "호감": 3,
-         "초": -1
+         "호감": 1.2,
+         "초": -0.4
         },
         "star": false,
         "need": null
@@ -10100,7 +10100,7 @@ const STORY = [
         "d": {
          "의심": 0,
          "호감": 0,
-         "초": 5
+         "초": 2
         },
         "star": false,
         "need": null
@@ -10315,10 +10315,10 @@ const STORY = [
         "mood": null,
         "d": {
          "의심": 12,
-         "호감": 12,
-         "헤르미온느": -4,
-         "지니": -3,
-         "초": -4
+         "호감": 4.8,
+         "헤르미온느": -1.6,
+         "지니": -1.2,
+         "초": -1.6
         },
         "star": false,
         "need": null
@@ -10329,8 +10329,8 @@ const STORY = [
         "mood": "sad",
         "d": {
          "의심": -2,
-         "호감": -2,
-         "초": 5
+         "호감": -0.8,
+         "초": 2
         },
         "star": false,
         "need": null
@@ -10341,8 +10341,8 @@ const STORY = [
         "mood": null,
         "d": {
          "의심": 0,
-         "호감": 3,
-         "초": 2
+         "호감": 1.2,
+         "초": 0.8
         },
         "star": false,
         "need": null
@@ -10643,8 +10643,8 @@ const STORY = [
         "mood": null,
         "d": {
          "의심": 6,
-         "호감": 6,
-         "초": -6
+         "호감": 2.4,
+         "초": -2.4
         },
         "star": false,
         "need": null
@@ -10655,8 +10655,8 @@ const STORY = [
         "mood": "sad",
         "d": {
          "의심": 0,
-         "호감": -1,
-         "초": 4
+         "호감": -0.4,
+         "초": 1.6
         },
         "star": false,
         "need": null
@@ -10668,7 +10668,7 @@ const STORY = [
         "d": {
          "의심": 0,
          "호감": 0,
-         "초": -4
+         "초": -1.6
         },
         "star": false,
         "need": null
@@ -10946,7 +10946,7 @@ const STORY = [
         "mood": "flutter",
         "d": {
          "의심": 6,
-         "호감": 7
+         "호감": 2.8
         },
         "star": false,
         "need": null
@@ -10957,7 +10957,7 @@ const STORY = [
         "mood": null,
         "d": {
          "의심": 0,
-         "호감": 3
+         "호감": 1.2
         },
         "star": false,
         "need": null
@@ -10968,8 +10968,8 @@ const STORY = [
         "mood": null,
         "d": {
          "의심": -6,
-         "호감": -4,
-         "헤르미온느": 3
+         "호감": -1.6,
+         "헤르미온느": 1.2
         },
         "star": false,
         "need": null
@@ -11029,7 +11029,7 @@ const STORY = [
         "mood": null,
         "d": {
          "의심": 1,
-         "호감": 5
+         "호감": 2
         },
         "star": false,
         "need": null
@@ -11040,7 +11040,7 @@ const STORY = [
         "mood": "sad",
         "d": {
          "의심": -4,
-         "호감": -5
+         "호감": -2
         },
         "star": false,
         "need": null
@@ -11051,7 +11051,7 @@ const STORY = [
         "mood": null,
         "d": {
          "의심": 3,
-         "호감": 5
+         "호감": 2
         },
         "star": false,
         "need": null
@@ -11187,8 +11187,8 @@ const STORY = [
         "mood": null,
         "d": {
          "의심": 3,
-         "호감": 4,
-         "헤르미온느": -5
+         "호감": 1.6,
+         "헤르미온느": -2
         },
         "star": false,
         "need": null
@@ -11200,7 +11200,7 @@ const STORY = [
         "d": {
          "의심": 0,
          "호감": 0,
-         "헤르미온느": 3
+         "헤르미온느": 1.2
         },
         "star": false,
         "need": null
@@ -11212,7 +11212,7 @@ const STORY = [
         "d": {
          "의심": 1,
          "호감": 0,
-         "헤르미온느": -3
+         "헤르미온느": -1.2
         },
         "star": false,
         "need": null
@@ -11493,7 +11493,7 @@ const STORY = [
         "mood": null,
         "d": {
          "의심": 9,
-         "호감": 10
+         "호감": 4
         },
         "star": false,
         "need": null
@@ -11504,7 +11504,7 @@ const STORY = [
         "mood": "sad",
         "d": {
          "의심": -6,
-         "호감": -9
+         "호감": -3.6
         },
         "star": false,
         "need": null
@@ -11515,7 +11515,7 @@ const STORY = [
         "mood": "flutter",
         "d": {
          "의심": 1,
-         "호감": 7
+         "호감": 2.8
         },
         "star": true,
         "need": null
@@ -11742,7 +11742,7 @@ const STORY = [
         "t": "해리가 개찰구를 지날 때까지 세 번 돌아본다.",
         "g": [
          "호감",
-         60,
+         56,
          "이상"
         ]
        }
@@ -11801,7 +11801,7 @@ const STORY = [
         "t": "해리는 시리우스에게 쓴다. '말포이 집안이 다 같은 건 아니에요.'",
         "g": [
          "호감",
-         60,
+         56,
          "이상"
         ]
        },
@@ -11809,7 +11809,7 @@ const STORY = [
         "t": "해리에게 올해의 드라코니아는 '포터는 구려' 배지 너머의 얼굴이었다.",
         "g": [
          "호감",
-         30,
+         35,
          "미만"
         ],
         "v": "23"
@@ -11832,7 +11832,7 @@ const STORY = [
         "t": "\"또 슬리데린 쪽 생각하지? 얼굴에 다 써 있어.\"",
         "g": [
          "호감",
-         50,
+         52,
          "이상"
         ],
         "v": "23",
@@ -11842,7 +11842,7 @@ const STORY = [
         "t": "\"아니거든. 자, 론.\"",
         "g": [
          "호감",
-         50,
+         52,
          "이상"
         ],
         "v": "23",
@@ -11853,7 +11853,7 @@ const STORY = [
         "t": "\"……올해는 이상한 해였어, 론.\"",
         "g": [
          "호감",
-         50,
+         52,
          "미만"
         ],
         "v": "23",
@@ -11863,7 +11863,7 @@ const STORY = [
         "t": "\"올해만? 매년이잖아. 자.\"",
         "g": [
          "호감",
-         50,
+         52,
          "미만"
         ],
         "v": "23",
@@ -11950,7 +11950,7 @@ const STORY = [
         "mood": null,
         "d": {
          "의심": 15,
-         "호감": 4
+         "호감": 1.6
         },
         "star": false,
         "need": null
@@ -11961,7 +11961,7 @@ const STORY = [
         "mood": null,
         "d": {
          "의심": 2,
-         "호감": 4
+         "호감": 1.6
         },
         "star": false,
         "need": null
@@ -12002,7 +12002,7 @@ const STORY = [
         "t": "'다들 아무것도 안 알려 줘. 론도, 헤르미온느도, 덤블도어도. ……네 편지만 기다려.'",
         "g": [
          "호감",
-         50,
+         54,
          "이상"
         ]
        },
@@ -12010,7 +12010,7 @@ const STORY = [
         "t": "'……뭐라도 아는 거 있으면 알려 줘. 아무도 말을 안 해.'",
         "g": [
          "호감",
-         50,
+         54,
          "미만"
         ]
        },
@@ -12053,7 +12053,7 @@ const STORY = [
         "mood": null,
         "d": {
          "의심": 4,
-         "호감": 6
+         "호감": 2.4
         },
         "star": false,
         "need": null
@@ -12064,7 +12064,7 @@ const STORY = [
         "mood": "flutter",
         "d": {
          "의심": 2,
-         "호감": 3
+         "호감": 1.2
         },
         "star": false,
         "need": null
@@ -12075,7 +12075,7 @@ const STORY = [
         "mood": "sad",
         "d": {
          "의심": -4,
-         "호감": -3
+         "호감": -1.2
         },
         "star": false,
         "need": null
@@ -12094,9 +12094,9 @@ const STORY = [
   "drift": {
    "의심": 8,
    "호감": -3,
-   "헤르미온느": 5,
-   "지니": 16,
-   "초": 12
+   "헤르미온느": 7.5,
+   "지니": 13,
+   "초": 13
   },
   "intro": [
    {
@@ -12419,7 +12419,7 @@ const STORY = [
         "mood": "flutter",
         "d": {
          "의심": 1,
-         "호감": 7
+         "호감": 2.8
         },
         "star": false,
         "need": null
@@ -12430,8 +12430,8 @@ const STORY = [
         "mood": null,
         "d": {
          "의심": -7,
-         "호감": -4,
-         "헤르미온느": 6
+         "호감": -1.6,
+         "헤르미온느": 2.4
         },
         "star": false,
         "need": null
@@ -12442,8 +12442,8 @@ const STORY = [
         "mood": "sad",
         "d": {
          "의심": 0,
-         "호감": -1,
-         "헤르미온느": 3
+         "호감": -0.4,
+         "헤르미온느": 1.2
         },
         "star": false,
         "need": null
@@ -12646,7 +12646,7 @@ const STORY = [
         "mood": null,
         "d": {
          "의심": 12,
-         "호감": 11,
+         "호감": 4.4,
          "볼드모트": 6
         },
         "star": false,
@@ -12658,8 +12658,8 @@ const STORY = [
         "mood": null,
         "d": {
          "의심": 6,
-         "호감": 6,
-         "헤르미온느": 5,
+         "호감": 2.4,
+         "헤르미온느": 2,
          "볼드모트": 3
         },
         "star": false,
@@ -12671,8 +12671,8 @@ const STORY = [
         "mood": "sad",
         "d": {
          "의심": -12,
-         "호감": -12,
-         "헤르미온느": 7,
+         "호감": -4.8,
+         "헤르미온느": 2.8,
          "볼드모트": -5
         },
         "star": false,
@@ -12711,7 +12711,7 @@ const STORY = [
         "mood": null,
         "d": {
          "의심": 0,
-         "호감": 3
+         "호감": 1.2
         },
         "star": false,
         "need": null
@@ -12722,7 +12722,7 @@ const STORY = [
         "mood": "flutter",
         "d": {
          "의심": 0,
-         "호감": 3
+         "호감": 1.2
         },
         "star": false,
         "need": null
@@ -12944,7 +12944,7 @@ const STORY = [
         "mood": null,
         "d": {
          "의심": 2,
-         "호감": 2
+         "호감": 0.8
         },
         "star": false,
         "need": null
@@ -12989,7 +12989,7 @@ const STORY = [
         "mood": "sad",
         "d": {
          "의심": -3,
-         "호감": -4
+         "호감": -1.6
         },
         "star": false,
         "need": null
@@ -13000,7 +13000,7 @@ const STORY = [
         "mood": null,
         "d": {
          "의심": 6,
-         "호감": 7
+         "호감": 2.8
         },
         "star": false,
         "need": null
@@ -13011,7 +13011,7 @@ const STORY = [
         "mood": "sad",
         "d": {
          "의심": -6,
-         "호감": -8
+         "호감": -3.2
         },
         "star": false,
         "need": null
@@ -13108,8 +13108,8 @@ const STORY = [
         "mood": null,
         "d": {
          "의심": 0,
-         "호감": 2,
-         "지니": -3
+         "호감": 0.8,
+         "지니": -1.2
         },
         "star": false,
         "need": null
@@ -13149,8 +13149,8 @@ const STORY = [
         "mood": null,
         "d": {
          "의심": 1,
-         "호감": 4,
-         "지니": -7
+         "호감": 1.6,
+         "지니": -2.8
         },
         "star": false,
         "need": null
@@ -13162,7 +13162,7 @@ const STORY = [
         "d": {
          "의심": 0,
          "호감": 0,
-         "지니": 7
+         "지니": 2.8
         },
         "star": false,
         "need": null
@@ -13233,8 +13233,8 @@ const STORY = [
         "mood": null,
         "d": {
          "의심": 3,
-         "호감": 3,
-         "지니": -5
+         "호감": 1.2,
+         "지니": -2
         },
         "star": false,
         "need": null
@@ -13245,8 +13245,8 @@ const STORY = [
         "mood": "sad",
         "d": {
          "의심": 0,
-         "호감": -1,
-         "지니": 3
+         "호감": -0.4,
+         "지니": 1.2
         },
         "star": false,
         "need": null
@@ -13257,8 +13257,8 @@ const STORY = [
         "mood": null,
         "d": {
          "의심": 1,
-         "호감": 1,
-         "지니": -3
+         "호감": 0.4,
+         "지니": -1.2
         },
         "star": false,
         "need": null
@@ -13407,7 +13407,7 @@ const STORY = [
         "mood": null,
         "d": {
          "의심": 5,
-         "호감": 8
+         "호감": 3.2
         },
         "star": false,
         "need": null
@@ -13418,7 +13418,7 @@ const STORY = [
         "mood": null,
         "d": {
          "의심": 1,
-         "호감": 2
+         "호감": 0.8
         },
         "star": false,
         "need": null
@@ -13504,7 +13504,7 @@ const STORY = [
         "t": "해리가 한참 일어나지 않는다. 드라코니아도.",
         "g": [
          "호감",
-         70,
+         62,
          "이상"
         ]
        },
@@ -13753,8 +13753,8 @@ const STORY = [
         "mood": null,
         "d": {
          "의심": 2,
-         "호감": 3,
-         "초": -6
+         "호감": 1.2,
+         "초": -2.4
         },
         "star": false,
         "need": null
@@ -13765,8 +13765,8 @@ const STORY = [
         "mood": "sad",
         "d": {
          "의심": 0,
-         "호감": -2,
-         "초": 6
+         "호감": -0.8,
+         "초": 2.4
         },
         "star": false,
         "need": null
@@ -13777,8 +13777,8 @@ const STORY = [
         "mood": null,
         "d": {
          "의심": 1,
-         "호감": 2,
-         "초": -3
+         "호감": 0.8,
+         "초": -1.2
         },
         "star": false,
         "need": null
@@ -13844,9 +13844,9 @@ const STORY = [
         "mood": "flutter",
         "d": {
          "의심": 7,
-         "호감": 9,
-         "지니": -4,
-         "초": -6
+         "호감": 3.6,
+         "지니": -1.6,
+         "초": -2.4
         },
         "star": false,
         "need": null
@@ -13857,9 +13857,9 @@ const STORY = [
         "mood": null,
         "d": {
          "의심": 1,
-         "호감": 4,
-         "지니": 3,
-         "초": -2
+         "호감": 1.6,
+         "지니": 1.2,
+         "초": -0.8
         },
         "star": false,
         "need": null
@@ -13870,9 +13870,9 @@ const STORY = [
         "mood": "sad",
         "d": {
          "의심": 0,
-         "호감": -4,
-         "지니": 6,
-         "초": 3
+         "호감": -1.6,
+         "지니": 2.4,
+         "초": 1.2
         },
         "star": false,
         "need": null
@@ -14182,7 +14182,7 @@ const STORY = [
         "mood": "sad",
         "d": {
          "의심": -9,
-         "호감": -7,
+         "호감": -2.8,
          "볼드모트": -4
         },
         "star": false,
@@ -14194,7 +14194,7 @@ const STORY = [
         "mood": null,
         "d": {
          "의심": 6,
-         "호감": 8,
+         "호감": 3.2,
          "볼드모트": 5
         },
         "star": false,
@@ -14206,7 +14206,7 @@ const STORY = [
         "mood": "sad",
         "d": {
          "의심": -4,
-         "호감": -1,
+         "호감": -0.4,
          "볼드모트": -1
         },
         "star": false,
@@ -14610,7 +14610,7 @@ const STORY = [
         "mood": null,
         "d": {
          "의심": 7,
-         "호감": 8,
+         "호감": 3.2,
          "볼드모트": 4
         },
         "star": false,
@@ -14622,7 +14622,7 @@ const STORY = [
         "mood": null,
         "d": {
          "의심": 7,
-         "호감": 7,
+         "호감": 2.8,
          "볼드모트": 4
         },
         "star": false,
@@ -14634,9 +14634,9 @@ const STORY = [
         "mood": "sad",
         "d": {
          "의심": 1,
-         "호감": 2,
-         "헤르미온느": 5,
-         "지니": 5
+         "호감": 0.8,
+         "헤르미온느": 2,
+         "지니": 2
         },
         "star": false,
         "need": null
@@ -14738,7 +14738,7 @@ const STORY = [
         "mood": null,
         "d": {
          "의심": 1,
-         "호감": 2
+         "호감": 0.8
         },
         "star": false,
         "need": null
@@ -14749,7 +14749,7 @@ const STORY = [
         "mood": null,
         "d": {
          "의심": 1,
-         "호감": 1
+         "호감": 0.4
         },
         "star": false,
         "need": null
@@ -14823,7 +14823,7 @@ const STORY = [
         "mood": null,
         "d": {
          "의심": 15,
-         "호감": 10,
+         "호감": 4,
          "볼드모트": 15
         },
         "star": false,
@@ -14835,7 +14835,7 @@ const STORY = [
         "mood": null,
         "d": {
          "의심": -6,
-         "호감": 3,
+         "호감": 1.2,
          "볼드모트": -5
         },
         "star": true,
@@ -14847,7 +14847,7 @@ const STORY = [
         "mood": "sad",
         "d": {
          "의심": -3,
-         "호감": -6,
+         "호감": -2.4,
          "볼드모트": 3
         },
         "star": false,
@@ -14889,7 +14889,7 @@ const STORY = [
         "mood": null,
         "d": {
          "의심": 6,
-         "호감": 4,
+         "호감": 1.6,
          "볼드모트": 10
         },
         "star": false,
@@ -14901,7 +14901,7 @@ const STORY = [
         "mood": null,
         "d": {
          "의심": 8,
-         "호감": 4,
+         "호감": 1.6,
          "볼드모트": 12
         },
         "star": false,
@@ -14939,7 +14939,7 @@ const STORY = [
         "mood": null,
         "d": {
          "의심": 0,
-         "호감": 5
+         "호감": 2
         },
         "star": false,
         "need": null
@@ -14950,7 +14950,7 @@ const STORY = [
         "mood": null,
         "d": {
          "의심": 0,
-         "호감": 1
+         "호감": 0.4
         },
         "star": false,
         "need": null
@@ -15149,7 +15149,7 @@ const STORY = [
         "t": "해리는 시리우스에게 묻는다. '좋아하는 사람이 말포이면…… 이상해요?' 시리우스는 한참 웃다가 답장을 쓴다. '나르시사도 블랙이었지.'",
         "g": [
          "호감",
-         60,
+         64,
          "이상"
         ]
        },
@@ -15157,7 +15157,7 @@ const STORY = [
         "t": "해리는 올해 드라코니아를 '감찰반 말포이'로만 기억한다.",
         "g": [
          "호감",
-         30,
+         40,
          "미만"
         ]
        },
@@ -15165,7 +15165,7 @@ const STORY = [
         "t": "\"또 못 자? 침대 커튼 너머로 다 들려.\"",
         "g": [
          "호감",
-         30,
+         40,
          "이상"
         ],
         "v": "23",
@@ -15175,7 +15175,7 @@ const STORY = [
         "t": "\"……생각할 게 좀 있어서.\"",
         "g": [
          "호감",
-         30,
+         40,
          "이상"
         ],
         "v": "23",
@@ -15185,7 +15185,7 @@ const STORY = [
         "t": "\"말포이 생각이면 그냥 자. 생각한다고 답 나오는 애가 아니야.\"",
         "g": [
          "호감",
-         30,
+         40,
          "이상"
         ],
         "v": "23",
@@ -15195,7 +15195,7 @@ const STORY = [
         "t": "\"……응. 알아.\"",
         "g": [
          "호감",
-         30,
+         40,
          "이상"
         ],
         "v": "23",
@@ -15269,7 +15269,7 @@ const STORY = [
         "mood": null,
         "d": {
          "의심": 10,
-         "호감": 3,
+         "호감": 1.2,
          "볼드모트": 8
         },
         "star": false,
@@ -15333,7 +15333,7 @@ const STORY = [
         "t": "'덤블도어 교수님이 나를 데리러 오신대. 생일엔 버로우에 있을 거야. 넌 괜찮아? 대답 안 해도 돼. 살아만 있어.'",
         "g": [
          "호감",
-         50,
+         60,
          "이상"
         ]
        },
@@ -15341,7 +15341,7 @@ const STORY = [
         "t": "'생일엔 버로우에 있을 거야. ……너희 집 얘기는 들었어.'",
         "g": [
          "호감",
-         50,
+         60,
          "미만"
         ]
        },
@@ -15375,7 +15375,7 @@ const STORY = [
         "mood": null,
         "d": {
          "의심": 6,
-         "호감": 6,
+         "호감": 2.4,
          "볼드모트": 6
         },
         "star": false,
@@ -15387,7 +15387,7 @@ const STORY = [
         "mood": "flutter",
         "d": {
          "의심": 2,
-         "호감": 3,
+         "호감": 1.2,
          "볼드모트": 2
         },
         "star": false,
@@ -15399,7 +15399,7 @@ const STORY = [
         "mood": "sad",
         "d": {
          "의심": -4,
-         "호감": -2,
+         "호감": -0.8,
          "볼드모트": -3
         },
         "star": false,
@@ -15417,9 +15417,9 @@ const STORY = [
   "drift": {
    "의심": 8,
    "호감": -3,
-   "헤르미온느": 5,
-   "지니": 16,
-   "초": 8
+   "헤르미온느": 7.5,
+   "지니": 13,
+   "초": 9
   },
   "intro": [
    {
@@ -15568,7 +15568,7 @@ const STORY = [
         "mood": "sad",
         "d": {
          "의심": -7,
-         "호감": -7,
+         "호감": -2.5,
          "볼드모트": -3
         },
         "star": false,
@@ -15580,7 +15580,7 @@ const STORY = [
         "mood": null,
         "d": {
          "의심": 1,
-         "호감": 4
+         "호감": 1.4
         },
         "star": false,
         "need": null
@@ -15591,7 +15591,7 @@ const STORY = [
         "mood": "flutter",
         "d": {
          "의심": 1,
-         "호감": 6,
+         "호감": 2.1,
          "볼드모트": 1
         },
         "star": false,
@@ -15804,8 +15804,8 @@ const STORY = [
         "mood": "flutter",
         "d": {
          "의심": 7,
-         "호감": 8,
-         "지니": -3,
+         "호감": 2.8,
+         "지니": -1.1,
          "볼드모트": 2
         },
         "star": false,
@@ -15817,8 +15817,8 @@ const STORY = [
         "mood": null,
         "d": {
          "의심": 0,
-         "호감": -2,
-         "지니": 3
+         "호감": -0.7,
+         "지니": 1.1
         },
         "star": false,
         "need": null
@@ -15829,7 +15829,7 @@ const STORY = [
         "mood": null,
         "d": {
          "의심": -2,
-         "호감": -1,
+         "호감": -0.4,
          "볼드모트": -1
         },
         "star": false,
@@ -15842,7 +15842,7 @@ const STORY = [
    {
     "id": "6-81",
     "title": "크리스마스 선물",
-    "need": 30,
+    "need": 45,
     "jealous": null,
     "beats": [
      {
@@ -15909,7 +15909,7 @@ const STORY = [
         "mood": "flutter",
         "d": {
          "의심": 3,
-         "호감": 5,
+         "호감": 1.8,
          "볼드모트": 3
         },
         "star": false,
@@ -15921,7 +15921,7 @@ const STORY = [
         "mood": null,
         "d": {
          "의심": 2,
-         "호감": 3,
+         "호감": 1.1,
          "볼드모트": 2
         },
         "star": false,
@@ -15933,7 +15933,7 @@ const STORY = [
         "mood": "sad",
         "d": {
          "의심": -2,
-         "호감": -1,
+         "호감": -0.4,
          "볼드모트": -2
         },
         "star": false,
@@ -16096,7 +16096,7 @@ const STORY = [
         "mood": "sad",
         "d": {
          "의심": -9,
-         "호감": -7,
+         "호감": -2.5,
          "볼드모트": -9
         },
         "star": false,
@@ -16108,7 +16108,7 @@ const STORY = [
         "mood": null,
         "d": {
          "의심": -4,
-         "호감": -1,
+         "호감": -0.4,
          "볼드모트": 3
         },
         "star": false,
@@ -16120,7 +16120,7 @@ const STORY = [
         "mood": null,
         "d": {
          "의심": 16,
-         "호감": 4,
+         "호감": 1.4,
          "볼드모트": 22
         },
         "star": false,
@@ -16262,7 +16262,7 @@ const STORY = [
         "mood": null,
         "d": {
          "의심": 0,
-         "호감": 2
+         "호감": 0.7
         },
         "star": false,
         "need": null
@@ -16273,7 +16273,7 @@ const STORY = [
         "mood": null,
         "d": {
          "의심": 5,
-         "호감": 8,
+         "호감": 2.8,
          "볼드모트": 8
         },
         "star": false,
@@ -16414,7 +16414,7 @@ const STORY = [
         "mood": "sad",
         "d": {
          "의심": -9,
-         "호감": -7,
+         "호감": -2.5,
          "볼드모트": -7
         },
         "star": false,
@@ -16426,7 +16426,7 @@ const STORY = [
         "mood": "sad",
         "d": {
          "의심": -3,
-         "호감": 1,
+         "호감": 0.4,
          "볼드모트": 2
         },
         "star": false,
@@ -16585,7 +16585,7 @@ const STORY = [
         "mood": "sad",
         "d": {
          "의심": -3,
-         "호감": -2,
+         "호감": -0.7,
          "볼드모트": -5
         },
         "star": false,
@@ -16597,7 +16597,7 @@ const STORY = [
         "mood": null,
         "d": {
          "의심": 2,
-         "호감": 2,
+         "호감": 0.7,
          "볼드모트": 4
         },
         "star": false,
@@ -16614,7 +16614,7 @@ const STORY = [
         "mood": null,
         "d": {
          "의심": -5,
-         "호감": 3
+         "호감": 1.1
         },
         "star": false,
         "need": null
@@ -16625,7 +16625,7 @@ const STORY = [
         "mood": null,
         "d": {
          "의심": 1,
-         "호감": 3
+         "호감": 1.1
         },
         "star": false,
         "need": null
@@ -16705,8 +16705,8 @@ const STORY = [
         "mood": null,
         "d": {
          "의심": 3,
-         "호감": 4,
-         "지니": -5,
+         "호감": 1.4,
+         "지니": -1.8,
          "볼드모트": 2
         },
         "star": false,
@@ -16718,8 +16718,8 @@ const STORY = [
         "mood": "sad",
         "d": {
          "의심": 0,
-         "호감": -1,
-         "지니": 4
+         "호감": -0.4,
+         "지니": 1.4
         },
         "star": false,
         "need": null
@@ -16730,8 +16730,8 @@ const STORY = [
         "mood": null,
         "d": {
          "의심": 1,
-         "호감": 1,
-         "지니": -3
+         "호감": 0.4,
+         "지니": -1.1
         },
         "star": false,
         "need": null
@@ -16902,7 +16902,7 @@ const STORY = [
         "mood": null,
         "d": {
          "의심": -2,
-         "호감": -2,
+         "호감": -0.7,
          "볼드모트": -2
         },
         "star": false,
@@ -16914,7 +16914,7 @@ const STORY = [
         "mood": null,
         "d": {
          "의심": 5,
-         "호감": 12,
+         "호감": 4.2,
          "볼드모트": 6
         },
         "star": false,
@@ -16926,7 +16926,7 @@ const STORY = [
         "mood": "flutter",
         "d": {
          "의심": 2,
-         "호감": 6,
+         "호감": 2.1,
          "볼드모트": 2
         },
         "star": false,
@@ -17020,7 +17020,7 @@ const STORY = [
         "t": "해리의 지팡이 끝이 떨리고 있다. 쏘고 싶지 않은 사람의 손이다.",
         "g": [
          "호감",
-         60,
+         68,
          "이상"
         ],
         "v": "23"
@@ -17033,7 +17033,7 @@ const STORY = [
         "mood": null,
         "d": {
          "의심": -4,
-         "호감": 1,
+         "호감": 0.4,
          "볼드모트": -3
         },
         "star": false,
@@ -17045,7 +17045,7 @@ const STORY = [
         "mood": "flutter",
         "d": {
          "의심": 2,
-         "호감": 5,
+         "호감": 1.8,
          "볼드모트": 2
         },
         "star": false,
@@ -17057,7 +17057,7 @@ const STORY = [
         "mood": null,
         "d": {
          "의심": -1,
-         "호감": 3,
+         "호감": 1.1,
          "볼드모트": -1
         },
         "star": false,
@@ -17090,7 +17090,7 @@ const STORY = [
    {
     "id": "6-10",
     "title": "퀴디치 우승 — 난간 너머의 손",
-    "need": 70,
+    "need": 68,
     "jealous": null,
     "beats": [
      {
@@ -17149,8 +17149,8 @@ const STORY = [
         "mood": "flutter",
         "d": {
          "의심": 10,
-         "호감": 12,
-         "지니": -10,
+         "호감": 4.2,
+         "지니": -3.5,
          "볼드모트": 5
         },
         "star": false,
@@ -17162,8 +17162,8 @@ const STORY = [
         "mood": "sad",
         "d": {
          "의심": -4,
-         "호감": -6,
-         "지니": 10
+         "호감": -2.1,
+         "지니": 3.5
         },
         "star": false,
         "need": null
@@ -17236,7 +17236,7 @@ const STORY = [
         "mood": "sad",
         "d": {
          "의심": -4,
-         "호감": -2,
+         "호감": -0.7,
          "볼드모트": -7
         },
         "star": false,
@@ -17260,7 +17260,7 @@ const STORY = [
         "mood": null,
         "d": {
          "의심": 3,
-         "호감": 4,
+         "호감": 1.4,
          "볼드모트": 5
         },
         "star": false,
@@ -17277,7 +17277,7 @@ const STORY = [
         "mood": null,
         "d": {
          "의심": 0,
-         "호감": 3,
+         "호감": 1.1,
          "볼드모트": 2
         },
         "star": false,
@@ -17378,7 +17378,7 @@ const STORY = [
         "mood": null,
         "d": {
          "의심": -3,
-         "호감": -2,
+         "호감": -0.7,
          "볼드모트": 5
         },
         "star": false,
@@ -17390,7 +17390,7 @@ const STORY = [
         "mood": null,
         "d": {
          "의심": 16,
-         "호감": 12,
+         "호감": 4.2,
          "볼드모트": 26
         },
         "star": false,
@@ -17402,7 +17402,7 @@ const STORY = [
         "mood": null,
         "d": {
          "의심": 4,
-         "호감": 7,
+         "호감": 2.5,
          "볼드모트": 9
         },
         "star": true,
@@ -17509,7 +17509,7 @@ const STORY = [
         "t": "마지막으로 해리가 드라코니아를 끌어안는다. 너무 꽉 안아서 숨이 막힐 것 같다. \"끝나면, 꼭.\"",
         "g": [
          "호감",
-         60,
+         72,
          "이상"
         ]
        },
@@ -17517,7 +17517,7 @@ const STORY = [
         "t": "해리가 짧게 고개를 숙이고 돌아선다. 세 걸음마다 멈추다가, 끝내 돌아보지 않는다.",
         "g": [
          "호감",
-         60,
+         72,
          "미만"
         ]
        },
@@ -17632,7 +17632,7 @@ const STORY = [
         "t": "해리는 호크룩스 목록 맨 끝에 한 줄을 적었다가 지운다. '끝나면, 드라코니아.'",
         "g": [
          "호감",
-         70,
+         74,
          "이상"
         ]
        },
@@ -17640,7 +17640,7 @@ const STORY = [
         "t": "해리에게 드라코니아는 천문탑에서 지팡이를 겨누던 얼굴로 남았다.",
         "g": [
          "호감",
-         30,
+         45,
          "미만"
         ]
        }
@@ -17724,7 +17724,7 @@ const STORY = [
         "mood": null,
         "d": {
          "의심": 12,
-         "호감": 3,
+         "호감": 1.1,
          "볼드모트": 12
         },
         "star": false,
@@ -17890,7 +17890,7 @@ const STORY = [
         "mood": "flutter",
         "d": {
          "의심": 6,
-         "호감": 6,
+         "호감": 2.1,
          "볼드모트": 5
         },
         "star": false,
@@ -17902,7 +17902,7 @@ const STORY = [
         "mood": null,
         "d": {
          "의심": 1,
-         "호감": 3,
+         "호감": 1.1,
          "볼드모트": 1
         },
         "star": false,
@@ -17914,7 +17914,7 @@ const STORY = [
         "mood": "sad",
         "d": {
          "의심": -3,
-         "호감": -2,
+         "호감": -0.7,
          "볼드모트": -3
         },
         "star": false,
@@ -18077,7 +18077,7 @@ const STORY = [
         "mood": null,
         "d": {
          "의심": 6,
-         "호감": 6,
+         "호감": 2.4,
          "볼드모트": 6
         },
         "star": false,
@@ -18309,7 +18309,7 @@ const STORY = [
         "mood": null,
         "d": {
          "의심": 2,
-         "호감": 7,
+         "호감": 2.8,
          "볼드모트": 2
         },
         "star": false,
@@ -18321,7 +18321,7 @@ const STORY = [
         "mood": null,
         "d": {
          "의심": 3,
-         "호감": 3
+         "호감": 1.2
         },
         "star": false,
         "need": null
@@ -18396,7 +18396,7 @@ const STORY = [
         "mood": null,
         "d": {
          "의심": 3,
-         "호감": 3,
+         "호감": 1.2,
          "볼드모트": 2
         },
         "star": false,
@@ -18595,7 +18595,7 @@ const STORY = [
         "t": "부은 눈꺼풀 사이로, 해리가 드라코니아만 바라본다.",
         "g": [
          "호감",
-         60,
+         76,
          "이상"
         ]
        },
@@ -18618,8 +18618,8 @@ const STORY = [
         "mood": "sad",
         "d": {
          "의심": -16,
-         "호감": -22,
-         "헤르미온느": 6,
+         "호감": -8.8,
+         "헤르미온느": 2.4,
          "볼드모트": -16
         },
         "star": false,
@@ -18631,8 +18631,8 @@ const STORY = [
         "mood": null,
         "d": {
          "의심": -2,
-         "호감": 3,
-         "헤르미온느": 5,
+         "호감": 1.2,
+         "헤르미온느": 2,
          "볼드모트": 6
         },
         "star": false,
@@ -18644,13 +18644,13 @@ const STORY = [
         "mood": null,
         "d": {
          "의심": 6,
-         "호감": 12,
+         "호감": 4.8,
          "볼드모트": 13
         },
         "star": true,
         "need": [
          "호감",
-         60
+         74
         ]
        }
       ]
@@ -18668,7 +18668,7 @@ const STORY = [
         "t": "드라코니아는 열쇠를 돌린다. 해리가 쇠창살 사이로 손을 뻗는다. \"같이 가자.\" 그 순간, 위층에서 펑 하는 소리. 도비다.",
         "g": [
          "호감",
-         70,
+         78,
          "이상"
         ]
        },
@@ -18676,7 +18676,7 @@ const STORY = [
         "t": "드라코니아는 창문 빗장만 몰래 풀어 둔다. 그 창으로, 펑 하는 소리와 함께 도비가 들어온다.",
         "g": [
          "호감",
-         70,
+         78,
          "미만"
         ]
        }
@@ -18743,7 +18743,7 @@ const STORY = [
         "mood": null,
         "d": {
          "의심": 3,
-         "호감": 6,
+         "호감": 2.4,
          "볼드모트": 4
         },
         "star": false,
@@ -18755,7 +18755,7 @@ const STORY = [
         "mood": null,
         "d": {
          "의심": 1,
-         "호감": 3,
+         "호감": 1.2,
          "볼드모트": 2
         },
         "star": false,
@@ -18767,7 +18767,7 @@ const STORY = [
         "mood": null,
         "d": {
          "의심": -2,
-         "호감": -2,
+         "호감": -0.8,
          "볼드모트": -2
         },
         "star": false,
@@ -18788,7 +18788,7 @@ const STORY = [
         "mood": null,
         "d": {
          "의심": 2,
-         "호감": 3,
+         "호감": 1.2,
          "볼드모트": 4
         },
         "star": false,
@@ -18800,7 +18800,7 @@ const STORY = [
         "mood": null,
         "d": {
          "의심": 0,
-         "호감": 1
+         "호감": 0.4
         },
         "star": false,
         "need": null
@@ -18991,7 +18991,7 @@ const STORY = [
         "t": "해리가 망설임 없이 곧장 드라코니아에게 날아온다. \"손 줘!\" 해리의 허리를 꽉 끌어안는다. 해리의 심장 소리가 등에 닿는다.",
         "g": [
          "호감",
-         70,
+         80,
          "이상"
         ]
        },
@@ -18999,7 +18999,7 @@ const STORY = [
         "t": "해리가 먼저 고일을 끌어올린다. 론이 소리친다. \"말포이는?\" 해리가 한 바퀴 돌아와 드라코니아의 손을 잡아챈다.",
         "g": [
          "호감",
-         70,
+         80,
          "미만"
         ]
        },
@@ -19158,8 +19158,8 @@ const STORY = [
         "mood": null,
         "d": {
          "의심": 1,
-         "호감": 2,
-         "지니": -10
+         "호감": 0.8,
+         "지니": -4
         },
         "star": false,
         "need": null
@@ -19171,7 +19171,7 @@ const STORY = [
         "d": {
          "의심": 0,
          "호감": 0,
-         "지니": -4
+         "지니": -1.6
         },
         "star": false,
         "need": null
@@ -19230,7 +19230,7 @@ const STORY = [
         "mood": null,
         "d": {
          "의심": 20,
-         "호감": 12,
+         "호감": 4.8,
          "볼드모트": 20
         },
         "star": false,
@@ -19242,7 +19242,7 @@ const STORY = [
         "mood": null,
         "d": {
          "의심": 6,
-         "호감": 7,
+         "호감": 2.8,
          "볼드모트": 6
         },
         "star": false,
@@ -19254,7 +19254,7 @@ const STORY = [
         "mood": "sad",
         "d": {
          "의심": -6,
-         "호감": -7,
+         "호감": -2.8,
          "볼드모트": -6
         },
         "star": false,
@@ -19419,7 +19419,7 @@ const STORY = [
         "mood": null,
         "d": {
          "의심": 0,
-         "호감": 2
+         "호감": 0.8
         },
         "star": false,
         "need": null
@@ -19450,7 +19450,7 @@ const STORY = [
         "mood": null,
         "d": {
          "의심": 0,
-         "호감": 3
+         "호감": 1.2
         },
         "star": false,
         "need": null
@@ -19461,7 +19461,7 @@ const STORY = [
         "mood": null,
         "d": {
          "의심": 0,
-         "호감": 2
+         "호감": 0.8
         },
         "star": false,
         "need": null
@@ -19562,7 +19562,7 @@ const STORY = [
         "t": "해리가 드라코니아의 손을 잡는다. 떨리고 있다.",
         "g": [
          "호감",
-         70,
+         80,
          "이상"
         ]
        }
@@ -19574,7 +19574,7 @@ const STORY = [
         "mood": null,
         "d": {
          "의심": 0,
-         "호감": 5
+         "호감": 2
         },
         "star": false,
         "need": null
@@ -19585,12 +19585,12 @@ const STORY = [
         "mood": "flutter",
         "d": {
          "의심": 0,
-         "호감": 8
+         "호감": 3.2
         },
         "star": false,
         "need": [
          "호감",
-         70
+         80
         ]
        },
        {
@@ -19599,7 +19599,7 @@ const STORY = [
         "mood": null,
         "d": {
          "의심": 0,
-         "호감": 3,
+         "호감": 1.2,
          "볼드모트": 6
         },
         "star": false,
@@ -19770,7 +19770,7 @@ const STORY = [
         "mood": null,
         "d": {
          "의심": 6,
-         "호감": 5
+         "호감": 2
         },
         "star": false,
         "need": null
@@ -19781,12 +19781,12 @@ const STORY = [
         "mood": null,
         "d": {
          "의심": 6,
-         "호감": 7
+         "호감": 2.8
         },
         "star": false,
         "need": [
          "호감",
-         60
+         78
         ]
        },
        {
@@ -19795,7 +19795,7 @@ const STORY = [
         "mood": "sad",
         "d": {
          "의심": 0,
-         "호감": -3
+         "호감": -1.2
         },
         "star": false,
         "need": null
@@ -19827,7 +19827,7 @@ const STORY = [
         "mood": null,
         "d": {
          "의심": 0,
-         "호감": 6
+         "호감": 2.4
         },
         "star": true,
         "need": null
@@ -19838,7 +19838,7 @@ const STORY = [
         "mood": null,
         "d": {
          "의심": 0,
-         "호감": 2
+         "호감": 0.8
         },
         "star": false,
         "need": null
@@ -20323,7 +20323,7 @@ const STORY = [
         "t": "전투가 끝난 아침, 해리는 누구보다 먼저 슬리데린 쪽을 찾았다.",
         "g": [
          "호감",
-         80,
+         85,
          "이상"
         ]
        },
@@ -20331,7 +20331,7 @@ const STORY = [
         "t": "전투가 끝난 아침, 해리는 슬리데린 쪽을 보지 않았다.",
         "g": [
          "호감",
-         30,
+         50,
          "미만"
         ]
        },
@@ -20339,7 +20339,7 @@ const STORY = [
         "t": "\"……아니, 있어. 일곱 해 동안 나한테 제일 시끄러웠던 애.\"",
         "g": [
          "호감",
-         80,
+         85,
          "이상"
         ],
         "v": "23",
