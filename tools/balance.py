@@ -82,6 +82,7 @@ def run(tl, pick):
             if (need and g["호감"] < need) or (cond and picks.get(cond[0]) not in cond[1]) or not jealous_ok(g, jeal):
                 continue
             ok = [i for i, (_, nd) in enumerate(ch) if not nd or g.get(nd[0], 0) >= nd[1]]
+            run.key, run.ok = key, ok  # --best 가 씀
             i = ok[pick([ch[i][0] for i in ok], g, game)]
             run.count += 1
             run.games += bool(game)  # 미니게임은 고르는 게 아님
@@ -171,6 +172,38 @@ if __name__ == "__main__":
     if "--fast" not in sys.argv:
         for target in ("해리", "진엔딩"):
             print(f"{target} 길    :", beam(tl, target))
+    # 12-02 미연시를 아는 사람 흉내(--savvy): 수치는 못 보지만 '해리에게 좋은 선택'은 대체로 알아봄. 미니게임 성공 75%
+    # 12-02 최선의 선택(진엔딩 길 testpath.js)을 p 확률로 고르고, 나머지는 아무거나(--best)
+    if "--best" in sys.argv:
+        import re
+        best = json.loads(re.search(r"BEST_PICKS = (\{.*\});", (ROOT / "testpath.js").read_text(encoding="utf-8"))[1])
+        for p in (.6, .7, .8, .9, 1):
+            def pick(c, g, gm):
+                b = best.get(run.key)
+                return run.ok.index(b) if b in run.ok and random.random() < p else random.randrange(len(c))
+            random.seed(1); t = {}
+            for _ in range(5000):
+                e = run(tl, pick)[0]; t[e] = t.get(e, 0) + 1
+            print(f"{p:.0%}", {k: f"{v / 5000:.0%}" for k, v in sorted(t.items(), key=lambda kv: -kv[1])})
+        sys.exit()
+    if "--savvy" in sys.argv:
+        hv = lambda d: d.get("호감", 0)
+        def player(know, careful, weight):
+            def pick(c, g, gm):
+                r = range(len(c))
+                if gm: return 0 if random.random() < .75 else len(c) - 1
+                if random.random() > know: return random.randrange(len(c))      # 못 알아본 선택지
+                if careful and max(g.get("의심", 0), g.get("볼드모트", 0)) >= careful:  # 위험해지면 몸을 사림
+                    return min(r, key=lambda i: (c[i].get("의심", 0) + c[i].get("볼드모트", 0), -hv(c[i])))
+                return max(r, key=lambda i: hv(c[i]) - weight * (max(c[i].get("의심", 0), 0) + max(c[i].get("볼드모트", 0), 0)))
+            return pick
+        for name, pl in (("해리 편만 드는 사람(위험 안 봄)", player(.8, 0, 0)), ("의심이 60 넘으면 몸 사리는 사람", player(.8, 60, 0)),
+                         ("둘만 있을 때를 고르는 신중한 사람", player(.8, 70, .5))):
+            random.seed(1); t = {}
+            for _ in range(5000):
+                e = run(tl, pl)[0]; t[e] = t.get(e, 0) + 1
+            print(name, ":", {k: f"{v / 5000:.0%}" for k, v in sorted(t.items(), key=lambda kv: -kv[1])})
+        sys.exit()
     random.seed(1)
     N, tally, counts = 20000, {}, []
     for _ in range(N):

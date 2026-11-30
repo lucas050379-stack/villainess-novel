@@ -1,4 +1,4 @@
-"""사건 덩어리 파일을 docs/plan.md 에 끼워 넣는다.
+"""사건 덩어리 파일을 학년별 대본 docs/story/<학년>.md 에 끼워 넣는다.
 python tools/splice.py 덩어리.md
 - 같은 번호의 사건이 있으면 통째로 바꾸고, 없으면 바로 앞 줄 `@@앞 2-19` 가 가리키는 사건 앞에 넣는다.
 - `@@학년 2` 다음 줄들은 그 학년 머리(@등장 아래, 첫 사건 위)에 둘 `@학년끝 …` 같은 줄.
@@ -6,7 +6,7 @@ python tools/splice.py 덩어리.md
 import re, sys
 from pathlib import Path
 
-PLAN = Path(__file__).resolve().parent.parent / "docs" / "plan.md"
+STORY = Path(__file__).resolve().parent.parent / "docs" / "story"  # 1.md ~ 7.md
 
 
 def span(t, eid):
@@ -16,8 +16,10 @@ def span(t, eid):
 
 
 def main(src):
-    t = PLAN.read_text(encoding="utf-8")
     text = Path(src).read_text(encoding="utf-8")
+    m = re.search(r"#### (\d)-|@@학년 (\d)", text)
+    PLAN = STORY / f"{m[1] or m[2]}.md"  # 덩어리 하나 = 한 학년
+    t = PLAN.read_text(encoding="utf-8")
     before = None
     for part in re.split(r"\n(?=#### |@@)", "\n" + text):
         part = part.strip()

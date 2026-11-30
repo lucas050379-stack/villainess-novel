@@ -7,7 +7,7 @@ vm.createContext(ctx);
 for (const f of ["story.js", "art/manifest.js", "stagedata.js", "profiles.js"]) {
   vm.runInContext(fs.readFileSync(path.join(dir, f), "utf8").replace(/^const /gm, "var "), ctx);
 }
-const { STORY, ART, BG_OF, SPRITE_OF, OUTFIT_OF, CG_AT, CG_IF, CG_LINE, CG_TITLE, ENDING_ART, PLACE, HOUSE, WEATHER, BGM_OF_EVENT, PROFILES } = ctx;
+const { STORY, ART, BG_OF, SPRITE_OF, OUTFIT_OF, CG_AT, CG_IF, CG_LINE, BG_LINE, CG_TITLE, ENDING_ART, PLACE, HOUSE, WEATHER, BGM_OF_EVENT, PROFILES } = ctx;
 const BEAT = "abcde", bad = [];
 const err = (m) => bad.push(m);
 const has = (dir2, name) => fs.existsSync(path.join(dir, "art", dir2, name + ".webp"));
@@ -47,6 +47,15 @@ for (const [k, b] of Object.entries(BG_OF)) {
 for (const [k, c] of Object.entries(CG_AT)) { if (!has("cg", c)) err(`CG_AT ${k}: CG 그림 없음 ${c}`); if (!CG_TITLE[c]) err(`CG_TITLE: 제목 없음 ${c}`); }
 // CG_LINE: 장면이 있고, 그 장면 글에 그 말이 있는지
 const beatText = (k) => { const e = STORY.flatMap((c) => c.events).find((x) => x.id === k.slice(0, -1)); return e && e.beats[BEAT.indexOf(k.slice(-1))]; };
+// BG_LINE(장면 도중 배경 바꿈): 장면 · 배경 그림이 있고, 적은 글이 모두 그 장면 글에 있는지
+for (const [k, list] of Object.entries(BG_LINE)) {
+  key(k, "BG_LINE");
+  const b = beatText(k);
+  for (const [subs, bgName] of list) {
+    if (!has("bg", bgName)) err(`BG_LINE ${k}: 배경 그림 없음 ${bgName}`);
+    for (const sub of subs) if (!b || !b.text.some((t) => (t.t || "").includes(sub))) err(`BG_LINE ${k}: 장면 글에 "${sub}" 없음`);
+  }
+}
 for (const [k, [sub, c]] of Object.entries(CG_LINE)) {
   key(k, "CG_LINE");
   const b = beatText(k);
@@ -98,7 +107,8 @@ for (const c of STORY) for (const e of c.events) for (const b of e.beats) { // �
   if (b.if && b.if[0].slice(0, -1) !== e.id) refs.add(b.if[0].slice(0, -1));
   for (const t of b.text) if (t.if && t.if[0].slice(0, -1) !== e.id) refs.add(t.if[0].slice(0, -1));
 }
-const ext = [CG_AT, CG_IF, CG_LINE].flatMap((t) => Object.keys(t))
+// CG_AT · CG_LINE 은 그 선택 결과를 화면에 띄울 뿐 다른 사건의 진행을 바꾸지 않음 → 참조로 안 셈(12-02, 1-17 시무룩 CG). CG_IF 는 조건이라 셈
+const ext = [CG_IF].flatMap((t) => Object.keys(t))
   .concat(PROFILES.flatMap((p) => p.secrets.map(([n]) => n)).filter((n) => typeof n === "string"))
   .concat([...fs.readFileSync(path.join(dir, "game.js"), "utf8").matchAll(/p\["(\d-\d+)[a-e]?"\]/g)].map((m) => m[1]));
 for (const k of ext) refs.add(String(k).replace(/[a-e]?(:\d)?$/, ""));

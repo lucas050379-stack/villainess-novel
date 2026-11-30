@@ -26,7 +26,7 @@ STORY.forEach((c) => c.events.forEach((e) => e.beats.forEach((b, bi) => b.choice
 const ENDINGS = {
   "진엔딩": ["운명을 바꾼 아이", "진엔딩"], "해리": ["해리 엔딩", "성공"], "사랑의 도피": ["사랑의 도피", "성공"], "생존": ["생존 엔딩", "보통"],
   "엇갈린 마음 · 헤르미온느": ["엇갈린 마음 · 헤르미온느", "실패"], "엇갈린 마음 · 지니": ["엇갈린 마음 · 지니", "실패"], "엇갈린 마음 · 초": ["엇갈린 마음 · 초", "실패"],
-  "원작 몰락": ["원작 몰락", "실패"], "철천지원수": ["철천지원수", "실패"], "가문 파탄": ["가문 파탄", "실패"], "처형": ["처형", "실패"],
+  "원작 몰락": ["말포이의 길", "실패"], "철천지원수": ["철천지원수", "실패"], "가문 파탄": ["가문 파탄", "실패"], "처형": ["처형", "실패"],
 };
 
 // 엔딩 장면(11-29): 엔딩마다 장면 몇 개를 대사로 재생 → THE END 카드. 장면 = { 제목, 배경, 그림(ENDING_ART 키, 없으면 인물이 보임), 줄 }
@@ -42,7 +42,7 @@ const ENDING_SCENES = {
       "그 옆에 해리가 서 있다. 안경 한쪽 알이 깨져 있다.",
       ["해리", "말포이 씨. 따님이 저를 몇 번이나 살렸어요.", "smile"],
       ["아버지", "……포터. 그 얘기는 나중에 하지. 차라도 마시면서."],
-      "원작에는 없는 아침이다. 매번 드라코니아는 운명이 정해 둔 길 대신 다른 길을 골랐고, 마지막에는 해리 옆에 섰다.",
+      "누구도 예언하지 못한 아침이다. 매번 드라코니아는 정해져 있던 길 대신 다른 길을 골랐고, 마지막에는 해리 옆에 섰다.",
     ] },
     { casual: true, title: "그 뒤의 일 · 재판", bg: "courtroom", lines: [
       "전쟁이 끝나고 석 달. 마법부 지하 재판정에 말포이 가 세 사람이 나란히 앉는다.",
@@ -68,6 +68,19 @@ const ENDING_SCENES = {
       { t: "왼팔의 덴 자국은 끝내 지워지지 않았다. 드라코니아는 그 팔의 소매를 걷고 다니고, 해리는 가끔 그 자국을 손끝으로 쓸어 본다.", when: (p) => p["7-13b"] === 1 },
       "딱총나무 지팡이는 덤블도어의 무덤 곁에 잠들었다. 그 지팡이의 마지막 주인이 누구였는지는 두 사람만 안다.",
       "만찬이 끝날 무렵, 아버지가 아무도 모르게 해리의 잔에 저택에서 가장 좋은 포도주를 따른다.",
+    ] },
+    { casual: true, title: "그날 밤", bg: "manor_drawing_room", art: "1년 뒤 · 크리스마스 밤", lines: [
+      "만찬이 끝나고 다들 잠자리에 든 뒤. 벽난로 앞에 담요 한 장, 코코아 두 잔.",
+      ["해리", "……너희 집 크리스마스, 생각보다 따뜻하다.", "smile"],
+      ["드라코니아", "'생각보다'는 빼.", "smirk"],
+      "둘은 그대로 잠이 든다. 새벽에 내려온 어머니가 담요를 한 장 더 덮어 주고, 아무 말 없이 불을 지핀다.",
+    ] },
+    { casual: true, title: "그 봄 · 호숫가", bg: "black_lake", art: "1년 뒤 · 청혼", lines: [
+      "이듬해 봄, 해가 지는 호숫가. 멀리 성이 보이는 그 자리다.",
+      "해리가 갑자기 무릎을 꿇는다. 손에 작은 상자가 들려 있다.",
+      ["해리", "말포이. ……아니, 드라코니아. 이번엔 내가 먼저 말할게.", "blush"],
+      ["드라코니아", "……바보. 대답은 정해져 있잖아.", "sad"],
+      "드라코니아가 울면서 웃는다. 반지는 조금 컸고, 해리는 다음 날 그걸 고치러 다이애건 앨리를 세 번 오갔다.",
     ] },
     { title: "19년 후", bg: "platform", art: "해리", lines: [
       "19년 후, 킹스 크로스 9와 3/4 승강장. 붉은 기관차가 증기를 내뿜고, 부엉이 새장들이 덜컹거린다.",
@@ -107,6 +120,19 @@ const ENDING_SCENES = {
       { who: "도비", t: "해리 포터 님! 도비가 말포이 저택에 다시 왔어요! 이번엔 손님으로요!", when: (p) => p["7-07b"] === 0 },
       "드라코니아는 치유사가, 해리는 오러가 되었다. 둘은 일주일에 세 번 싸우고, 네 번 화해한다.",
     ] },
+    { casual: true, title: "그해 여름 · 바닷가", bg: "grounds_day", art: "1년 뒤 · 여름 바닷가", lines: [
+      "그해 여름, 둘은 처음으로 마법이 하나도 없는 머글 바닷가에 간다.",
+      ["드라코니아", "포터! 물이 왜 이렇게 차가워! 데우는 주문 없어?", "surprised"],
+      ["해리", "여긴 머글 바다야. 그냥 차가운 거야.", "smile"],
+      "드라코니아가 물을 한 움큼 떠서 해리에게 뿌린다. 그날 둘은 해가 질 때까지 젖은 채로 웃었다.",
+    ] },
+    { casual: true, title: "비 오는 날", bg: "magic_alley", art: "1년 뒤 · 우산 하나", lines: [
+      "가을비가 쏟아지는 저녁. 우산은 하나뿐이다. 언젠가도 그랬다.",
+      ["드라코니아", "……또 네 쪽 어깨만 젖고 있잖아.", "smirk"],
+      ["해리", "들켰네.", "smile"],
+      ["드라코니아", "5학년 때도 알고 있었어. 모른 척해 준 거야.", "blush"],
+      "해리가 우산을 조금 더 기울인다. 이번에는 드라코니아도 모른 척하지 않고, 그 팔에 바짝 붙는다.",
+    ] },
     { title: "19년 후", bg: "platform", art: "해리", lines: [
       "19년 후, 킹스 크로스 9와 3/4 승강장. 드라코니아는 아이들의 목도리를 고쳐 매 주고, 해리가 그 옆에서 웃는다.",
       ["해리", "긴장돼? 아빠도 처음엔 그랬어. 기차에서 엄청 거만한 애를 만났거든.", "smile"],
@@ -132,6 +158,12 @@ const ENDING_SCENES = {
       ["해리", "……기다리는 편지 있어?"],
       ["드라코니아", "아니. 그냥 바람 소리야.", "sad"],
       "해리는 더 묻지 않는다. 대신 그날 밤, 창가에 부엉이용 물그릇을 하나 놓아 둔다.",
+    ] },
+    { casual: true, title: "어느 아침", bg: "muggle_street", art: "1년 뒤 · 오두막 아침", lines: [
+      "고드릭 골짜기의 작은 집에서 맞는 1년째 아침. 커피는 이제 드라코니아가 내린다.",
+      ["해리", "……그 셔츠, 내 거 아니야?"],
+      ["드라코니아", "이 집에 네 거 내 거가 어디 있어.", "smirk"],
+      "신문 너머로 해리가 웃는다. 저택에서는 아무도 그녀에게 커피 내리는 법을 가르쳐 주지 않았다. 이제는 둘이 마실 만큼은 안다.",
     ] },
     { casual: true, title: "그 뒤의 일 · 일요일 점심", bg: "burrow", lines: [
       "일요일마다 둘은 버로우의 점심에 불려 간다. 위즐리 부인은 드라코니아의 접시를 늘 두 번 채운다.",
@@ -159,7 +191,7 @@ const ENDING_SCENES = {
       ["드라코니아", "네. 정말로요.", "smile"],
     ] },
     { casual: true, title: "그 뒤의 일 · 재판", bg: "courtroom", lines: [
-      "재판정에서 말포이 가는 벌금과 감시를 받았다. 원작보다 훨씬 가벼운 값이었다.",
+      "재판정에서 말포이 가는 벌금과 감시를 받았다. 모두가 예상한 것보다 훨씬 가벼운 값이었다.",
       ["아버지", "……살아남았군. 우리 셋 다."],
       ["어머니", "그 애 덕분이에요, 루시우스. 당신도 알잖아요.", "sad"],
       ["아버지", "…………알고 있네."],
@@ -269,7 +301,7 @@ const ENDING_SCENES = {
       "해리가 등을 돌린다. 드라코니아는 뭐라고 받아치려다 입을 다문다. 할 말이 하나도 남아 있지 않다.",
     ] },
     { title: "그 뒤", bg: "platform", art: "철천지원수", lines: [
-      "그 뒤로 남은 학년들은 원작보다도 길고 차가웠다.",
+      "그 뒤로 남은 학년들은 어느 해보다도 길고 차가웠다.",
     ] },
   ],
   "가문 파탄": [
@@ -323,13 +355,6 @@ function ending(g) {
     return g["의심"] <= 50 ? "해리" : "사랑의 도피";
   }
   return g["호감"] < 30 ? "원작 몰락" : "생존";
-}
-
-function fatherLetter(s) {
-  if (s < 30) return "아버지의 편지는 자랑으로 가득하다. \"역시 말포이답구나.\"";
-  if (s < 60) return "아버지의 편지 끝에 한 줄이 붙어 있다. \"처신을 잘하거라.\"";
-  if (s < 85) return "어머니가 따로 편지를 보냈다. \"아버지가 요즘 네 얘기를 자꾸 묻는단다.\"";
-  return "아버지의 편지는 단 한 줄이다. \"방학에 이야기하자.\"";
 }
 
 function harryMood(h) {
@@ -413,6 +438,7 @@ function loadSave(key = KEY) {
   if (!validSave(v) || v.practice) return null; // 예전에 연습 중 저장된 것은 버림
   v.drifted = v.drifted || [];
   v.log = v.log || [];
+  v.ver = v.ver || settings.ver || 3; // 판 없는 옛 저장은 어차피 마지막 고른 판으로 진행 → 그 판을 적어 둠(불러오기 표시용, 12-02)
   return v;
 }
 const seenEndings = () => store.get(SEEN_KEY, []);
@@ -483,28 +509,43 @@ function typeOut(card, box, instant) {
 
 function menuBar() {
   const bar = el("div", "menu-bar");
-  if (st.stage != null) bar.append(el("span", "stage-now", "해리와의 사이 · " + STAGES[st.stage][1]));
-  const mk = (label, fn, on) => { const b = el("button", "menu" + (on ? " on" : ""), label); b.onclick = fn; bar.append(b); return b; };
-  mk("기록", showLog);
-  mk("되감기", rollback);
-  const au = mk(settings.auto ? "자동 ■" : "자동 ▶", () => {
+  if (st.stage != null) { // 해리와의 사이: 하트 · 단계 이름 · 호감 막대(11-30)
+    const s = el("span", "stage-now"), fill = el("i"), bar2 = el("span", "sn-bar");
+    bar2.append(fill);
+    fill.style.width = Math.max(0, Math.min(100, st.g["호감"] ?? 0)) + "%";
+    s.append(el("b", null, "♥"), el("span", "sn-label", "해리와의 사이"), el("span", "sn-name", STAGES[st.stage][1]), bar2);
+    bar.append(s);
+  }
+  // 12-01 아이콘 버튼 6개(그림 art/ui/icon_*.webp, 이름은 마우스를 올리면) — 나머지는 '메뉴' 안으로
+  const mk = (label, fn, on, icon, to = bar) => {
+    const b = el("button", "menu" + (on ? " on" : "") + (icon ? " ic ic-" + icon : ""), icon ? "" : label);
+    if (icon) { b.title = label; b.ariaLabel = label; }
+    b.onclick = fn; to.append(b); return b;
+  };
+  mk("기록", showLog, false, "log");
+  const au = mk("자동 진행 (A)", () => {
     settings.auto = !settings.auto; store.set(SET_KEY, settings);
-    au.textContent = settings.auto ? "자동 ■" : "자동 ▶"; au.classList.toggle("on", settings.auto);
+    au.classList.toggle("on", settings.auto);
+    toast(settings.auto ? "자동 진행 켬" : "자동 진행 끔"); // 아이콘만으론 켜진 걸 알기 어려움(12-01)
     if (settings.auto && pending && !typingStop) pending();
-  }, settings.auto);
+  }, settings.auto, "auto");
   au.classList.add("auto");
-  mk("숨기기", hideUI);
-  mk("빠른 저장", quickSave);
-  mk("빠른 불러오기", quickLoad);
-  mk("저장", () => slotPicker("저장"));
-  const ff = mk(fastForward ? "빨리 넘기기 ■" : "빨리 넘기기 ▶", () => {
+  mk("숨기기 (H)", hideUI, false, "hide");
+  const ff = mk("빨리 넘기기", () => {
     fastForward = !fastForward;
-    ff.textContent = fastForward ? "빨리 넘기기 ■" : "빨리 넘기기 ▶";
     ff.classList.toggle("on", fastForward);
+    toast(fastForward ? "빨리 넘기기 켬 — 읽은 대사는 건너뜀" : "빨리 넘기기 끔");
     if (fastForward && pending) pending();
-  }, fastForward);
-  mk("설정", settingsScreen);
-  mk("타이틀", titleScreen);
+  }, fastForward, "skip");
+  mk("설정", settingsScreen, false, "set");
+  const more = el("div", "menu-more");
+  mk("메뉴", () => bar.classList.toggle("open"), false, "menu");
+  mk("되감기 (B)", rollback, false, null, more);
+  mk("빠른 저장 (Q)", quickSave, false, null, more);
+  mk("빠른 불러오기 (L)", quickLoad, false, null, more);
+  mk("저장", () => slotPicker("저장"), false, null, more);
+  mk("타이틀", titleScreen, false, null, more);
+  bar.append(more);
   return bar;
 }
 
@@ -518,7 +559,7 @@ function screen(chapLabel, title, paras, buttons, extra, id) {
   app.classList.remove("playing");
   Stage.mode("panel");
   if (st) app.append(menuBar());
-  if (chapLabel) app.append(el("div", "chap", chapLabel));
+  if (chapLabel) app.append(typeof chapLabel === "string" ? el("div", "chap", chapLabel) : chapLabel); // 사건 화면은 계절 표시(chapBadge)
   const card = el("section", "card");
   if (title) card.append(el(title.big ? "h1" : "h2", null, title.text));
   for (const p of paras) card.append(para(p));
@@ -595,7 +636,7 @@ function slotPicker(mode) {
     const v = loadSave(key);
     const b = el("button", "slot" + (v ? "" : " empty"));
     b.style.setProperty("--thumb", slotThumb(v) || "none");
-    b.append(el("b", null, name), el("span", "sub", slotInfo(v)));
+    b.append(el("b", null, v && VER_NAME[v.ver] ? `${name} · ${VER_NAME[v.ver]}` : name), el("span", "sub", slotInfo(v))); // 판(라이트 · 노말 · 하드) 표시(12-02 사용자)
     if (v && v.stage != null) b.append(el("span", "sub stage", "해리와의 사이 · " + STAGES[v.stage][1]));
     b.onclick = () => {
       if (mode === "저장") {
@@ -650,6 +691,15 @@ function paged(title, pages, page, reopen) {
   const btns = pages.length > 1 ? [prev, button("돌아가기", titleScreen), next] : [button("돌아가기", titleScreen)];
   const { box } = screen(null, { text: pages.length > 1 ? `${title} · ${page + 1}/${pages.length}` : title }, [], btns, body);
   box.classList.add("pager-row");
+  // 창 높이 = 같은 종류 쪽(앨범의 CG 쪽 · 글 목록 쪽처럼) 중 가장 긴 쪽 높이 — 쪽을 넘겨도 창 · 버튼 자리가 그대로이고 빈 곳이 적음
+  const kind = (p) => p.map((n) => n.className || n.tagName).join("|");
+  let tall = 0;
+  for (const p of pages.filter((q) => kind(q) === kind(pages[page]))) {
+    const t = el("div", "page"); t.style.cssText = `position:absolute;visibility:hidden;width:${body.clientWidth}px`;
+    p.forEach((n) => t.append(n.cloneNode(true))); body.parentNode.append(t);
+    tall = Math.max(tall, t.scrollHeight); t.remove();
+  }
+  body.style.minHeight = tall + "px";
   Stage.plain("title_bg");
 }
 
@@ -710,7 +760,7 @@ function settingsScreen() {
 
 // 회차 요소: 엔딩을 하나라도 보면 못 본 엔딩의 조건 힌트가 보임
 const ENDING_HINT = {
-  "진엔딩": "학년마다 운명을 바꾸는 선택이 하나씩, 그리고 최종 결투. 여덟 번 모두 원작과 다른 길을 고르고 — 호감 90 이상 · 가문 의심 30 이하 · 그분의 의심 40 이하",
+  "진엔딩": "학년마다 운명을 바꾸는 선택이 하나씩, 그리고 최종 결투. 여덟 번 모두 정해진 길 대신 다른 길을 고르고 — 호감 90 이상 · 가문 의심 30 이하 · 그분의 의심 40 이하",
   "해리": "호감 80 이상 · 라이벌보다 10 넘게 높게 · 가문 의심 50 이하",
   "사랑의 도피": "호감 80 이상인데 가문 의심이 50을 넘은 채 끝난다",
   "생존": "호감 30~79로 7학년을 마친다",
@@ -738,10 +788,13 @@ function endingList(page = 0) {
   const seen = seenEndings();
   const items = [];
   for (const [key, [name, grade]] of Object.entries(ENDINGS)) {
-    const li = el("li", seen.includes(key) ? "" : "locked");
-    li.append(el("span", "grade", grade), seen.includes(key) ? name : "???");
-    if (seen.includes(key)) { const b = el("button", "replay", "▶ 보기"); b.onclick = () => viewEnding(key); li.append(" ", b); }
-    else if (seen.length && ENDING_HINT[key]) li.append(el("span", "hint", ENDING_HINT[key]));
+    const li = el("li", seen.includes(key) ? "" : "locked"), txt = el("div", "etxt");
+    const th = el("div", "ethumb", seen.includes(key) ? "" : "?"); // 엔딩 대표 그림(못 본 엔딩은 가림)
+    if (seen.includes(key) && ENDING_ART[key]) th.style.backgroundImage = `url(art/ending/${ENDING_ART[key]}.webp)`;
+    txt.append(el("span", "grade", grade), seen.includes(key) ? name : "???");
+    if (seen.includes(key)) { const b = el("button", "replay", "▶ 보기"); b.onclick = () => viewEnding(key); txt.append(" ", b); }
+    else if (seen.length && ENDING_HINT[key]) txt.append(el("span", "hint", ENDING_HINT[key]));
+    li.append(th, txt);
     items.push(li);
   }
   // 힌트가 붙으면 한 화면을 넘겨서 6개씩 쪽을 나눔
@@ -802,7 +855,7 @@ const CG_ORDER = Object.entries(CG_TITLE).sort(([a], [b]) => (CG_KEY[a] ? cgPlac
 
 // 앨범: 1쪽 = CG 모음(그림 크게 보기 · ▶ 장면 다시 보기), 그다음 쪽들 = 설렘 · 시무룩 장면 5개씩(결과 글은 두 줄까지)
 function albumScreen(page = 0) {
-  const cells = [], PER = 15; // CG 는 15장씩 쪽을 나눔(38장이 한 화면을 넘김)
+  const cells = [], PER = 12; // CG 는 12장씩(4칸 × 3줄) 쪽을 나눔 — 4줄은 1600x900 에서 잘림
   for (const [id, name] of CG_ORDER) {
     const cgPage = Math.floor(cells.length / PER);
     const open = Stage.seen.has(id);
@@ -829,7 +882,7 @@ function albumScreen(page = 0) {
     const open = album.has(key);
     const item = el("div", "album-item" + (open ? "" : " locked"));
     if (chap !== last) { item.prepend(el("p", "log-h", chap)); last = chap; }
-    item.append(el("div", "t", (ch.mood === "sad" ? "☁ " : "♡ ") + title), el("div", "r", open ? ch.result : "???"));
+    item.append(el("div", "t", (ch.mood === "sad" ? "☁ " : "♡ ") + title), el("div", "r", open ? resultParts(ch.result).join(" / ") : "???"));
     if (open) { const b = el("button", "replay", "▶ 장면 다시 보기"); b.onclick = () => replayScene(key, cgPages + Math.floor(n / 5)); item.append(b); }
     return item;
   });
@@ -848,11 +901,13 @@ function replayScene(key, back = 0) {
   const lc = CG_LINE[bk], subs = lc ? [lc[0]] : [].concat(CG_WAIT[CG_AT[bk]] || []); // CG_WAIT 줄도 조건 줄이면 그 조건으로(7_13)
   const lt = subs.length && beat.text.find((t) => subs.some((s) => (t.t || "").includes(s)));
   const need = CG_IF[bk] || (lt && lt.if ? [lt.if[0], lt.if[1][0]] : null), picks = need ? { [need[0]]: need[1] } : {};
+  replayVer = 3;
   const items = beat.text.filter((t) => !t.g && verOk(t) && (!t.if || (need && t.if[0] === need[0] && t.if[1].includes(need[1]))));
   if (c) {
     items.push({ t: `▸ ${c.label}`, cls: "picked", result: [bk, +idx, c.mood] }); // 결과 CG 는 고른 줄에서(장면 첫 줄부터 뜨지 않게)
-    for (const line of c.result.split(" / ").filter(Boolean)) items.push({ t: line, cls: "result result-" + c.mood });
+    for (const line of resultParts(c.result)) items.push(resultItem(line, c.mood)); // 분량 표시({23} 등)를 거르고 지금 판의 줄만
   }
+  replayVer = 0;
   const { card, box } = screen("다시 보기 · " + chap.title, { text: ev.title }, [], []);
   Stage.mode("dialog");
   Stage.event(ev.id, STORY.indexOf(chap), picks, { chap: "다시 보기", title: ev.title });
@@ -888,10 +943,39 @@ function profileScreen(page = 0) {
   paged("인물 사전", chunk(items, 3), page, profileScreen);
 }
 
+// 12-01 왼쪽 위: 계절 그림 + "3학년 · 여름" + 책 제목. 계절은 사건 첫 글의 달 · 계절 말로, 없으면 앞 사건을 이어감(학년은 여름에서 시작)
+// 한 학년 안에서 계절은 여름(입학 전) → 가을 → 겨울 → 봄 → 여름(학년 끝)으로 앞으로만 감(12-01 사용자) — 되돌아가는 판정은 무시
+const SEASON = (() => {
+  const m = {}, ORDER = ["summer", "autumn", "winter", "spring", "summer"];
+  const of = (n) => (n >= 3 && n <= 5 ? "spring" : n >= 6 && n <= 8 ? "summer" : n >= 9 && n <= 11 ? "autumn" : "winter");
+  for (const ch of STORY) {
+    let r = 0; // ORDER 의 자리
+    for (const ev of ch.events) {
+      // 줄 앞 30자만 봄 — 둘째 줄의 회상("9월에 받은 시간 돌리개")에 끌려가지 않게. 부활절 · 새해 · '방학이 끝난'(1월)을 여름보다 먼저
+      const t = ((ev.beats[0] || {}).text || []).slice(0, 2).map((x) => (x.t || "").slice(0, 30)).join(" | ");
+      const mo = t.match(/(?:^|\| )(\d{1,2})월/);
+      const s = /여름/.test(ev.title) ? "summer" : mo ? of(+mo[1]) : /부활절/.test(t) ? "spring" : /크리스마스|새해|겨울|진눈깨비|눈보라|눈 내리|방학이 끝/.test(t) ? "winter"
+        : /핼러윈|가을|낙엽/.test(t) ? "autumn" : /여름/.test(t) ? "summer" : /봄/.test(t) ? "spring" : null;
+      if (s) r = Math.max(r, s === "summer" ? (r ? 4 : 0) : ORDER.indexOf(s));
+      m[ev.id] = ORDER[r];
+    }
+  }
+  return m;
+})();
+const SEASON_KO = { spring: "봄", summer: "여름", autumn: "가을", winter: "겨울" };
+function chapBadge(chap, ev) {
+  const s = SEASON[ev.id] || "summer", yr = chap.title.split(/\s+/)[0], book = (chap.title.match(/『(.+)』/) || [])[1] || "";
+  const b = el("div", "chap badge"), img = el("img", "season"), t = el("div", "cb-text");
+  img.src = `art/ui/season_${s}.webp`; img.alt = "";
+  t.append(el("b", null, `${yr} · ${SEASON_KO[s]}`), el("span", null, book));
+  b.append(img, t);
+  return b;
+}
+
 // ───────── 장면 읽기: 한 사건은 카드 하나에 이어서, 한 줄씩 ─────────
 function openScene(chap, ev) {
   if (scene && scene.evId === ev.id) return scene;
-  const { card, box } = screen(chap.title, { text: ev.title }, [], []);
+  const { card, box } = screen(chapBadge(chap, ev), { text: ev.title }, [], []);
   Stage.mode("dialog");
   Stage.event(ev.id, STORY.indexOf(chap), st ? st.picks : {}, { chap: chap.title, title: ev.title, quick: fastForward });
   const flow = el("div", "flow");
@@ -946,9 +1030,10 @@ function playLines(items, done, waitAtEnd, readId) {
     // 빨리 넘기기 · 자동 진행: 줄이 다 나온 뒤 저절로 다음 줄(전환 카드가 떠 있으면 걷힐 때까지 기다림)
     const later = () => {
       const go = (ms) => setTimeout(() => { if (pending !== next) return; if (Stage.curtainUp()) return go(300); next(); }, ms);
+      if (cgSkip) { if (document.body.classList.contains("cg-on")) return go(30); cgSkip = false; } // CG 장면 넘기기: CG 가 걷히면 멈춤
       if (fastForward) go(60); else if (settings.auto) go((1100 + (item.t || "").length * 45) * settings.autoK);
     };
-    typing = typeLine(n, fastForward || wasRead, () => {
+    typing = typeLine(n, fastForward || wasRead || cgSkip, () => {
       typing = null;
       if (q.length) {
         scene.card.classList.add("waiting");
@@ -976,7 +1061,17 @@ function showGain(d) {
   setTimeout(() => box.remove(), 2400);
 }
 
+// 12-02 CG 가 너무 짧게 지나감(라이트 판은 한 줄) → 장면을 넘기기 전에 글 상자를 걷고 CG 만 한 번 보여 줌. 누르면(자동 진행이면 잠깐 뒤) 넘어감
+let afterHide = null;
+const unhide = () => { document.body.classList.remove("ui-hidden"); const f = afterHide; afterHide = null; if (f) f(); };
 function advance() {
+  const bc = document.body.classList;
+  if (bc && bc.contains("cg-on") && !bc.contains("ui-hidden") && !fastForward && !cgSkip && !advance.held) {
+    advance.held = true; hideUI(); afterHide = advance;
+    if (settings.auto) setTimeout(() => { if (afterHide === advance) unhide(); }, 2500 * (settings.autoK || 1));
+    return;
+  }
+  advance.held = false; cgSkip = false;
   if (st.practice) return duelPractice(st.practicePage || 0); // 결투 연습: 결과까지 보고 목록으로(이야기를 이어 가면 마지막 결투는 바로 엔딩)
   st.after = null;
   st.i = dead(st.g) ? steps.length - 1 : st.i + 1;
@@ -1002,10 +1097,18 @@ function choose(ev, bi, idx) {
 const visible = (cond) => !cond || cond[1].includes(st.picks[cond[0]]);
 // 분량(라이트 1 · 노말 2 · 하드 3): 줄 · 사건 · 고른 뒤 글 조각에 붙은 {23} 같은 표시 = 보이는 판
 const VER_NAME = { 1: "라이트", 2: "노말", 3: "하드" };
-const verNow = () => (st && st.ver) || settings.ver || 3;
+let replayVer = 0; // 앨범 다시 보기는 늘 하드 판(가장 긴 대사) — 마지막 고른 판이 라이트면 짧게 나왔음(12-02 사용자)
+const verNow = () => replayVer || (st && st.ver) || settings.ver || 3;
 const verOk = (x) => !x || !x.v || x.v.includes(String(verNow())); // v = 보이는 판의 모음("23" · "3" · "1" …)
 const resultParts = (r) => (r || "").split(" / ").filter(Boolean).map((p) => [p.match(/^\{([123]{1,3})\}\s*/), p])
   .filter(([m]) => !m || m[1].includes(String(verNow()))).map(([m, p]) => (m ? p.slice(m[0].length) : p));
+// 고른 뒤 글 조각: '해리(웃음): "…"' 꼴이면 일반 대사처럼 이름표 · 표정으로(11-29, 대사가 늘어나 해설처럼 보이던 것)
+const RESULT_FACE = { 웃음: "smile", 화남: "angry", 슬픔: "sad", 놀람: "surprised", 부끄럼: "blush", 비웃음: "smirk", 진지: "serious" };
+function resultItem(line, mood) {
+  const m = line.match(/^([^\s:\[\]"()]{1,8})(?:\(([^)\s]{1,4})\))?: (".+)$/); // 이름(표정): "대사"
+  if (m) return { who: m[1], t: m[3], face: RESULT_FACE[m[2]] };
+  return { t: line, cls: "result" + (mood ? " result-" + mood : "") };
+}
 const gaugeOk = (g) => !g || (g[2] === "미만" ? (st.g[g[0]] ?? 0) < g[1] : (st.g[g[0]] ?? 0) >= g[1]);
 const choiceOk = (c) => !c.need || (st.g[c.need[0]] ?? 0) >= c.need[1];
 // 질투 사건: 그 라이벌이 해리 호감에 RIVAL_MARGIN 이내로 따라붙었을 때만(엇갈린 마음 엔딩과 같은 선) — balance.py 와 같게
@@ -1023,6 +1126,8 @@ function render() {
     log({ h: chap.title });
     chap.intro.filter(verOk).forEach((t) => log(t));
     const r = screen(null, { text: chap.title, big: true }, chap.intro.filter(verOk), [button("시작", advance)], null, "chap" + step.ci);
+    const tm = chap.title.match(/^(\S+)\s*『(.+)』$/), h = r.card.querySelector("h1"); // "2학년 『비밀의 방』" → 작은 학년 · 큰 제목
+    if (tm && h) h.replaceChildren(el("span", "chap-no", tm[1]), el("span", "chap-name", tm[2]));
     Stage.plain(BG_CHAPTER, "school");
     Stage.mode("chapter");
     return r;
@@ -1034,11 +1139,11 @@ function render() {
       save();
     }
     if (st.g["호감"] <= 0 || dead(st.g)) { st.i = steps.length - 1; save(); return render(); }
-    const lines = [{ t: fatherLetter(st.g["의심"]), cls: "letter" }, harryMood(st.g["호감"]),
+    const lines = [harryMood(st.g["호감"]), // 아버지의 편지는 뺌(12-02 사용자)
       rivalLine(st.g), voldemortLine(st.g["볼드모트"]), stageNote(step.ci)].filter(Boolean);
     save();
     const r = screen(chap.title, { text: "학년이 끝났다" }, lines, [button("다음 학년으로", advance)], gaugeReport(), "ye" + step.ci);
-    Stage.plain(BG_YEAREND, "manor");
+    Stage.plain(BG_YEAREND, "tender"); // 승강장 배경에 맞춰 저택 음악에서 바꿈(12-02)
     return r;
   }
   const ev = chap.events[step.ei];
@@ -1058,7 +1163,7 @@ function render() {
     const sc = openScene(chap, ev);
     sc.box.replaceChildren();
     const items = [{ t: beat.game ? (st.after === 0 ? "성공!" : "실패……") : `▸ ${c.label}`, cls: "picked" }];
-    for (const line of resultParts(c.result)) items.push({ t: line, cls: "result" + (c.mood ? " result-" + c.mood : "") });
+    for (const line of resultParts(c.result)) items.push(resultItem(line, c.mood));
     const note = stageNote(step.ci);
     if (note) { items.push(note); save(); }
     Stage.result(key, st.after, c.mood);
@@ -1107,9 +1212,10 @@ function showChoices(ev, bi, beat, key) {
     const b = button(c.label, () => choose(ev, bi, i), n);
     if (chosen.has(`${key}:${i}`)) b.classList.add("chosen");
     if (DEBUG || (settings.peek && cleared())) b.append(el("span", "delta", fmt(c.d, true) + (c.star ? " ★" : "") + (c.need ? ` (${c.need[0]} ${c.need[1]}↑)` : "")));
+    else if (chosen.has(`${key}:${i}`) && Object.keys(c.d || {}).length) b.append(el("span", "delta", fmt(c.d, true))); // 고른 적 있는 선택지는 수치만(12-02 사용자)
     return b;
   }));
-  fastForward = false; // 선택지에서 멈춤
+  fastForward = false; cgSkip = false; // 선택지에서 멈춤
   const first = scene.box.querySelector("button");
   if (first) first.focus({ preventScroll: true });
   window.scrollTo(0, document.body.scrollHeight || 0);
@@ -1203,9 +1309,16 @@ function rollback() {
   toast("바로 앞 선택지로 되감았어요");
 }
 function hideUI() { document.body.classList.add("ui-hidden"); }
+// 12-02 CG 장면 넘기기: CG 가 떠 있는 동안만 보이는 버튼(index.html .cg-skip). 누르면 CG 가 걷힐 때까지(장면이 바뀌거나 선택지) 빠르게 넘김
+let cgSkip = false;
+{
+  const b = el("button", "cg-skip", "장면 넘기기 ▶▶");
+  b.onclick = (e) => { e.stopPropagation(); cgSkip = true; if (pending) pending(); };
+  document.body.append(b);
+}
 document.addEventListener("click", (e) => {
   if (!document.body.classList.contains("ui-hidden")) return;
-  e.stopPropagation(); e.preventDefault(); document.body.classList.remove("ui-hidden");
+  e.stopPropagation(); e.preventDefault(); unhide();
 }, true);
 function quickSave() {
   if (!st) return;
@@ -1227,7 +1340,7 @@ document.addEventListener("click", (e) => {
 
 document.addEventListener("keydown", (e) => {
   if (document.body.classList.contains("viewing")) { if (e.key === "Escape" || e.key === " " || e.key === "Enter") { e.preventDefault(); closeViewer(); } return; }
-  if (document.body.classList.contains("ui-hidden")) { e.preventDefault(); document.body.classList.remove("ui-hidden"); return; }
+  if (document.body.classList.contains("ui-hidden")) { e.preventDefault(); unhide(); return; }
   if (Stage.curtainUp() && (e.key === " " || e.key === "Enter")) { e.preventDefault(); Stage.closeCurtain(); return; }
   if (st && !document.querySelector(".overlay") && !app.classList.contains("playing")) {
     const k = e.key.toLowerCase();
@@ -1254,7 +1367,7 @@ if (UNLOCK) {
   bestStage = STAGES.length - 1;
   // 불러오기 칸에 '진엔딩으로 가는 선택(testpath.js, tools/balance.py --export)'으로 간 학년 끝 상태를 넣어 둠
   if (typeof BEST_PICKS !== "undefined") {
-    st = fresh();
+    st = fresh(); st.ver = 3; // 수치는 하드 판의 모든 사건을 지나온 값 → 판도 하드로(12-02, 판이 없으면 마지막 고른 판으로 이어져 수치와 어긋났음)
     const snap = (name) => { TEST_SLOTS.push(name); store.set(`${KEY}-test-${TEST_SLOTS.length}`, { ...JSON.parse(JSON.stringify(st)), log: [], at: "최선의 선택" }); };
     for (let i = 0; i < steps.length && steps[i].k !== "end"; i++) {
       const s = steps[i], chap = STORY[s.ci];

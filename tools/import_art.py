@@ -48,6 +48,25 @@ def pngs(d):
                   if not p.name.endswith(".raw.png") and not p.name.startswith("_") and "_v1" not in p.name)
 
 
+
+def nameplate_houses():
+    """12-01 이름표 기숙사 색: 리본(초록 칸)만 색조를 바꿔 따로 저장 — CSS 필터로는 밀랍 도장 · 금테까지 물들었음."""
+    f = DST / "ui" / "nameplate.webp"
+    if not f.exists():
+        return
+    base = Image.open(f).convert("RGBA")
+    hsv = np.array(base.convert("RGB").convert("HSV")).astype(float)
+    green = (hsv[..., 0] > 60) & (hsv[..., 0] < 130) & (hsv[..., 1] > 60)  # PIL 색조 0~255, 초록 ≈ 85
+    for k, (h, sat, val) in {"gry": (0, 1.1, 1.0), "rav": (158, 1.0, 1.05), "huf": (28, 1.2, 1.35), "dark": (None, 0.0, 0.6)}.items():
+        o = hsv.copy()
+        if h is not None:
+            o[..., 0][green] = h
+        o[..., 1][green] = np.clip(o[..., 1][green] * sat, 0, 255)
+        o[..., 2][green] = np.clip(o[..., 2][green] * val, 0, 255)
+        out = Image.fromarray(o.astype("uint8"), "HSV").convert("RGB").convert("RGBA")
+        out.putalpha(base.getchannel("A"))
+        out.save(DST / "ui" / f"nameplate_{k}.webp", lossless=True)
+
 if __name__ == "__main__":
     man = {"char": [], "bg": [], "cg": [], "ending": []}
     # 인물: 기본 판 · 표정 · 어린 판(young_) · 옷(outfit_)
@@ -60,6 +79,10 @@ if __name__ == "__main__":
         man["char"].append(save_sprite(p, p.stem, "green" if who in GREEN_KEY else "magenta"))
     for p in pngs("young"):
         man["char"].append(save_sprite(p, "young_" + p.stem))
+    for p in pngs("mid"):  # 11-30 3~4학년 중간 판
+        man["char"].append(save_sprite(p, "mid_" + p.stem))
+    for p in pngs("y7"):  # 12-01 7학년(17살) 판
+        man["char"].append(save_sprite(p, "y7_" + p.stem))
     for p in pngs("outfit"):
         man["char"].append(save_sprite(p, "outfit_" + p.stem))
     for n in ("harry_ball", "harry_quidditch"):  # 망토 없는 판은 생성 실패 — 망토 걸친 첫 판을 씀
@@ -72,9 +95,21 @@ if __name__ == "__main__":
     man["cgmove"] = [save_wide(p, "cgmove", p.stem) for p in sorted((SRC / "cg" / "_vid").glob("*_start.png"))]
     # 깜빡임: 눈 감은 판에서 '기본 판과 달라진 얼굴 부분'만 남긴 겹침 그림(stage.js 가 잠깐씩 얹음)
     from PIL import ImageFilter
-    for base_src, blink_src, name in [(SRC / "draconia_robe.png", SRC / "blink" / "draconia.png", "blink_draconia"),
-                                      (SRC / "young" / "draconia.png", SRC / "blink" / "young_draconia.png", "blink_young_draconia")]:
-        if not blink_src.exists():
+    def char_src(n):  # 인물 그림 이름 → 생성 원본(해리는 흉터 지운 참조가 있으면 그것과 비교 — 깜빡임 판이 그걸로 뽑혔음)
+        p = {"draconia": SRC / "draconia_robe.png", "harry": SRC / "harry_front.png"}.get(n)
+        if not p:
+            for pre, d in (("young_", "young"), ("mid_", "mid"), ("y7_", "y7"), ("outfit_", "outfit")):
+                if n.startswith(pre):
+                    p = SRC / d / f"{n[len(pre):]}.png"; break
+            else:
+                p = SRC / "expr" / f"{n}.png" if (SRC / "expr" / f"{n}.png").exists() else SRC / "cast" / f"{n}.png"
+        ns = p.with_name(f"_{p.stem}_noscar.png")
+        return ns if ns.exists() else p
+    for blink_src in sorted((SRC / "blink").glob("*.png")):
+        if blink_src.name.endswith(".raw.png") or blink_src.stem.startswith("_"):
+            continue
+        base_src, name = char_src(blink_src.stem), "blink_" + blink_src.stem
+        if not base_src.exists() or blink_src.stem not in man["char"]:
             continue
         b, k = clean_sprite(base_src, "magenta"), clean_sprite(blink_src, "magenta")
         A, K = np.array(b).astype(int), np.array(k).astype(int)
@@ -125,6 +160,23 @@ if __name__ == "__main__":
         t, bh = int(rows.min()), int(rows.max() - rows.min())
         hx = float(np.median(np.where(a[t:t + int(bh * .06)].any(0))[0]))
         man["body"][p.stem] = [round(hx / w, 3), round((t + bh * .27) / h, 3)]
+    # 메뉴 창 그림(11-29): 테두리는 가운데 장식을 지워 9칸으로 늘려 쓰게, 장식선 · 버튼은 둘레를 잘라서
+    (DST / "ui").mkdir(parents=True, exist_ok=True)
+    # 12-01: 양피지 대사창 · 이름표 · 아이콘 6 · 계절 4 도 둘레만 잘라서
+    for n in ("frame", "divider", "button", "textbox", "nameplate", *[f"icon_{k}" for k in ("auto", "hide", "log", "skip", "set", "menu")],
+              *[f"season_{k}" for k in ("spring", "summer", "autumn", "winter")]):
+        if not (SRC / "ui" / f"{n}.png").exists():
+            continue
+        im = Image.open(SRC / "ui" / f"{n}.png").convert("RGBA")
+        if n == "frame":  # 네 변 가운데 장식 → 그 변의 장식 없는 토막으로 덮음
+            w, h = im.size; a = np.array(im)
+            a[:, int(w * .38):int(w * .62)] = a[:, int(w * .2):int(w * .2) + int(w * .62) - int(w * .38)]
+            a[int(h * .36):int(h * .64)] = a[int(h * .2):int(h * .2) + int(h * .64) - int(h * .36)]
+            im = Image.fromarray(a)
+        else:
+            im = im.crop(im.getbbox())
+        im.save(DST / "ui" / f"{n}.webp", lossless=True)
+    nameplate_houses()
     save_wide(SRC / "title" / "title_bg.png", "title", "title_bg")
     Image.open(SRC / "title" / "logo.png").convert("RGBA").save(DST / "title" / "logo.webp", quality=90, method=5)
     # file:// 에서도 읽히게 JSON 대신 스크립트로(stage.js 가 CHARS 로 표정 · 어린 판이 있는지 봄)

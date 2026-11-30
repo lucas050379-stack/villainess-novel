@@ -1,4 +1,4 @@
-"""docs/plan.md 의 '사건과 선택지' 절 → story.js
+"""docs/plan.md 의 '사건과 선택지' 절(대본은 docs/story/1~7.md) → story.js
 python tools/build_story.py
 쓰는 법은 plan.md 그 절 머리에 있음.
 """
@@ -13,7 +13,7 @@ BEAT = "abcde"
 GAUGES = ["의심", "호감", "헤르미온느", "지니", "초", "볼드모트"]
 GAMES = ["타이밍", "피하기", "순서", "주문", "마법약", "스니치", "결투"]
 # 대사 줄 `이름: "…"` 의 이름. 여기 없는 이름으로 대사를 쓰면 빌드가 멈춤(오타 잡기)
-SPEAKERS = set("드라코니아 해리 론 헤르미온느 지니 네빌 루나 프레드 조지 퍼시 아버지 어머니 대부 덤블도어 맥고나걸 해그리드 크레이브 고일 팬지 플린트 루핀 시리우스 그분 이모 도비 크룸 엄브리지 리타 슬러그혼 퀴렐 필치 무디 트릴로니 올리밴더 모자 록하트 머틀 퍼지 아서 몰리 세드릭 초 크리처 루시우스 나르시사 스네이프 톰 후치 그레이백 아라고그 버크 플리트윅 스프라우트 우드 앤젤리나 라벤더 파르바티 블레이즈 노트 마리에타 킹즐리 통스 빌 플뢰르 찰리 그롭 버논 마지 카카로프 막심 크라우치 페티그루 레귤러스 아리아나 그린그래스 아스토리아 다프네 자비니 리 올리버 해너 어니 콜린 데니스 거미 말킨 피브스 피렌체 로넌 베인 위즐리부인".split())
+SPEAKERS = set("카르카로프 케이티 웜테일 드라코니아 해리 론 헤르미온느 지니 네빌 루나 프레드 조지 퍼시 아버지 어머니 대부 덤블도어 맥고나걸 해그리드 크레이브 고일 팬지 플린트 루핀 시리우스 그분 이모 도비 크룸 엄브리지 리타 슬러그혼 퀴렐 필치 무디 트릴로니 올리밴더 모자 록하트 머틀 퍼지 아서 몰리 세드릭 초 크리처 루시우스 나르시사 스네이프 톰 후치 그레이백 아라고그 버크 플리트윅 스프라우트 우드 앤젤리나 라벤더 파르바티 블레이즈 노트 마리에타 킹즐리 통스 빌 플뢰르 찰리 그롭 버논 마지 카카로프 막심 크라우치 페티그루 레귤러스 아리아나 그린그래스 아스토리아 다프네 자비니 리 올리버 해너 어니 콜린 데니스 거미 말킨 피브스 피렌체 로넌 베인 위즐리부인".split())
 SPEECH = re.compile(r"^([^\s:\[\]\"]{1,8}(?:\([^)\s]{1,4}\))?): (.+)$")
 CHOICE = re.compile(rf"^- ([{NUM}]) (★ )?(.+?) — (의심 [+-]?\d+(?: · \S+ [+-]?\d+)*)$")
 COND = re.compile(rf"^\[(\d-\d\d)([{BEAT}]?)([{NUM}]+)\] ?(.*)$")
@@ -28,7 +28,7 @@ VER = re.compile(r"^\{([123]{1,3})\}\s*")  # 분량: 이 줄이 보이는 판(1 
 def pairs(s, n):
     d = {k: int(v) for k, v in re.findall(r"(\S+) ([+-]?\d+)", s)}
     bad = set(d) - set(GAUGES)
-    assert not bad, f"plan.md:{n} 모르는 게이지 {bad}"
+    assert not bad, f"{n} 모르는 게이지 {bad}"
     return d
 
 
@@ -44,8 +44,8 @@ def speech(item, n):
         fm = re.match(r"^(.+?)\((.+)\)$", who)
         if fm:
             who, face = fm[1], fm[2]
-            assert face in FACES, f"plan.md:{n} 모르는 표정 '{face}' (쓸 수 있는 것: {' · '.join(FACES)})"
-        assert who in SPEAKERS, f"plan.md:{n} 모르는 말하는 사람 '{who}' (SPEAKERS 에 추가)"
+            assert face in FACES, f"{n} 모르는 표정 '{face}' (쓸 수 있는 것: {' · '.join(FACES)})"
+        assert who in SPEAKERS, f"{n} 모르는 말하는 사람 '{who}' (SPEAKERS 에 추가)"
         item = {**item, "who": who, "t": m[2]}
         if face:
             item["face"] = FACES[face]
@@ -68,12 +68,19 @@ def parse():
     def opening():
         return beat(new=bool(ev["beats"]) and bool(ev["beats"][-1]["choices"]))
 
-    for n, raw in enumerate(PLAN.read_text(encoding="utf-8").splitlines(), 1):
+    rows = []  # (어디:줄, 글) — plan.md 의 표시 줄 자리에 docs/story/1~7.md 를 차례로 끼움(11-29 학년별로 나눔)
+    for i, raw in enumerate(PLAN.read_text(encoding="utf-8").splitlines(), 1):
+        if raw.startswith("<!-- 학년별 대본"):
+            for f in sorted((PLAN.parent / "story").glob("*.md"), key=lambda x: int(x.stem)):
+                rows += [(f"story/{f.name}:{j}", r) for j, r in enumerate(f.read_text(encoding="utf-8").splitlines(), 1)]
+        else:
+            rows.append((f"plan.md:{i}", raw))
+    for n, raw in rows:
         line = raw.strip()
         vm = VER.match(line)
         ver = "".join(sorted(set(vm[1]))) if vm else None
         if vm:
-            assert not line[vm.end():].startswith(("- ", "@", "### ")), f"plan.md:{n} 분량 표시는 글 줄 · 사건 머리에만(선택지 · 게임 줄엔 안 됨)"
+            assert not line[vm.end():].startswith(("- ", "@", "### ")), f"{n} 분량 표시는 글 줄 · 사건 머리에만(선택지 · 게임 줄엔 안 됨)"
             line = line[vm.end():]
         hm = re.match(r"^(#### \d-\d\d )\{([123]{1,3})\}\s*", line)  # 사건 머리: #### 2-31 {3} 제목
         if hm:
@@ -93,11 +100,11 @@ def parse():
         elif line.startswith("@학년끝 "):
             chap["drift"] = pairs(line[5:], n)
         elif line.startswith("@등장 "):
-            assert not chap["events"], f"plan.md:{n} @등장은 학년 머리에만"
+            assert not chap["events"], f"{n} @등장은 학년 머리에만"
             chap["appear"] = pairs(line[4:], n)
         elif line.startswith("#### "):
             m = re.match(r"#### (\d-\d\d) (.+)", line)
-            assert m, f"plan.md:{n} 사건 머리 형식: {line}"
+            assert m, f"{n} 사건 머리 형식: {line}"
             title = m[2].lstrip("🐍🦁🌹✦ ")
             need, jeal = NEED.search(title), JEAL.search(title)
             ev = {"id": m[1], "title": JEAL.sub("", NEED.sub("", title)), "need": int(need[1]) if need else None,
@@ -113,17 +120,17 @@ def parse():
                 opening()["game"] = {"kind": "결투", "prompt": duel[3], "foe": duel[1], "lvl": int(duel[2])}
                 continue
             kind, _, prompt = line[4:].partition(" ")
-            assert kind in GAMES and kind != "결투", f"plan.md:{n} 모르는 미니게임(결투는 결투:상대:난이도 설명) {kind}"
+            assert kind in GAMES and kind != "결투", f"{n} 모르는 미니게임(결투는 결투:상대:난이도 설명) {kind}"
             opening()["game"] = {"kind": kind, "prompt": prompt}
         elif line.startswith("- "):
             m = CHOICE.match(line)
-            assert m, f"plan.md:{n} 선택지 형식: {line}"
+            assert m, f"{n} 선택지 형식: {line}"
             body = m[3].replace("(원작)", "").strip()
             need = CNEED.match(body)
             body = CNEED.sub("", body)
             label, *result = re.split(r" → | — ", body, maxsplit=1)
             result = "".join(result).strip()
-            assert not VER.match(result), f"plan.md:{n} 고른 뒤 글의 첫 조각엔 분량 표시를 붙이지 않음"
+            assert not VER.match(result), f"{n} 고른 뒤 글의 첫 조각엔 분량 표시를 붙이지 않음"
             mood = {"☁": "sad", "♡": "flutter"}.get(result[:1])
             beat()["choices"].append({"label": label.strip(), "result": result[1:].strip() if mood else result,
                                       "mood": mood,
@@ -135,7 +142,7 @@ def parse():
         else:
             m = COND.match(line)
             if m and not m[4]:  # 조건만 있는 줄 = 장면 조건
-                assert not ver, f"plan.md:{n} 장면 조건 줄엔 분량 표시를 붙이지 않음"
+                assert not ver, f"{n} 장면 조건 줄엔 분량 표시를 붙이지 않음"
                 opening()["if"] = cond(m)
             else:
                 item = {"t": m[4], "if": cond(m)} if m else {"t": line}

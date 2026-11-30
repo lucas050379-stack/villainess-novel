@@ -3,12 +3,12 @@ const Stage = (() => {
   const root = document.createElement("div");
   root.id = "stage";
   root.setAttribute("aria-hidden", "true");
-  root.innerHTML = `<img class="bg">
+  root.innerHTML = `<div class="fill"></div><div class="frame"><img class="bg">
     <div class="chars">
       <div class="slot left"><img class="ch"><img class="blink"></div>
       <div class="slot right"><img class="ch"><img class="blink"></div>
     </div>
-    <img class="cg"><img class="cg cgx"><img class="logo"><canvas class="fx"></canvas><div class="tint"></div>`;
+    <img class="cg"><img class="cg cgx"><img class="logo"><canvas class="fx"></canvas><div class="tint"></div></div>`; // .frame = 16:9 무대(어떤 화면비에서도 같은 구도), .fill = 무대 밖을 흐리게 채움
   document.body.prepend(root);
   // 장면 전환 카드: 무대 · 글 위를 덮음(누르면 바로 걷힘)
   const curtain = document.createElement("div");
@@ -16,7 +16,7 @@ const Stage = (() => {
   curtain.innerHTML = `<div class="c-chap"></div><div class="c-place"></div><div class="c-title"></div>`;
   document.body.append(curtain);
   const q = (s) => root.querySelector(s);
-  const bg = q(".bg"), cg = q(".cg"), cgx = q(".cgx"), logo = q(".logo"), tint = q(".tint"), canvas = q(".fx");
+  const bg = q(".bg"), cg = q(".cg"), cgx = q(".cgx"), fill = q(".fill"), logo = q(".logo"), tint = q(".tint"), canvas = q(".fx");
   const L = q(".left"), R = q(".right");
   const CG_SEEN_KEY = NS + "-cg";
   let seen;
@@ -43,6 +43,10 @@ const Stage = (() => {
     else moveAt = { text, go: () => go(delay) };
   }
   function show(img, url) {
+    show0(img, url);
+    if (img === cg || img === bg) { const u = cg.classList.contains("on") ? cg.getAttribute("src") : bg.getAttribute("src"); fill.style.backgroundImage = u ? `url(${u})` : ""; } // 무대 밖 흐린 채움 = 지금 CG 또는 배경
+  }
+  function show0(img, url) {
     if (img === cg) { clearTimeout(moveT); moveAt = null; moveNow = null; cgx.classList.remove("on", "kb"); } // CG 가 바뀌면 움직이는 CG 의 시작 장면도 걷음
     if (!url) { img.classList.remove("on"); img.removeAttribute("src"); return; }
     if (img.getAttribute("src") !== url) img.setAttribute("src", url);
@@ -54,11 +58,15 @@ const Stage = (() => {
   function sprite(who, m) {
     const base = SPRITE_OF[who];
     if (!base) return null;
-    const outfit = (OUTFIT_OF[ctx.beat] || OUTFIT_OF[ctx.ev] || ctx.outfit || {})[base]; // ctx.outfit = 엔딩 '그 뒤의 일'의 사복
-    if (outfit) return outfit;
-    const young = ctx.ci <= 2 && YOUNG.has(base);
+    const outfit = ctx.plain ? null : (OUTFIT_OF[ctx.beat] || OUTFIT_OF[ctx.ev] || ctx.outfit || {})[base]; // ctx.plain = 장면 도중 학교로 돌아옴(BG_LINE)
+    // ctx.outfit = 엔딩 '그 뒤의 일'의 사복
+    // 11-30 세 단계: 1~2학년 어린 판(young_) · 3~4학년 중간 판(mid_, 있는 인물만) · 5~7학년 큰 판
+    // 12-01: 7학년은 y7_(17살 판, 있는 인물만)
+    const tier = ctx.ci <= 1 && YOUNG.has(base) ? "young_" : ctx.ci <= 3 && CHARS.has("mid_" + base) ? "mid_" : ctx.ci >= 6 && CHARS.has("y7_" + base) ? "y7_" : "";
+    const young = tier === "young_";
     const face = faces[who] || (m === "flutter" ? (base === "draconia" && !young ? "blush" : "smile") : m === "sad" ? "sad" : null);
-    const cand = young ? [face && `young_${base}_${face}`, `young_${base}`] : [face && `${base}_${face}`, base];
+    if (outfit) return face && CHARS.has(`${outfit}_${face}`) ? `${outfit}_${face}` : outfit; // 옷 판도 표정 그림이 있으면
+    const cand = [face && `${tier}${base}_${face}`, `${tier}${base}`];
     return cand.filter(Boolean).find((n) => CHARS.has(n)) || base;
   }
   function place(slot, who, m, active) {
@@ -69,9 +77,12 @@ const Stage = (() => {
     show(img, url);
     slot.classList.toggle("on", !!url);
     slot.style.setProperty("--h", SMALL[SPRITE_OF[who]] || 1);
+    slot.classList.toggle("close", !(SPRITE_OF[who] in SMALL)); // 전신 그림이 아니면 가까이(허벅지에서 자름)
+    // 12-02 학년별 키(학생만, 바닥 맞춤): 그림은 3~7학년 크기가 같아 3학년부터 다 자라 보였음. 1~2학년은 그림 자체가 작음
+    slot.style.setProperty("--g", YOUNG.has(SPRITE_OF[who]) ? [1, 1, .92, .92, .96, .96, 1][ctx.ci] ?? 1 : 1);
     slot.classList.toggle("dim", !active);
-    // 깜빡임은 드라코니아 기본 판 · 어린 기본 판만(눈 감은 판이 그 둘뿐)
-    const bl = (name === "draconia" || name === "young_draconia") && CHARS.has("blink_" + name) ? src("char", "blink_" + name) : null;
+    // 깜빡임: blink_<그림 이름> 겹침 그림이 있으면(tools/import_art.py 가 blink/ 의 눈 감은 판에서 눈 띠만 잘라 만듦)
+    const bl = name && CHARS.has("blink_" + name) ? src("char", "blink_" + name) : null; // 깜빡임 판이 있는 그림이면 누구든
     if (bl) blink.setAttribute("src", bl); else blink.removeAttribute("src");
   }
   function redraw() {
@@ -144,6 +155,7 @@ const Stage = (() => {
   }
 
   // ───── 순간 연출: 흔들림 · 번쩍임 ─────
+  const SKIP = /^(며칠 뒤|몇 주 뒤|몇 달 뒤|일주일 뒤|한 달 뒤|다음 날|이튿날|그날 밤|그 밤|그날 저녁|그날 오후|그 주 내내|그 주말|저녁,|밤,|새벽녘|토요일,|\d+월)/; // 시간이 넘어가는 지문
   const SPELL = /엑스펠리아르무스|스투페파이|섹튬셈프라|크루시|아바다|익스펙토|패트로누스|아씨오|에피스키|프로테고|페트리피쿠스|오큘러스|초록빛|번쩍/;
   const HIT = /쾅|펑|폭발|무너진|무너지|터져 나온|터진다|비명을 지르|와르르|부서진|박살|들이받/;
   function pulse(cls, ms) { document.body.classList.remove(cls); void document.body.offsetWidth; document.body.classList.add(cls); setTimeout(() => document.body.classList.remove(cls), ms); }
@@ -268,7 +280,7 @@ const Stage = (() => {
     },
     // 장면(a~d) 시작: 장면별 배경 · 장면 CG
     beat(key, picks) {
-      ctx.beat = key; ctx.picks = picks;
+      ctx.beat = key; ctx.picks = picks; ctx.n = 0;
       if (BG_OF[key] && BG_OF[key] !== nameOf(bg)) { setBg(BG_OF[key]); S.play("page"); } else weather();
       const c = CG_AT[key], need = CG_IF[key], ok = c && (!need || picks[need[0]] === need[1]);
       waitCg = ok && CG_WAIT[c] ? c : null; // 그림 속 순간을 말하는 줄에서 띄움
@@ -277,7 +289,7 @@ const Stage = (() => {
     },
     // 고른 뒤: 결과 CG · 표정 · 감정 색 · 하트
     result(key, idx, m) {
-      mood = m || null; faces = {};
+      mood = m || null; faces = {}; ctx.n = 0;
       S.play("choose");
       const rc = CG_AT[`${key}:${idx}`];
       if (rc && CG_WAIT[rc]) waitCg = rc; else if (rc) this.cg(rc);
@@ -297,6 +309,20 @@ const Stage = (() => {
       } else if (!item.cls) speaking = null;
       redraw();
       const t = item.t || "";
+      // 12-02 장면 도중의 전환: 글이 다른 곳으로 가는 줄(BG_LINE)에서 배경을 바꾸고, 시간이 넘어가는 줄(SKIP)에서 잠깐 어두워짐.
+      // 앞 순간의 CG 는 걷음(뒤 CG_LINE · CG_WAIT 가 같은 줄에서 새로 띄울 수 있게 먼저)
+      ctx.n = (ctx.n || 0) + 1;
+      const bl = (BG_LINE[ctx.beat] || []).find(([s]) => hits(t, s));
+      let jump = bl ? nameOf(bg) !== bl[1] : !item.who && ctx.n > 1 && SKIP.test(t);
+      const cgOn = cg.classList.contains("on");
+      if (ctx.clearNext && cgOn && !jump) { this.cg(null); S.bgm(musicFor()); } // 한 줄 미뤄 둔 걷기
+      ctx.clearNext = false;
+      if (jump && !bl && cgOn && ctx.n - (ctx.cgAt || 0) < 2) { jump = false; ctx.clearNext = true; } // 방금 뜬 CG 는 한 줄 더(4_07 이 한 줄 만에 사라졌음)
+      if (jump) {
+        if (cgOn) { this.cg(null); S.bgm(musicFor()); }
+        pulse("skip", 900);
+        if (bl) { other = null; speaking = null; if (bl[2]) ctx.plain = true; setBg(bl[1]); redraw(); S.play("page"); }
+      }
       const lc = CG_LINE[ctx.beat]; // 그 순간을 말하는 줄에서 CG
       if (lc && t.includes(lc[0]) && nameOf(cg) !== lc[1]) this.cg(lc[1]);
       if (item.result) this.result(...item.result); // 다시 보기: 고른 줄에서 결과 연출 · CG
@@ -306,7 +332,9 @@ const Stage = (() => {
       if (SPELL.test(t)) { pulse("flash", 500); S.play("spell"); } else if (HIT.test(t)) { pulse("shake", 450); S.play("hit"); } else S.play("line");
     },
     cg(name) {
-      if (name) show(logo, null); // 타이틀 로고가 CG 위에 남지 않게
+      // 12-02 라이트 판에서는 곁가지 · 선물 설렘 · 시무룩 CG 를 띄우지 않음(stagedata CG_LIGHT_OFF). 앨범 다시 보기(진행 중인 판 없음)는 그대로
+      if (name && CG_LIGHT_OFF.has(name) && typeof st !== "undefined" && st && st.ver === 1) name = null;
+      if (name) { show(logo, null); ctx.cgAt = ctx.n || 0; } // 타이틀 로고가 CG 위에 남지 않게 · 뜬 줄 번호
       show(cg, name ? src("cg", name) : null);
       if (name) { cg.classList.remove("kb"); void cg.offsetWidth; cg.classList.add("kb"); cgT0 = performance.now(); }
       if (name) startMove(name);
