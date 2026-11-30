@@ -885,15 +885,15 @@ const cgPlace = (key) => {
   const i = steps.findIndex((s) => s.k === "ev" && STORY[s.ci].events[s.ei].id === id && s.bi === bi);
   return (i < 0 ? 1e6 : i) * 10 + (idx == null ? 0 : 1 + +idx);
 };
-const CG_KEY = Object.fromEntries([...Object.entries(CG_AT), ...Object.entries(CG_LINE).map(([k, [, v]]) => [k, v])].map(([k, v]) => [v, k])); // CG 이름 → 그 CG 가 뜨는 장면(다시 보기용)
-const CG_ORDER = Object.entries(CG_TITLE).sort(([a], [b]) => (CG_KEY[a] ? cgPlace(CG_KEY[a]) : 1e9) - (CG_KEY[b] ? cgPlace(CG_KEY[b]) : 1e9));
+const CG_KEY = Object.fromEntries([...Object.entries(CG_AT), ...Object.keys(CG_LINE).flatMap((k) => cgLines(k).map(([, v]) => [k, v]))].map(([k, v]) => [v, k])); // CG 이름 → 그 CG 가 뜨는 장면(다시 보기용)
+const CG_ORDER = Object.entries(CG_TITLE).filter(([id]) => !CG_ALBUM_SKIP[id]).sort(([a], [b]) => (CG_KEY[a] ? cgPlace(CG_KEY[a]) : 1e9) - (CG_KEY[b] ? cgPlace(CG_KEY[b]) : 1e9));
 
 // 앨범: 1쪽 = CG 모음(그림 크게 보기 · ▶ 장면 다시 보기), 그다음 쪽들 = 설렘 · 시무룩 장면 5개씩(결과 글은 두 줄까지)
 function albumScreen(page = 0) {
   const cells = [], PER = 12; // CG 는 12장씩(4칸 × 3줄) 쪽을 나눔 — 4줄은 1600x900 에서 잘림
   for (const [id, name] of CG_ORDER) {
     const cgPage = Math.floor(cells.length / PER);
-    const open = Stage.seen.has(id);
+    const open = Stage.seen.has(id) || Object.keys(CG_ALBUM_SKIP).some((k) => CG_ALBUM_SKIP[k] === id && Stage.seen.has(k));
     const cell = el("div", "cg-cell");
     const b = el("button", "cg-thumb" + (open ? "" : " locked"));
     b.setAttribute("aria-label", open ? name + " 크게 보기" : "아직 못 본 그림");
@@ -909,7 +909,7 @@ function albumScreen(page = 0) {
   const pages = chunk(cells, PER).map((part) => {
     const grid = el("div", "cg-grid");
     part.forEach((c) => grid.append(c));
-    return [el("p", "log-h", `CG (${Stage.seen.size}/${Object.keys(CG_TITLE).length}) · 그림을 누르면 크게, ▶ 장면 을 누르면 그 장면을 다시 봅니다`), grid];
+    return [el("p", "log-h", `CG (${CG_ORDER.filter(([id]) => Stage.seen.has(id)).length}/${CG_ORDER.length}) · 그림을 누르면 크게, ▶ 장면 을 누르면 그 장면을 다시 봅니다`), grid];
   });
   const cgPages = pages.length;
   let last = null;
@@ -933,7 +933,7 @@ function replayScene(key, back = 0) {
   const ev = chap.events.find((e) => bk.startsWith(e.id));
   const beat = ev.beats[BEAT.indexOf(bk.slice(-1))], c = idx != null ? beat.choices[+idx] : null;
   // 대사 줄에서 뜨는 CG(CG_LINE)가 조건 줄(예: 4-10b 에서 해리를 고른 길)에 있으면 그 조건으로 재생 — 안 그러면 그 줄이 빠져 CG 가 안 뜸
-  const lc = CG_LINE[bk], subs = lc ? [lc[0]] : [].concat(CG_WAIT[CG_AT[bk]] || []); // CG_WAIT 줄도 조건 줄이면 그 조건으로(7_13)
+  const lc = cgLines(bk), subs = lc.length ? lc.map(([s]) => s) : [].concat(CG_WAIT[CG_AT[bk]] || []); // CG_WAIT 줄도 조건 줄이면 그 조건으로(7_13)
   const lt = subs.length && beat.text.find((t) => subs.some((s) => (t.t || "").includes(s)));
   const need = CG_IF[bk] || (lt && lt.if ? [lt.if[0], lt.if[1][0]] : null), picks = need ? { [need[0]]: need[1] } : {};
   replayVer = 3;

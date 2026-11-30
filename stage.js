@@ -255,7 +255,7 @@ const Stage = (() => {
     preload(evId) {
       const mine = (k) => k === evId || (k.startsWith(evId) && /^[a-e](:|$)/.test(k.slice(evId.length)));
       for (const [k, b] of Object.entries(BG_OF)) if (mine(k)) prefetch(src("bg", b));
-      const cgs = [...Object.entries(CG_AT).filter(([k]) => mine(k)).map(([, c]) => c), ...Object.entries(CG_LINE).filter(([k]) => mine(k)).map(([, v]) => v[1])];
+      const cgs = [...Object.entries(CG_AT).filter(([k]) => mine(k)).map(([, c]) => c), ...Object.keys(CG_LINE).filter(mine).flatMap((k) => cgLines(k).map(([, c]) => c))];
       for (const c of cgs) { prefetch(src("cg", c)); if ((ART.cgmove || []).includes(c + "_start")) prefetch(src("cgmove", c + "_start")); }
     },
     seen,
@@ -328,13 +328,13 @@ const Stage = (() => {
         pulse("skip", 900);
         if (bl) { other = null; speaking = null; if (bl[2]) ctx.plain = true; setBg(bl[1]); redraw(); S.play("page"); }
       }
-      const lc = CG_LINE[ctx.beat]; // 그 순간을 말하는 줄에서 CG
-      if (lc && t.includes(lc[0]) && nameOf(cg) !== lc[1]) this.cg(lc[1]);
+      for (const [s, c] of cgLines(ctx.beat)) if (t.includes(s) && nameOf(cg) !== c) this.cg(c); // 그 순간을 말하는 줄에서 CG
       if (item.result) this.result(...item.result); // 다시 보기: 고른 줄에서 결과 연출 · CG
       if (moveNow) moveNow(); // 앞 줄에서 시작한 움직임은 끝 장면으로
       if (waitCg && hits(t, CG_WAIT[waitCg])) { this.cg(waitCg); waitCg = null; }
       if (moveAt && hits(t, moveAt.text)) { moveAt.go(); moveAt = null; } // 움직이는 CG: 이 줄에서 고개 · 팔이 움직임
-      if (SPELL.test(t)) { pulse("flash", 500); S.play("spell"); } else if (HIT.test(t)) { pulse("shake", 450); S.play("hit"); } else S.play("line");
+      if (/세상이 거꾸로 돌기 시작/.test(t)) { pulse("rewind", 1700); S.play("spell"); } // 시간 돌리개(3-16)
+      else if (SPELL.test(t)) { pulse("flash", 500); S.play("spell"); } else if (HIT.test(t)) { pulse("shake", 450); S.play("hit"); } else S.play("line");
     },
     cg(name) {
       // 12-02 라이트 판에서는 곁가지 · 선물 설렘 · 시무룩 CG 를 띄우지 않음(stagedata CG_LIGHT_OFF). 앨범 다시 보기(진행 중인 판 없음)는 그대로
@@ -342,9 +342,10 @@ const Stage = (() => {
       if (name) { show(logo, null); ctx.cgAt = ctx.n || 0; } // 타이틀 로고가 CG 위에 남지 않게 · 뜬 줄 번호
       show(cg, name ? src("cg", name) : null);
       if (name) { cg.classList.remove("kb"); void cg.offsetWidth; cg.classList.add("kb"); cgT0 = performance.now(); }
-      if (name) startMove(name);
+      // 12-02 같은 사건에서 다시 띄우는 그림은 움직임(시작 장면) 없이 끝 장면으로 — 비밀의 방에서 톰 그림이 바실리스크 앞뒤로 두 번 나왔음
+      if (name) { if (!(ctx.cgShown ||= new Set()).has(name)) startMove(name); ctx.cgShown.add(name); }
       document.body.classList.toggle("cg-on", !!name); weather();
-      if (name) S.bgm(/^(7_09|7_13[bc]?|7_12|2_17|2_16|5_20|6_11|6_09)$/.test(name) ? musicFor() : "romance");
+      if (name) S.bgm(/^(7_09|7_13[bc]?|7_12|2_17b?|2_16|5_20|6_11|6_09|4_18c|7_15|1_18b)$/.test(name) ? musicFor() : "romance");
       if (name && !seen.has(name)) { seen.add(name); try { localStorage.setItem(CG_SEEN_KEY, JSON.stringify([...seen])); } catch (e) {} }
     },
     ending(key, grade) {

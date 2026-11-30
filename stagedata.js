@@ -23,7 +23,7 @@ const BG_OF = {
   "3-01": "magic_alley", "3-02": "train_compartment", "3-03": "divination_room", "3-04": "paddock", "3-05": "classroom",
   "3-06": "corridor_night", "3-07": "quidditch_pitch", "3-08": "pub", "3-09": "village_snow", "3-10": "corridor_day",
   "3-81": "village_snow", "3-11": "great_hall_day", "3-12": "classroom", "3-20": "quidditch_pitch", "3-21": "potions_dungeon",
-  "3-13": "paddock", "3-14": "library", "3-15": "shrieking_shack", "3-16": "hospital_wing", "3-17": "great_hall_day",
+  "3-13": "paddock", "3-14": "library", "3-15": "shrieking_shack", "3-16": "hospital_wing", "3-16b": "paddock", "3-16c": "grounds_night", /* 12-02 시간을 되돌린 뒤: 오두막 뒤 호박밭 → 달밤 호숫가(탑 · 병동은 BG_LINE) */ "3-17": "great_hall_day",
   "3-90": "corridor_night", "3-18": "manor_study", "3-80": "manor_bedroom",
   "3-31": "library", "3-32": "entrance_hall", "3-33": "corridor_day", "3-34": "train_compartment",
   "4-00": "manor_bedroom", "4-01": "world_cup_camp", "4-02": "great_hall_night", "4-03": "corridor_day", "4-04": "classroom",
@@ -37,7 +37,7 @@ const BG_OF = {
   "5-06": "entrance_hall", "5-07": "pub", "5-07b": "room_of_requirement", "5-08": "classroom", "5-09": "quidditch_pitch",
   "5-23": "changing_room", "5-82": "quidditch_pitch", "5-10": "corridor_night", "5-24": "old_townhouse", "5-11": "potions_dungeon",
   "5-83": "room_of_requirement", "5-12": "village_snow", "5-13": "pub", "5-14": "great_hall_day", "5-15": "corridor_night",
-  "5-16": "entrance_hall", "5-17": "forbidden_forest", "5-18": "potions_dungeon", "5-19": "great_hall_day", "5-20": "mysteries_hall",
+  "5-16": "entrance_hall", "5-17": "forbidden_forest", "5-18": "potions_dungeon", "5-19": "forbidden_forest", "5-25": "great_hall_day", "6-15": "corridor_night", "7-15": "magic_alley", "7-15b": "wizard_bank", "7-15c": "wizard_bank", "5-20": "mysteries_hall",
   "5-21": "slytherin_common_room", "5-90": "corridor_night", "5-22": "manor_drawing_room_dark", "5-80": "manor_bedroom",
   "5-31": "library", "5-32": "corridor_day", "5-33": "owlery", "5-34": "black_lake",
   "6-01": "dark_alley", "6-02": "train_compartment", "6-03": "potions_dungeon", "6-04": "great_hall_yule", "6-81": "slytherin_dorm",
@@ -58,6 +58,10 @@ const BG_LINE = {
   "1-19a": [[["학년말 연회."], "great_hall_night"], [["다음 날 아침 호그스미드 역"], "platform"]],
   "2-09a": [[["그날 밤 슬리데린 휴게실"], "slytherin_common_room"]],
   "3-06a": [[["그날 밤 전교생이 대연회장"], "great_hall_night"], [["이튿날 해 질 녘"], "grounds_day"]],
+  "5-25a": [[["현관홀. 해리가 벽을 짚고"], "entrance_hall"], [["엄브리지 방."], "pink_office"]],
+  "7-15a": [[["은행 안."], "wizard_bank"]],
+  "7-15c": [[["한참을 날아"], "black_lake"]],
+  "3-16c": [[["서쪽 탑 창문 앞"], "astronomy_tower"], [["날개가 달을 가로지른다. 둘은 병동 문이"], "hospital_wing"]],
   "3-10a": [[["그날 밤, 불 꺼진 빈 교실", "그날 밤 지하로 내려가던"], "classroom"]],
   "4-05a": [[["밤, 집에 보낼 편지를 들고", "밤, 부엉이 탑"], "owlery"]],
   "4-07a": [[["그날 저녁 복도"], "corridor_night"]],
@@ -100,7 +104,7 @@ const OUTFIT_OF = {
   "7-04": { harry: "outfit_harry_casual" },
   // 11-29: 학교 밖 장면 옷 — 1~3학년 어린 판 사복 · 4~7학년 사복 · 그분이 차지한 저택(5-22 · 6-13 · 7학년)은 검은 드레스
   "1-01": { draconia: "outfit_young_draconia_casual" }, "1-02": { draconia: "outfit_young_draconia_casual" }, "1-03": { draconia: "outfit_young_draconia_casual" }, "1-04": { draconia: "outfit_young_draconia_casual" }, "1-05": { draconia: "outfit_young_draconia_casual", harry: "outfit_young_harry_casual" }, "1-13": { draconia: "outfit_young_draconia_casual" }, "1-20": { draconia: "outfit_young_draconia_casual" }, "1-80": { draconia: "outfit_young_draconia_casual" }, "2-01": { draconia: "outfit_young_draconia_casual" }, "2-03": { draconia: "outfit_young_draconia_casual" }, "2-04": { draconia: "outfit_young_draconia_casual", harry: "outfit_young_harry_casual" }, "2-19": { draconia: "outfit_young_draconia_casual" }, "2-80": { draconia: "outfit_young_draconia_casual" }, "3-01": { draconia: "outfit_mid_draconia_casual", harry: "outfit_mid_harry_casual" }, "3-18": { draconia: "outfit_mid_draconia_casual" }, "3-80": { draconia: "outfit_mid_draconia_casual" },
-  "5-22": { draconia: "outfit_draconia_dark" }, "6-13": { draconia: "outfit_draconia_dark" }, "7-01": { draconia: "outfit_y7_draconia_dark" }, "7-02": { draconia: "outfit_y7_draconia_dark" }, "7-03": { draconia: "outfit_y7_draconia_dark" }, "7-05": { draconia: "outfit_y7_draconia_dark" }, "7-06": { draconia: "outfit_y7_draconia_dark", harry: "outfit_harry_casual" }, "7-07": { draconia: "outfit_y7_draconia_dark", harry: "outfit_harry_casual" }, "7-33": { draconia: "outfit_y7_draconia_dark" },
+  "5-22": { draconia: "outfit_draconia_dark" }, "6-13": { draconia: "outfit_draconia_dark" }, "7-01": { draconia: "outfit_y7_draconia_dark" }, "7-02": { draconia: "outfit_y7_draconia_dark" }, "7-03": { draconia: "outfit_y7_draconia_dark" }, "7-05": { draconia: "outfit_y7_draconia_dark" }, "7-06": { draconia: "outfit_y7_draconia_dark", harry: "outfit_harry_casual" }, "7-07": { draconia: "outfit_y7_draconia_dark", harry: "outfit_harry_casual" }, "7-15": { harry: "outfit_harry_casual" }, "7-33": { draconia: "outfit_y7_draconia_dark" },
   "4-01": { draconia: "outfit_mid_draconia_casual", harry: "outfit_mid_harry_casual", ron: "outfit_mid_ron_casual" }, "5-01": { draconia: "outfit_draconia_casual", harry: "outfit_harry_casual" }, "5-02": { draconia: "outfit_draconia_casual" },
   "4-83": { cho: "outfit_cho_quidditch", harry: "outfit_mid_harry_quidditch" },
   // 12-02 학교 밖인데 교복이던 곳(있는 옷 그림으로)
@@ -115,7 +119,7 @@ const CG_AT = {
   "1-06a:1": "1_06", "1-13a:1": "1_13", "1-14a:0": "1_14", "1-16a:1": "1_16", "1-80a:1": "1_80",
   "2-10b:1": "2_10", "2-10b:2": "2_10b", 
   "3-04a:1": "3_04", "3-07a:0": "3_07", "3-08a:0": "3_08", "3-12a:0": "3_12",
-  "4-08a:0": "4_08", "4-13a:0": "4_13", "4-18a:2": "4_18",
+  "4-08a:0": "4_08", "4-13a:0": "4_13", "4-18a:2": "4_18", "1-18b:0": "1_18b", "3-16a:0": "3_16b",
   "5-05a:0": "5_05", "5-12a:0": "5_12", "5-20b:0": "5_20",
   "6-02a:2": "6_02", "6-04a:0": "6_04", "6-10a:0": "6_10", "6-80a:0": "6_80",
   "7-11a:1": "7_11", "7-13b:0": "7_13b", "7-13b:1": "7_13c", "7-13c": "7_13",
@@ -129,7 +133,10 @@ const CG_AT = {
   "2-81a:0": "2_81", "3-13a:1": "3_13", "4-00b:1": "4_00", "6-81a:0": "6_81", "2-04a:2": "2_04", // 11-29 설렘 CG
 };
 // CG 를 선택 결과 · 장면 시작이 아니라 이 글이 든 대사 줄에서 띄움(11-29 사용자: 벅빅에 인사도 안 했는데 타고 있음 — 그림 속 순간에 맞춤). 배열 = 어느 하나
+// 12-02 앨범에서는 앞 그림 칸에 합침(그 장면 다시 보기에 같이 나옴)
+const CG_ALBUM_SKIP = { "2_17b": "2_17" };
 const CG_WAIT = {
+  "1_18b": ["하얀 여왕의 칼이 내려온다"], "3_16b": ["시간 돌리개의 사슬을 해리의 목에도 건다"], // 12-02 3_16b 해리는 그리핀도르 색(새 구도) // 12-02 체스 희생(1-18b ① 결과)
   "2_04": "숨을 고르다",
   "4_03": "흰 족제비가 된 건", // 앞 그림(족제비)도 그 줄에서, 본 그림은 "웃었어?! 포터!" 에서
   "6_04": "발코니로 빠져나간다", "6_80": "뚜껑 안쪽에 새긴",
@@ -138,13 +145,15 @@ const CG_WAIT = {
 const CG_IF = {};
 // 장면 첫 줄이 아니라 이 글이 나오는 줄에서 띄우는 CG: 장면 → [줄에 든 글, CG]. 그림 속 순간이 장면 뒤쪽에 있을 때(11-29)
 // 조건 줄(예: 2-17a 의 비밀의 방은 2-13① 길에만)에 든 글이면 그 길에서만 뜸
+// 한 장면에 여러 줄을 걸려면 [[말, CG], [말, CG], …] (12-02 비밀의 방: 톰 → 바실리스크 → 구출)
+const cgLines = (k) => { const v = CG_LINE[k]; return !v ? [] : Array.isArray(v[0]) ? v : [v]; };
 const CG_LINE = {
-  "2-11b": ["검은 뱀이 튀어나와", "2_11"], "2-16b": ["신선한 고기를 마다할", "2_16"], "2-17a": ["흐릿한 소년이 돌바닥", "2_17"], "4-10c": ["해리가 드라코니아의 손을 잡고 무도장", "4_10"],
+  "2-11b": ["검은 뱀이 튀어나와", "2_11"], "2-16b": ["신선한 고기를 마다할", "2_16"], "2-17a": [["흐릿한 소년이 돌바닥", "2_17"], ["돌기둥 사이로 거대한 것이", "2_17b"], ["다시 눈을 뜬다. 해리가 바실리스크의 송곳니로", "2_17"]], "4-18a": ["해리가 세드릭의 시신을 끌어안은 채", "4_18c"], "4-10c": ["해리가 드라코니아의 손을 잡고 무도장", "4_10"],
   "4-83a": ["초 챙이잖아", "4_83"], "5-11a": ["대부는 한참 숙제 더미만", "5_11"], "5-24b": ["진짜 왔네", "5_24"],
   "6-09a": ["그분의 편지는 이제 날짜만 적혀 온다", "6_09"], "6-11c": ["천문탑 꼭대기.", "6_11"], "7-06a": ["아이 셋", "7_06"],
   "7-12a": ["금지된 숲, 새벽", "7_12"],
   // 12-01 줄거리 큰 사건 CG
-  "1-18b": ["마지막 방에는 일곱 개의 병", "1_18"], "2-13a": ["검은 일기장을 편다", "2_13"], "3-05a": ["보가트란다", "3_05"], "4-02a": ["손님들이 온다", "4_02"],
+  "1-18c": ["마지막 방에는 일곱 개의 병", "1_18"], "7-15c": ["용이 은행 천장을 뚫고 솟아오른다", "7_15"], "5-19b": ["구름이 걷힌다. 런던의 불빛이 보인다", "5_19"], "6-15a": ["투명 망토를 팔에 걸친 채", "6_15"], "2-13a": ["검은 일기장을 편다", "2_13"], "3-05a": ["보가트란다", "3_05"], "4-02a": ["손님들이 온다", "4_02"],
   "4-07a": ["선수들 지팡이 검사 날", "4_07"], "5-21a": ["해리가 그리핀도르 테이블에서 일어나", "5_21"], "6-06a": ["그분의 명령대로", "6_06"],
   "6-07a": ["빈 교실로 끌고 들어간다", "6_07"], "6-12a": ["덤블도어의 장례식", "6_12"],
   "1-04a": ["세 번째로 쥔 지팡이", "1_04"], "1-19a": ["깃발이 빨간색으로 바뀐다", "1_19"], "2-09a": ["복도 벽에 붉은 글씨가", "2_09"], "3-15a": ["쥐는 루핀의 주문에", "3_15"],
@@ -162,7 +171,7 @@ const CG_TITLE = {
   "4_05": "네 번째 이름", "4_21": "검은 깃발", "5_15": "감찰반", "7_01": "저택의 식탁", "7_07": "준 거야",
   "1_07": "식탁 밑의 손", "2_18": "양말 한 짝", "4_01": "엎드려, 포터", "4_09": "난간을 쥔 손", "5_14": "어머니의 언니", "5_16": "폭죽 속의 두 그림자",
   "1_06": "기차의 악수", "1_13": "이름 없는 선물", "1_14": "소망의 거울", "1_16": "금지된 숲의 소매", "1_80": "부치지 못한 카드",
-  "2_10": "경기장의 무릎베개", "2_10b": "레몬 사탕", "2_11": "뱀의 말","2_16": "거미 숲 탈출", "2_17": "비밀의 방",
+  "2_10": "경기장의 무릎베개", "2_10b": "레몬 사탕", "2_11": "뱀의 말","2_16": "거미 숲 탈출", "2_17": "비밀의 방", "1_18b": "체스판의 기사", "3_16b": "세 바퀴의 사슬", "7_15": "눈먼 용의 등 위에서", "5_19": "보이지 않는 날개", "6_15": "행운이 데려간 복도", "2_17b": "눈먼 뱀과 은빛 칼", "4_18c": "돌아온 우승컵",
   "3_04": "호수 위의 벅빅", "3_07": "폭풍 속에서", "3_08": "거품 수염", "3_12": "은빛 암사슴과 수사슴",
   "4_08": "새벽 세 시의 연습", "4_10": "첫 춤", "4_13": "호숫가의 담요", "4_18": "커튼 뒤에서",
   "5_05": "손등의 약", "5_12": "우산 하나", "5_20": "가면 아래의 아버지",
@@ -226,7 +235,7 @@ const CG_MOVE = { // 12-02 CG 장면을 20~25줄로 늘리며, 그림 속 움직
   "4_18": ["머리를 조용히 끌어안는다"], "5_05": ["해리가 고개를 들어 이쪽을 본다"], "5_20": ["아버지의 손이 반쯤 올라온다"],
   "5_23": ["스니치를 왼손으로 옮겨 쥐고"], "6_02": ["지팡이를 다시 든다"], "6_13": ["어머니가 딸을 오래"],
   "7_02": ["세 번째에야 은빛이"], "7_04": ["해리 앞으로 나선다"], "2_16": ["뒷문이 저절로 벌컥 열린다"],
-  "2_17": ["해리가 은빛 칼을 쥔 채 달려와"], "4_83": ["초가 스니치를 낚아채고"], "5_24": ["얼굴이 한 뼘 거리다"],
+  "2_17": ["해리가 은빛 칼을 쥔 채 달려와"], "1_04": ["세 번째로 쥔 지팡이", 1000], "1_19": ["깃발이 빨간색으로 바뀐다", 1200], "1_13": ["크리스마스 아침, 해리는 투명 망토와", 1000], "1_18b": ["하얀 여왕의 칼이 내려온다", 900], "4_83": ["초가 스니치를 낚아채고"], "5_24": ["얼굴이 한 뼘 거리다"],
   "6_09": ["칸막이 위로 은빛 안개"], "7_06": ["어깨를 짓누른다"], "7_12": ["해리 위로 몸을 숙인다"],
   "7_08": ["불길 위로 솟구친다"],
   // 11-29 앞 그림 다시 뽑기
@@ -241,7 +250,7 @@ const CG_FX = {
   "1_18": "ember", "2_13": "candle", "3_05": "dust", "4_02": "sparkle", "4_07": "dust", "5_21": "dust", "6_06": "snow", "6_07": "candle", "6_12": "dust", // 12-01
   "1_04": "sparkle", "1_09": "dust", "1_19": "candle", "2_09": "candle", "3_15": "dust", "3_16": "sparkle", "4_05": "ember", "4_21": "candle", "5_15": "dust", "7_01": "candle", "7_07": "sparkle", "1_07": "candle", "2_18": "dust", "4_01": "ember", "4_09": "ember", "5_14": "dust", "5_16": "confetti",
   "1_06": "dust", "1_13": "snow", "1_14": "sparkle", "1_16": "candle", "1_80": "candle", "2_10": "dust", "2_10b": "dust",
-  "2_11": "candle", "2_14": "petal", "2_16": "rain", "2_17": "dust", "3_02": "dust", "3_04": "dust", "3_07": "rain",
+  "2_11": "candle", "2_14": "petal", "2_16": "rain", "2_17": "dust", "1_18b": "dust", "3_16b": "sparkle", "7_15": "dust", "5_19": "sparkle", "6_15": "sparkle", "2_17b": "dust", "4_18c": "dust", "3_02": "dust", "3_04": "dust", "3_07": "rain",
   "3_08": "candle", "3_10": "dust", "3_12": "sparkle", "4_03": "dust", "4_08": "candle", "4_10": "sparkle", "4_13": "dust",
   "4_14": "candle", "4_18": "candle", "4_83": "dust", "5_05": "dust", "5_11": "dust", "5_12": "rain", "5_20": "dust",
   "5_23": "dust", "5_24": "candle", "6_02": "sparkle", "6_04": "snow", "6_09": "dust", "6_09b": "rain", "6_10": "confetti",
@@ -266,7 +275,7 @@ const WEATHER = {
 
 // 배경음악(sound/bgm/<이름>.mp3). 사건 → 곡이 먼저, 없으면 배경 → 곡, 그것도 없으면 school
 const BGM_OF_EVENT = {
-  "2-17": "battle", "4-18": "battle", "5-20": "battle", "7-08": "battle", "7-09": "battle", "7-13": "battle", "4-09": "battle", "1-18": "battle",
+  "2-17": "battle", "4-18": "battle", "5-20": "battle", "7-15": "battle", "7-08": "battle", "7-09": "battle", "7-13": "battle", "4-09": "battle", "1-18": "battle", "7-15": "battle",
   "6-12": "sad", "5-21": "sad", "7-10": "sad", "7-12": "sad", "6-13": "manor", "6-09": "sad",
   // 11-29: 학교 곡 하나로 나오던 사건을 나눔(사용자: BGM 이 처음부터 끝까지 하나 같음)
   "1-14": "winter", "1-33": "winter", "2-81": "winter", "3-09": "winter", "3-81": "winter", "4-10": "winter", "4-84": "winter", "5-12": "winter", "5-83": "winter", "6-04": "winter", "6-81": "winter",

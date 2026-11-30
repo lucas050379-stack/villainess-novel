@@ -56,7 +56,8 @@ for (const [k, list] of Object.entries(BG_LINE)) {
     for (const sub of subs) if (!b || !b.text.some((t) => (t.t || "").includes(sub))) err(`BG_LINE ${k}: 장면 글에 "${sub}" 없음`);
   }
 }
-for (const [k, [sub, c]] of Object.entries(CG_LINE)) {
+const LINES = Object.keys(CG_LINE).flatMap((k) => (Array.isArray(CG_LINE[k][0]) ? CG_LINE[k] : [CG_LINE[k]]).map((v) => [k, v]));
+for (const [k, [sub, c]] of LINES) {
   key(k, "CG_LINE");
   const b = beatText(k);
   if (!b || !b.text.some((t) => (t.t || "").includes(sub))) err(`CG_LINE ${k}: 장면 글에 "${sub}" 없음`);
@@ -64,13 +65,13 @@ for (const [k, [sub, c]] of Object.entries(CG_LINE)) {
   if (!CG_TITLE[c]) err(`CG_TITLE: 제목 없음 ${c}`);
 }
 // CG_LINE 의 줄은 그 사건이 보이는 판에서는 늘 보여야 함(짧은 판에서 줄이 잘리면 CG 가 안 뜸)
-for (const [k, [sub]] of Object.entries(CG_LINE)) {
+for (const [k, [sub]] of LINES) {
   const e = STORY.flatMap((x) => x.events).find((x) => x.id === k.slice(0, -1)), b = beatText(k);
   const ts = b ? b.text.filter((x) => (x.t || "").includes(sub)) : []; // 판마다 문장이 다른 줄(v 12 · v 3)은 합쳐서 봄
   const vs = ts.some((x) => !x.v) ? "123" : ts.map((x) => x.v).join("");
   if (ts.length && ![...(e.v || "123")].every((n) => vs.includes(n))) err(`CG_LINE ${k}: CG 를 띄우는 줄 "${sub}"이(가) 짧은 판에서 잘림({${vs}})`);
 }
-const usedCG = [...Object.values(CG_AT), ...Object.values(CG_LINE).map(([, c]) => c)];
+const usedCG = [...Object.values(CG_AT), ...LINES.map(([, [, c]]) => c)];
 for (const c of ART.cg) if (!usedCG.includes(c)) err(`쓰이지 않는 CG ${c}`);
 // CG_WAIT: 그 CG 가 뜨는 자리(선택 결과 · 장면 글)에 띄울 대사가 있어야 함(없으면 CG 가 안 뜸)
 for (const [k, c] of Object.entries(CG_AT)) {

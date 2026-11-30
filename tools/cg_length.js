@@ -25,8 +25,7 @@ for (const c of STORY) for (const e of c.events) e.beats.forEach((b, bi) => {
     const text = (b.text || []).filter((x) => vis(x, v)).map((x, i) => [x.t || "", x.who, i === 0]);
     const res = (b.choices || []).map((ch) => parts(ch.result, v).map((p, i) => [p.replace(/^[♡☁]\s*/, ""), /^[^\s:"]{1,8}(\([^)]*\))?: "/.test(p), i === 0]));
     const put = (cg, n, how) => { (out[cg] = out[cg] || { how, key, n: {} }).n[v] = n; };
-    const lc = CG_LINE[key];
-    if (lc) { const i = text.findIndex(([t]) => t.includes(lc[0])); if (i >= 0) { const a = cut(key, text, i); put(lc[1], a === text.length - i && res.length ? a + Math.min(...res.map((r) => cut(key, r, 0))) : a, "줄"); } }
+    for (const lc of (CG_LINE[key] ? (Array.isArray(CG_LINE[key][0]) ? CG_LINE[key] : [CG_LINE[key]]) : [])) { const i = text.findIndex(([t]) => t.includes(lc[0])); if (i >= 0) { const a = cut(key, text, i); put(lc[1], a === text.length - i && res.length ? a + Math.min(...res.map((r) => cut(key, r, 0))) : a, "줄"); } }
     if (CG_AT[key]) put(CG_AT[key], text.length, "장면 시작");
     res.forEach((r, i) => { const cg = CG_AT[`${key}:${i}`]; if (!cg) return; const w = CG_WAIT[cg]; const from = w ? Math.max(0, r.findIndex(([t]) => hits(t, w))) : 0; put(cg, cut(key, r, from), "선택 " + (i + 1)); });
   }
