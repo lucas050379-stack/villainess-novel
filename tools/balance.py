@@ -8,6 +8,7 @@ ROOT = Path(__file__).resolve().parent.parent
 from build_story import parse, BEAT
 
 RIVALS = ("헤르미온느", "지니", "초")
+RIVAL_END = 55  # 라이벌 엔딩: 라이벌이 호감보다 높고 이 값 이상 — game.js 와 같게
 RIVAL_MARGIN = 10  # 라이벌이 호감과 이만큼 이내면 엇갈린 마음 · 질투 사건 — game.js 와 같게
 
 
@@ -18,11 +19,11 @@ def ending(g, stars_ok):
         return "처형"
     if g["호감"] <= 0:
         return "철천지원수"
+    top = max(RIVALS, key=lambda r: g.get(r, 0))  # 12-02 해리 마음이 라이벌에게 더 기울면(호감과 상관없이)
+    if g.get(top, 0) > g["호감"] and g.get(top, 0) >= RIVAL_END:
+        return f"엇갈린 마음 · {top}"
     if g["호감"] >= 80:
-        top = max(RIVALS, key=lambda r: g.get(r, 0))
-        if g.get(top, 0) >= g["호감"] - RIVAL_MARGIN:
-            return f"엇갈린 마음 · {top}"
-        if stars_ok and g["호감"] >= 90 and g["의심"] <= 30 and g.get("볼드모트", 0) <= 40:
+        if stars_ok and g["호감"] >= 90 and g["의심"] <= 50 and g.get("볼드모트", 0) <= 50:
             return "진엔딩"
         return "해리" if g["의심"] <= 50 else "사랑의 도피"
     return "원작 몰락" if g["호감"] < 30 else "생존"

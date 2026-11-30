@@ -2,6 +2,7 @@
 // 엔딩 규칙은 tools/balance.py 와 같게 둘 것.
 // 게이지: 의심(가문) · 호감(해리) · 헤르미온느 · 지니 · 초(해리와의 관계) · 볼드모트(의심). 시작 값은 학년의 appear
 const RIVALS = ["헤르미온느", "지니", "초"];
+const RIVAL_END = 55; // 라이벌 엔딩: 라이벌이 호감보다 높고 이 값 이상 — balance.py 와 같게
 const RIVAL_MARGIN = 10; // 라이벌이 호감과 이만큼 이내면 엇갈린 마음 — balance.py 와 같게
 const DEBUG = location.search.includes("debug");
 const KEY = NS + "-save";
@@ -348,10 +349,11 @@ function ending(g) {
   if ((g["의심"] ?? 0) >= 100) return "가문 파탄";
   if ((g["볼드모트"] ?? 0) >= 100) return "처형";
   if (g["호감"] <= 0) return "철천지원수";
+  // 12-02 사용자: 라이벌 엔딩이 해리 호감(연인)과 묶인 게 이상함 → 해리 마음이 라이벌에게 더 기울면(라이벌 > 호감 · RIVAL_END 이상)
+  const top = RIVALS.reduce((a, b) => ((g[b] ?? 0) > (g[a] ?? 0) ? b : a));
+  if ((g[top] ?? 0) > g["호감"] && (g[top] ?? 0) >= RIVAL_END) return "엇갈린 마음 · " + top;
   if (g["호감"] >= 80) {
-    const top = RIVALS.reduce((a, b) => ((g[b] ?? 0) > (g[a] ?? 0) ? b : a));
-    if ((g[top] ?? 0) >= g["호감"] - RIVAL_MARGIN) return "엇갈린 마음 · " + top;
-    if (starsOk() && g["호감"] >= 90 && g["의심"] <= 30 && (g["볼드모트"] ?? 0) <= 40) return "진엔딩";
+    if (starsOk() && g["호감"] >= 90 && g["의심"] <= 50 && (g["볼드모트"] ?? 0) <= 50) return "진엔딩";
     return g["의심"] <= 50 ? "해리" : "사랑의 도피";
   }
   return g["호감"] < 30 ? "원작 몰락" : "생존";
@@ -790,7 +792,7 @@ function settingsScreen() {
 
 // 회차 요소: 엔딩을 하나라도 보면 못 본 엔딩의 조건 힌트가 보임
 const ENDING_HINT = {
-  "진엔딩": "학년마다 운명을 바꾸는 선택이 하나씩, 그리고 최종 결투. 여덟 번 모두 정해진 길 대신 다른 길을 고르고 — '연인' 단계 절반 이상 · 가문 의심 30 이하 · 그분의 의심 40 이하",
+  "진엔딩": "학년마다 운명을 바꾸는 선택이 하나씩, 그리고 최종 결투. 여덟 번 모두 정해진 길 대신 다른 길을 고르고 — '연인' 단계 절반 이상 · 가문 의심 50 이하 · 그분의 의심 50 이하",
   "해리": "'연인' 단계 · 라이벌이 바짝 따라붙지 않게 · 가문 의심 50 이하",
   "사랑의 도피": "'연인' 단계인데 가문 의심이 50을 넘은 채 끝난다",
   "생존": "'신경 쓰이는 애' ~ '특별한 사이' 단계로 7학년을 마친다",
@@ -1112,7 +1114,7 @@ function advance() {
 function choose(ev, bi, idx) {
   const c = ev.beats[bi].choices[idx];
   const shown = fmtShowD(c.d); // 바뀌기 전 호감 기준 단계 점수
-  for (const [k, v] of Object.entries(c.d)) st.g[k] = clamp(st.g[k] + v);
+  for (const [k, v] of Object.entries(c.d)) st.g[k] = clamp((st.g[k] ?? 0) + v); // 옛 저장엔 볼드모트가 5학년 전에 없음
   const key = ev.id + BEAT[bi];
   st.picks[key] = idx;
   st.after = idx;
@@ -1151,6 +1153,7 @@ function render() {
   const chap = STORY[step.ci];
   if (step.k === "chap") {
     for (const [k, v] of Object.entries(chap.appear)) if (!(k in st.g)) st.g[k] = v;
+    if (!("볼드모트" in st.g)) st.g["볼드모트"] = 0; // 12-02 볼드모트 의심은 1학년부터 쌓임(옛 저장)
     if (st.yearCi !== step.ci) { st.yearStart = { ...st.g }; st.yearCi = step.ci; } // 학년 끝에 '이번 학년 변화'를 보여 주려고
     if (st.stage == null) stageNote(step.ci); // 첫 학년: 알림 없이 시작 단계만
     save();
@@ -1172,7 +1175,7 @@ function render() {
     }
     if (st.g["호감"] <= 0 || dead(st.g)) { st.i = steps.length - 1; save(); return render(); }
     const lines = [harryMood(st.g["호감"]), // 아버지의 편지는 뺌(12-02 사용자)
-      rivalLine(st.g), voldemortLine(st.g["볼드모트"]), stageNote(step.ci)].filter(Boolean);
+      rivalLine(st.g), step.ci >= 4 ? voldemortLine(st.g["볼드모트"]) : null, stageNote(step.ci)].filter(Boolean); // 저택의 그분 문구는 5학년부터
     save();
     const r = screen(chap.title, { text: "학년이 끝났다" }, lines, [button("다음 학년으로", advance)], gaugeReport(), "ye" + step.ci);
     Stage.plain(BG_YEAREND, "tender"); // 승강장 배경에 맞춰 저택 음악에서 바꿈(12-02)
@@ -1217,7 +1220,7 @@ function gaugeReport() {
   const box = el("div", "gauges");
   box.append(el("p", "log-h", "이번 학년 성적표"));
   for (const [k, name, risky] of GAUGE_VIEW) {
-    if (!(k in st.g)) continue;
+    if (!(k in st.g) || (k === "볼드모트" && !st.g[k])) continue; // 볼드모트 의심은 쌓이기 전엔 안 보임
     let v = st.g[k], d = Math.round(v - ((st.yearStart || {})[k] ?? v)), shownV = Math.round(v);
     if (k === "호감") { // 단계 안 0~100 · 변화는 단계 점수(단계를 넘으면 100 단위로)
       const now = heartView(v, nowCi()), was = heartView((st.yearStart || {})[k] ?? v, nowCi());
