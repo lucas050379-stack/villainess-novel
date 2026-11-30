@@ -562,6 +562,9 @@
     border-radius: 8px; border: 1px solid rgba(201, 162, 74, .45); }
   .chap.badge b { color: var(--gold); font-size: 17px; font-weight: 900; }
   .chap.badge span { color: #e6e1d3; font-size: 13px; }
+  /* 선택지가 막 떴을 때: 잠깐 못 누름(잘못 누르기 방지) */
+  .choices.locked { pointer-events: none; }
+  .choices.locked button { opacity: .55; transition: opacity .25s; }
 </style>
 </head>
 <body>

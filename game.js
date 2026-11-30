@@ -1255,8 +1255,11 @@ function showChoices(ev, bi, beat, key) {
     return b;
   }));
   fastForward = false; cgSkip = false; // 선택지에서 멈춤
-  const first = scene.box.querySelector("button");
-  if (first) first.focus({ preventScroll: true });
+  // 12-02 사용자: 글을 넘기다 선택지를 잘못 누름 → 뜬 뒤 0.7초는 잠그고(클릭 · 숫자 키), 첫 선택지에 초점을 주지 않음(스페이스 · 엔터로 ①이 눌렸음)
+  if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
+  const box = scene.box;
+  box.classList.add("locked");
+  setTimeout(() => box.classList.remove("locked"), 700);
   window.scrollTo(0, document.body.scrollHeight || 0);
 }
 
@@ -1295,6 +1298,7 @@ function playEnding(key, extras, buttons, from = 0, once = null) {
   const [name, grade] = ENDINGS[key], parts = ENDING_SCENES[key], part = parts[from];
   if (!part) {
     screen(null, { text: name, big: true }, [el("p", "end-name", `${grade} · THE END`), ...extras], buttons);
+    if (buttons[0] && buttons[0].focus) buttons[0].focus({ preventScroll: true }); // 엔터 = 타이틀로
     return Stage.ending(parts[parts.length - 1].art || key, grade); // 마지막 장면의 그림을 그대로
   }
   const { card, box } = screen(null, { text: part.title }, [], []);
@@ -1327,7 +1331,7 @@ function endScreen() {
   endingReplay = false;
   const extras = ENDINGS[key][1] === "실패" ? [] : EXTRAS.filter(([ok]) => ok(st.picks)).map(([, line]) => line);
   // 진엔딩의 '전투가 끝난 아침'은 이미 최종 결투 직후에 봤으므로 그 다음부터
-  playEnding(key, extras, [button("처음부터 다시", () => { st = fresh(); save(); render(); }), button("타이틀로", titleScreen)], key === "진엔딩" ? 1 : 0);
+  playEnding(key, extras, [button("타이틀로", titleScreen), button("처음부터 다시", () => { st = fresh(); save(); render(); })], key === "진엔딩" ? 1 : 0); // 기본은 타이틀로(12-02 사용자)
 }
 
 // ───────── 편의 기능: 되감기 · 숨기기 · 빠른 저장/불러오기 ─────────
@@ -1394,7 +1398,7 @@ document.addEventListener("keydown", (e) => {
   }
   if (e.key === "ArrowLeft" || e.key === "ArrowRight") { const pg = app.querySelector(e.key === "ArrowLeft" ? ".pg-prev" : ".pg-next"); if (pg && !pg.disabled) return pg.click(); }
   const b = app.querySelector(`button[data-n="${e.key}"]`);
-  if (b) b.click();
+  if (b && !b.closest(".locked")) b.click();
 });
 
 // 테스트판(index.html?unlock · test.html): 앨범 · CG · 엔딩 목록 · 인물 사전(숨은 설정까지) 전부 열림. 저장은 NS 로 따로
