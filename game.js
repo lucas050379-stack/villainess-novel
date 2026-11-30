@@ -457,6 +457,8 @@ function loadSave(key = KEY) {
   return v;
 }
 const seenEndings = () => store.get(SEEN_KEY, []);
+// 12-02 사용자: 진엔딩이 너무 어려움 → 해리 엔딩(또는 진엔딩)을 본 뒤로는 운명을 바꾸는 선택(★)을 선택지에 표시
+const starHint = () => seenEndings().some((e) => e === "해리" || e === "진엔딩");
 function markSeen(name) {
   const seen = seenEndings();
   if (!seen.includes(name)) { seen.push(name); store.set(SEEN_KEY, seen); }
@@ -691,6 +693,7 @@ function titleScreen() {
     "원작 세계 그대로. 단 하나, 드레이코 말포이가 여자아이다.",
     "드라코니아 말포이. 가문의 의심을 피하면서, 해리 포터의 마음을 얻을 수 있을까.",
     { t: "비영리 팬 창작물입니다. 원작 저작권은 J.K. 롤링과 워너브라더스에 있습니다.", cls: "sub" },
+    ...(starHint() ? [{ t: "★ 해리 엔딩을 보았습니다 — 이제 운명을 바꾸는 선택에 ★ 이 표시됩니다. 여덟 개를 모두 고르면 진엔딩으로 가는 길이 열립니다.", cls: "sub cleared" }] : []),
     ...(cleared() ? [{ t: `✦ 본 엔딩 ${seenEndings().length} / ${Object.keys(ENDINGS).length} — 엔딩 목록에 힌트가, 설정에 '선택 결과 미리 보기'가 열렸습니다.`, cls: "sub cleared" }] : []),
   ], btns);
   Stage.title();
@@ -1250,7 +1253,8 @@ function showChoices(ev, bi, beat, key) {
   scene.box.replaceChildren(...shown.map(([c, i], n) => {
     const b = button(c.label, () => choose(ev, bi, i), n);
     if (chosen.has(`${key}:${i}`)) b.classList.add("chosen");
-    if (DEBUG || (settings.peek && cleared())) b.append(el("span", "delta", fmt(c.d, true) + (c.star ? " ★" : "") + (c.need ? ` (${c.need[0]} ${c.need[1]}↑)` : "")));
+    if (c.star && starHint()) { b.classList.add("star"); const s = el("span", "star-mark", "★"); s.title = "운명을 바꾸는 선택"; b.append(s); }
+    if (DEBUG || (settings.peek && cleared())) b.append(el("span", "delta", fmt(c.d, true) + (c.star && !starHint() ? " ★" : "") + (c.need ? ` (${c.need[0]} ${c.need[1]}↑)` : "")));
     else if (chosen.has(`${key}:${i}`) && Object.keys(c.d || {}).length) b.append(el("span", "delta", fmtShow(c.d))); // 고른 적 있는 선택지는 수치만(12-02 사용자) — 호감은 단계 점수
     return b;
   }));
@@ -1267,6 +1271,7 @@ function gameInScene(ev, bi, beat) {
   fastForward = false; // 미니게임 앞에서 멈춤
   const area = el("div", "mg");
   scene.flow.append(el("p", "mg-prompt", beat.game.prompt), area);
+  if (starHint() && beat.choices.some((c) => c.star)) scene.flow.insertBefore(el("p", "mg-prompt star-mark", "★ 여기서 이기면 운명이 바뀝니다"), area);
   const run = () => {
     scene.box.replaceChildren();
     area.replaceChildren();
