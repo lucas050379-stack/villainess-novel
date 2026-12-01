@@ -101,12 +101,18 @@ const OUTFIT_OF = {
   "6-82": { harry: "outfit_harry_quidditch", ginny: "outfit_ginny_quidditch" },
   "4-00": { draconia: "outfit_mid_draconia_casual", harry: "outfit_mid_harry_casual", ginny: "outfit_mid_ginny_casual", fred: "outfit_fred_casual", george: "outfit_george_casual" }, "4-80": { draconia: "outfit_mid_draconia_casual" },
   "5-80": { draconia: "outfit_draconia_casual" }, "6-80": { draconia: "outfit_draconia_casual" },
-  "7-04": { harry: "outfit_harry_casual" },
+  "7-04": { harry: "outfit_y7_harry_casual", hermione: "outfit_y7_hermione_casual" },
   // 11-29: 학교 밖 장면 옷 — 1~3학년 어린 판 사복 · 4~7학년 사복 · 그분이 차지한 저택(5-22 · 6-13 · 7학년)은 검은 드레스
   "1-01": { draconia: "outfit_young_draconia_casual" }, "1-02": { draconia: "outfit_young_draconia_casual" }, "1-03": { draconia: "outfit_young_draconia_casual" }, "1-04": { draconia: "outfit_young_draconia_casual" }, "1-05": { draconia: "outfit_young_draconia_casual", harry: "outfit_young_harry_casual" }, "1-13": { draconia: "outfit_young_draconia_casual" }, "1-20": { draconia: "outfit_young_draconia_casual" }, "1-80": { draconia: "outfit_young_draconia_casual" }, "2-01": { draconia: "outfit_young_draconia_casual" }, "2-03": { draconia: "outfit_young_draconia_casual" }, "2-04": { draconia: "outfit_young_draconia_casual", harry: "outfit_young_harry_casual" }, "2-19": { draconia: "outfit_young_draconia_casual" }, "2-80": { draconia: "outfit_young_draconia_casual" }, "3-01": { draconia: "outfit_mid_draconia_casual", harry: "outfit_mid_harry_casual" }, "3-18": { draconia: "outfit_mid_draconia_casual" }, "3-80": { draconia: "outfit_mid_draconia_casual" },
-  "5-22": { draconia: "outfit_draconia_dark" }, "6-13": { draconia: "outfit_draconia_dark" }, "7-01": { draconia: "outfit_y7_draconia_dark" }, "7-02": { draconia: "outfit_y7_draconia_dark" }, "7-03": { draconia: "outfit_y7_draconia_dark" }, "7-05": { draconia: "outfit_y7_draconia_dark" }, "7-06": { draconia: "outfit_y7_draconia_dark", harry: "outfit_harry_casual" }, "7-07": { draconia: "outfit_y7_draconia_dark", harry: "outfit_harry_casual" }, "7-15": { harry: "outfit_harry_casual" }, "7-33": { draconia: "outfit_y7_draconia_dark" },
+  "5-22": { draconia: "outfit_draconia_dark" }, "6-13": { draconia: "outfit_draconia_dark" }, "7-01": { draconia: "outfit_y7_draconia_dark" }, "7-02": { draconia: "outfit_y7_draconia_dark" }, "7-03": { draconia: "outfit_y7_draconia_dark" }, "7-05": { draconia: "outfit_y7_draconia_dark" }, "7-06": { draconia: "outfit_y7_draconia_dark", harry: "outfit_y7_harry_casual" }, "7-07": { draconia: "outfit_y7_draconia_dark", harry: "outfit_y7_harry_casual" }, "7-15": { draconia: "outfit_y7_draconia_travel", harry: "outfit_y7_harry_casual", hermione: "outfit_y7_hermione_casual" }, "7-33": { draconia: "outfit_y7_draconia_dark" },
   "4-01": { draconia: "outfit_mid_draconia_casual", harry: "outfit_mid_harry_casual", ron: "outfit_mid_ron_casual" }, "5-01": { draconia: "outfit_draconia_casual", harry: "outfit_harry_casual" }, "5-02": { draconia: "outfit_draconia_casual" },
   "4-83": { cho: "outfit_cho_quidditch", harry: "outfit_mid_harry_quidditch" },
+  // 12-01 장소와 안 맞던 옷(gen_sprites_1201.py): 승강장 사복 · 슬러그혼 파티 옷 · 7학년 해리 사복(도망 다닌 1년) · 싸우는 장면만 전투 자세
+  "1-06": { draconia: "outfit_young_draconia_casual", harry: "outfit_young_harry_casual" },
+  "6-04": { draconia: "outfit_draconia_party", harry: "outfit_harry_party" },
+  "7-08": { draconia: "outfit_y7_draconia_battle", harry: "outfit_y7_harry_battle" }, "7-09": { draconia: "outfit_y7_draconia_battle", harry: "outfit_y7_harry_battle" },
+  "7-13a": { draconia: "outfit_y7_draconia_battle", harry: "outfit_y7_harry_battle" }, "7-13b": { draconia: "outfit_y7_draconia_battle", harry: "outfit_y7_harry_battle" },
+  "7-10": { harry: "outfit_y7_harry_casual" }, "7-11": { harry: "outfit_y7_harry_casual" }, "7-12": { harry: "outfit_y7_harry_casual" }, "7-13": { harry: "outfit_y7_harry_casual" }, "7-90": { harry: "outfit_y7_harry_casual" },
   // 12-02 학교 밖인데 교복이던 곳(있는 옷 그림으로)
   "5-24": { draconia: "outfit_draconia_casual", harry: "outfit_harry_casual" }, "6-01": { draconia: "outfit_draconia_casual" },
   // 12-02 새 옷: 호그스미드 겨울옷 · 여름 사복 · 어린/중간 해리 경기복
@@ -140,7 +146,7 @@ const CG_WAIT = {
   "2_04": "숨을 고르다",
   "4_03": "흰 족제비가 된 건", // 앞 그림(족제비)도 그 줄에서, 본 그림은 "웃었어?! 포터!" 에서
   "6_04": "발코니로 빠져나간다", "6_80": "뚜껑 안쪽에 새긴",
-  "7_13b": "주문이 하나로 엉켜", "7_13c": "드라코니아 앞을 막아선다", "7_13": ["해리가 돌아본다", "무릎을 꿇고 드라코니아를 일으킨다"], "6_81": "목도리 두 개를 겹쳐",
+  "7_13b": "주문이 하나로 엉켜", "7_13c": "드라코니아 앞을 막아선다", "7_13": ["해리가 돌아본다", "무릎을 꿇고 드라코니아를 일으킨다"], "6_81": "은빛 실로 수놓은 이니셜",
 };
 const CG_IF = {};
 // 장면 첫 줄이 아니라 이 글이 나오는 줄에서 띄우는 CG: 장면 → [줄에 든 글, CG]. 그림 속 순간이 장면 뒤쪽에 있을 때(11-29)
@@ -154,11 +160,11 @@ const CG_LINE = {
   "7-12a": ["금지된 숲, 새벽", "7_12"],
   // 12-01 줄거리 큰 사건 CG
   "1-18c": ["마지막 방에는 일곱 개의 병", "1_18"], "7-15c": ["용이 은행 천장을 뚫고 솟아오른다", "7_15"], "5-19b": ["구름이 걷힌다. 런던의 불빛이 보인다", "5_19"], "6-15a": ["투명 망토를 팔에 걸친 채", "6_15"], "2-13a": ["검은 일기장을 편다", "2_13"], "3-05a": ["보가트란다", "3_05"], "4-02a": ["손님들이 온다", "4_02"],
-  "4-07a": ["선수들 지팡이 검사 날", "4_07"], "5-21a": ["해리가 그리핀도르 테이블에서 일어나", "5_21"], "6-06a": ["그분의 명령대로", "6_06"],
+  "4-07a": ["선수들 지팡이 검사 날", "4_07"], "5-21a": ["감찰반 배지는 하룻밤", "5_21"], "6-06a": ["그분의 명령대로", "6_06"],
   "6-07a": ["빈 교실로 끌고 들어간다", "6_07"], "6-12a": ["덤블도어의 장례식", "6_12"],
   "1-04a": ["세 번째로 쥔 지팡이", "1_04"], "1-19a": ["깃발이 빨간색으로 바뀐다", "1_19"], "2-09a": ["복도 벽에 붉은 글씨가", "2_09"], "3-15a": ["쥐는 루핀의 주문에", "3_15"],
-  "3-16c": ["은빛 수사슴이 호수를 가로지", "3_16"], "4-05a": ["네 번째 이름을 토해", "4_05"], "4-21a": ["깃발은 올해 검은색", "4_21"], "7-01a": ["응접실은 이제 그분의 회의실", "7_01"],
-  "1-07a": ["조금 뒤 해리의 이름이 불리자", "1_07"], "4-01b": ["엎드려, 포터", "4_01"], "4-09a": ["파이어볼트를 타고 혼테일 위로", "4_09"], "5-14a": ["벨라트릭스 레스트레인지", "5_14"], "5-16a": ["빗자루에 올라탄다", "5_16"], "7-09c": ["대리석 계단 위에서 가면 셋이", "7_09"], "7-08a": ["악마의 불이 터져 나온다", "7_08"],
+  "3-16c": ["그건 너야", "3_16"], "4-05a": ["네 번째 이름을 토해", "4_05"], "4-21a": ["깃발은 올해 검은색", "4_21"], "7-01a": ["응접실은 이제 그분의 회의실", "7_01"],
+  "1-07a": ["조금 뒤 해리의 이름이 불리자", "1_07"], "4-01b": ["하늘에 초록빛 해골이", "4_01"], "4-09a": ["파이어볼트를 타고 혼테일 위로", "4_09"], "5-14a": ["벨라트릭스 레스트레인지", "5_14"], "5-16a": ["빗자루에 올라탄다", "5_16"], "7-09c": ["대리석 계단 위에서 가면 셋이", "7_09"], "7-08a": ["악마의 불이 터져 나온다", "7_08"],
 };
 // CG 이름 → 앨범에 붙일 제목
 // 12-02 라이트 판에서는 뜨지 않는 CG(곁가지 · 선물 설렘 · 시무룩). 그 장면 글도 CG 줄 + 두 줄만 라이트에(tools/light_cg_1202.py)
@@ -243,6 +249,12 @@ const CG_MOVE = { // 12-02 CG 장면을 20~25줄로 늘리며, 그림 속 움직
   "3_08": ["손가락이 해리의 코밑에 멈춘"], "3_10": ["손가락 마디마디가 맞물린다"], "3_12": ["은빛이 교실 구석까지 번진다"],
   "4_13": ["흘러내린 담요를 끌어 올려"], "7_10": [["드라코니아에게로 천천히 옮겨 온다", "은빛 기억을 해리에게 건네고 눈을 감는다"]], "2_11": ["해리의 팔 하나가 드라코니아 앞을 가로막고"],
   "4_08": ["지팡이 쥔 손 위에 제 손을 다시 포갠다"], "6_09b": ["젖은 소매로"],
+  // 12-01 앞 그림 2차(gen_pre2.py, 해리는 얼굴이 보이게). 앞 그림이 더 일찍 뜨게 CG_LINE · CG_WAIT 의 뜨는 줄도 앞으로(3_16 · 4_01 · 5_21 · 6_81). 같은 줄이면 숫자 = 앞 그림을 보여 줄 ms
+  "2_09": ["아이들이 몰려든다"], "2_13": ["다른 글씨가 떠오른다"], "2_18": ["고개를 깊이 숙인다"], "3_05": ["독수리 모자를 쓴다"],
+  "3_16": ["은빛 수사슴이 호수를 가로지"], "4_01": ["함께 흙바닥에 엎드린다"], "4_07": ["검사가 끝나고 사진을 찍는다"], "4_09": ["불길이 하늘을 가르고"],
+  "5_14": ["벨라트릭스 레스트레인지", 1500], "5_16": ["웃음이 터진다. 입을"], "5_21": [["토스트를 자른다", "해리가 그리핀도르 테이블에서 일어나"]], "6_06": ["술집 뒷문이 열리고"],
+  "6_07": ["나를 보고 말해라"], "6_80": ["칼끝으로 한 자씩"], "6_81": ["목도리 두 개를 겹쳐"], "7_01": ["아즈카반에서 풀려난 아버지는"],
+  "4_02": ["손님들이 온다", 1200], "4_05": ["해리가 일어서는데"], "5_11": ["깃펜을 내려놓은 대부가 팔짱을"], // 다시 뽑아 성공. 7_09 앞 그림(네빌이 달려옴)은 사용자가 뺌
 };
 // CG · 엔딩 그림 위에 흘리는 입자(11-29). 없으면 배경의 날씨를 그대로
 const CG_FX = {
@@ -275,7 +287,9 @@ const WEATHER = {
 
 // 배경음악(sound/bgm/<이름>.mp3). 사건 → 곡이 먼저, 없으면 배경 → 곡, 그것도 없으면 school
 const BGM_OF_EVENT = {
-  "2-17": "battle", "4-18": "battle", "5-20": "battle", "7-15": "battle", "7-08": "battle", "7-09": "battle", "7-13": "battle", "4-09": "battle", "1-18": "battle", "7-15": "battle",
+  "2-17": "battle", "4-18": "battle", "5-20": "battle", "7-15": "battle", "4-09": "battle", "1-18": "battle",
+  "7-08": "finale", "7-09": "finale", "7-13": "finale", // 12-01 최종 결전 곡(호그와트 전투 · 그분과의 결투)
+  "5-23": "quidditch", // 12-01 드라코니아가 수색꾼인 경기(배경이 탈의실이라 따로)
   "6-12": "sad", "5-21": "sad", "7-10": "sad", "7-12": "sad", "6-13": "manor", "6-09": "sad",
   // 11-29: 학교 곡 하나로 나오던 사건을 나눔(사용자: BGM 이 처음부터 끝까지 하나 같음)
   "1-14": "winter", "1-33": "winter", "2-81": "winter", "3-09": "winter", "3-81": "winter", "4-10": "winter", "4-84": "winter", "5-12": "winter", "5-83": "winter", "6-04": "winter", "6-81": "winter",
@@ -287,24 +301,28 @@ const BGM_OF_EVENT = {
 const BGM_OF_BG = {
   manor_drawing_room: "manor", manor_drawing_room_dark: "manor", manor_study: "manor", manor_cellar: "manor", manor_garden: "manor",
   manor_ballroom: "manor", manor_bedroom: "manor", dark_alley: "night", forbidden_forest: "night", corridor_night: "night",
+  quidditch_pitch: "quidditch", // 12-01 퀴디치 경기장(11 사건) — 학교 곡(로파이)이 경기와 안 맞음
   graveyard: "battle", chamber_secret: "night", shrieking_shack: "night", mysteries_hall: "night", grounds_night: "night",
   astronomy_tower: "night", old_townhouse: "night", courtroom: "manor",
 };
 
-// 음악 출처(CC-BY 는 밝혀야 함). 원본 · 링크는 C:/dev/source/villainess-malfoy/sound/CREDITS.md
+// 음악 출처(12-01 최종: 9곡은 이 게임을 위해 새로 씀 · 3곡(설렘 · 수수께끼 · 소동)은 예전 freesound 곡을 다시 씀 — earshot 비교로 선별. 처음엔 12곡 모두 새로 씀 — tools/orch, 드라코니아 주제 선율로 묶음). 예전 곡(freesound)은 C:/dev/source/villainess-malfoy/sound/bgm_old_1201
+// [쓰는 곳, 곡 제목, 만든 이, 라이선스, 악기 소리]
 const CREDITS = [
-  ["타이틀", "Peaceful Fantasy Music", "TheoJT", "CC BY 4.0", "freesound.org/people/TheoJT/sounds/698282"],
-  ["학교", "The Clockmaker Song Loop", "StephieQueen", "CC BY 4.0", "freesound.org/people/StephieQueen/sounds/587385"],
-  ["밤", "Shadow Maker - Library", "TheMovieMacher", "CC0", "freesound.org/people/TheMovieMacher/sounds/481652"],
-  ["저택", "Suspenseful Strings Music 01", "Magmi.Soundtracks", "CC0", "freesound.org/people/Magmi.Soundtracks/sounds/475737"],
+  ["타이틀", "말포이 가의 딸", "이 게임을 위해 작곡", "자체 제작", "현악 · 호른 · 하프 · 그랜드 피아노"],
+  ["학교", "쉬는 시간", "이 게임을 위해 작곡", "자체 제작", "로즈 · 그랜드 피아노 · 베이스 · 드럼 샘플"],
+  ["밤", "달 없는 정원", "이 게임을 위해 작곡", "자체 제작", "현악 · 호른 패드 · 피아노 · 앰비언트 소리"],
+  ["저택", "드라코니아의 왈츠", "이 게임을 위해 작곡", "자체 제작", "피아노 · 오보에 · 현악 · 호른 · 하프"],
   ["설렘", "Beautiful Romantic Piano", "UNIVERSFIELD", "CC BY 4.0", "freesound.org/people/UNIVERSFIELD/sounds/702866"],
-  ["슬픔", "Melancholy violin, piano", "Ixwolf", "CC0", "freesound.org/people/Ixwolf/sounds/547076"],
-  ["전투", "Epic Orchestral Battle/Film Score", "Leonard.B.Blaesing", "CC BY 4.0", "freesound.org/people/Leonard.B.Blaesing/sounds/527314"],
-  ["엔딩", "Emotional Lil Orchestra", "luhenriking", "CC0", "freesound.org/people/luhenriking/sounds/435924"],
-  ["겨울", "Christmas tree music box", "shaunlolz", "CC0", "freesound.org/people/shaunlolz/sounds/328652"],
+  ["슬픔", "은빛 눈물", "이 게임을 위해 작곡", "자체 제작", "그랜드 피아노 · 첼로 · 바이올린 · 오보에"],
+  ["전투", "결투", "이 게임을 위해 작곡", "자체 제작", "현악 · 금관 · 팀파니 · 큰북 · TR-808"],
+  ["엔딩", "그리고, 아침", "이 게임을 위해 작곡", "자체 제작", "오케스트라 · 하프 · 팀파니"],
+  ["겨울", "눈 내리는 왈츠", "이 게임을 위해 작곡", "자체 제작", "그랜드 피아노 · 플루트 · 현악 · 호른"],
   ["수수께끼", "Mystery And Thriller Music", "akisloukas", "CC0", "freesound.org/people/akisloukas/sounds/418210"],
-  ["애틋함", "Emotional Original Soundtrack - FORGIVENESS", "Magmi.Soundtracks", "CC0", "freesound.org/people/Magmi.Soundtracks/sounds/478246"],
+  ["애틋함", "부치지 못한 편지", "이 게임을 위해 작곡", "자체 제작", "그랜드 피아노 · 현악 · 하프 · 호른"],
   ["소동", "Numskull", "Beetlemuse", "CC0", "freesound.org/people/Beetlemuse/sounds/650939"],
+  ["최종 결전", "Epic Orchestral Battle/Film Score", "Leonard.B.Blaesing", "CC BY 4.0", "freesound.org/people/Leonard.B.Blaesing/sounds/527314"],
+  ["퀴디치", "날아라, 수색꾼", "이 게임을 위해 작곡", "자체 제작", "금관 · 현악 · 팀파니 · 스네어"],
 ];
 
 // 인물 사전 초상화: 얼굴 위치가 기본(가운데 위)과 다른 그림만. background-position

@@ -55,7 +55,7 @@ const ENDING_SCENES = {
       { who: "대부", t: "증인으로 하나 덧붙이지. 그 아이는 내가 가르친 학생 중 가장 성가신 아이였다. 그리고 가장 옳았다.", when: (p) => p["7-10b"] === 0 },
       "판결은 짧았다. 벌금은 무거웠지만, 아즈카반이라는 말은 끝내 나오지 않았다.",
     ] },
-    { casual: true, title: "그 뒤의 일 · 1년 뒤 크리스마스", bg: "manor_drawing_room", lines: [
+    { casual: true, outfit: { draconia: "outfit_adult_draconia_dinner", harry: "outfit_harry_party" }, title: "그 뒤의 일 · 1년 뒤 크리스마스", bg: "manor_drawing_room", lines: [
       "1년 뒤 크리스마스. 말포이 저택 만찬 식탁에 처음으로 자리가 하나 더 놓인다.",
       ["해리", "……포크가 왜 네 개야?", "surprised"],
       ["드라코니아", "바깥쪽부터 써. 아버지가 보고 계셔.", "smirk"],
@@ -70,7 +70,7 @@ const ENDING_SCENES = {
       "딱총나무 지팡이는 덤블도어의 무덤 곁에 잠들었다. 그 지팡이의 마지막 주인이 누구였는지는 두 사람만 안다.",
       "만찬이 끝날 무렵, 아버지가 아무도 모르게 해리의 잔에 저택에서 가장 좋은 포도주를 따른다.",
     ] },
-    { casual: true, title: "그날 밤", bg: "manor_drawing_room", art: "1년 뒤 · 크리스마스 밤", lines: [
+    { casual: true, outfit: { draconia: "outfit_adult_draconia_dinner", harry: "outfit_harry_party" }, title: "그날 밤", bg: "manor_drawing_room", art: "1년 뒤 · 크리스마스 밤", lines: [
       "만찬이 끝나고 다들 잠자리에 든 뒤. 벽난로 앞에 담요 한 장, 코코아 두 잔.",
       ["해리", "……너희 집 크리스마스, 생각보다 따뜻하다.", "smile"],
       ["드라코니아", "'생각보다'는 빼.", "smirk"],
@@ -808,7 +808,7 @@ const ENDING_HINT = {
   "처형": "그분의 의심이 100에 닿는다",
 };
 
-// 음악 출처(CC-BY 곡은 만든 사람 · 라이선스를 밝혀야 함)
+// 음악 출처(12-01 부터 자체 제작 12곡 + 쓴 악기 소리)
 function creditsScreen() {
   const list = el("ul", "endings");
   for (const [use, title, who, lic, url] of CREDITS) {
@@ -816,7 +816,7 @@ function creditsScreen() {
     li.append(el("span", "grade", use), `"${title}" — ${who} · ${lic}`, el("div", "sub", url));
     list.append(li);
   }
-  paged("음악 출처", [[el("p", "sub", "배경음악은 모두 freesound.org 의 무료 음원입니다. 효과음은 게임 안에서 직접 만든 소리입니다."), list]], 0, creditsScreen);
+  paged("음악 출처", [[el("p", "sub", "배경음악 9곡은 이 게임을 위해 새로 쓴 곡이고(드라코니아의 주제 선율이 곡마다 모습을 바꿔 나옵니다), 3곡은 freesound.org 의 무료 음원입니다. 악기 소리: VSCO 2 Community Edition(CC0) · Splendid Grand Piano(퍼블릭 도메인) · J. Learman Rhodes(CC0) · Sample Pi(CC0) · TR-808 samples by Michael Fischer. 효과음은 게임 안에서 직접 만든 소리입니다."), list]], 0, creditsScreen);
 }
 
 function endingList(page = 0) {
@@ -1309,7 +1309,7 @@ function playEnding(key, extras, buttons, from = 0, once = null) {
   const { card, box } = screen(null, { text: part.title }, [], []);
   if (!MIDGAME_END.has(key) || endingReplay) Stage.event("7-13", 6, (st && st.picks) || {}, null); // 7학년 인물 그림(다시 보기에선 학년 정보가 비어 1학년이 나왔음)
   Stage.plain(part.bg, grade === "실패" ? "sad" : "ending");
-  if (part.casual) Stage.outfit({ draconia: "outfit_draconia_casual", harry: "outfit_harry_casual" }); // 시간이 흐른 장면은 사복
+  if (part.casual) Stage.outfit({ draconia: "outfit_draconia_casual", harry: "outfit_harry_casual", ...part.outfit }); // 시간이 흐른 장면은 사복(part.outfit = 장면별 옷, 12-01 만찬 드레스)
   if (part.art) Stage.ending(part.art, grade);
   Stage.mode("dialog");
   const flow = el("div", "flow");

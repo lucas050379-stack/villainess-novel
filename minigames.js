@@ -250,7 +250,7 @@ const MINIGAMES = (() => {
   }
 
   // ───── 전체 화면 미니게임 틀(피하기 · 스니치, 11-29 다시 만듦): 사건 배경 · 위 안내 줄 · 무대 · 3 2 1 · 끝 알림 ─────
-  function fullscreen(title, hint) {
+  function fullscreen(title, hint, music = "battle") {  // 12-01 스니치는 quidditch 곡
     const St = typeof Stage !== "undefined" ? Stage : null;
     const root = mk("div");
     root.id = "mgx";
@@ -264,7 +264,7 @@ const MINIGAMES = (() => {
     if (bg) $(".mx-bg").style.backgroundImage = `url(${bg})`;
     document.body.append(root);
     const prev = St && St.sound.now ? St.sound.now() : null;
-    if (St && St.sound.bgm) St.sound.bgm("battle");
+    if (St && St.sound.bgm) St.sound.bgm(music);
     let timers = [], over = false;
     const ui = {
       root, $, field: $(".mx-field"),
@@ -403,7 +403,7 @@ const MINIGAMES = (() => {
   function snitch(box, done, prompt) {
     const foe = /지니/.test(prompt || "") ? "지니" : "해리"; // 5-23 은 지니와 겨룸
     const TIME = 25, CATCH = 0.085;
-    const ui = fullscreen("스니치 추격", "W A S D(또는 방향키, 마우스)로 날고, 가까워지면 스페이스로 낚아채세요");
+    const ui = fullscreen("스니치 추격", "W A S D(또는 방향키, 마우스)로 날고, 가까워지면 스페이스로 낚아채세요", "quidditch");
     ui.root.classList.add("sky");
     ui.$(".mx-bg").style.backgroundImage = "url(art/bg/quidditch_pitch.webp)"; // 사건 배경이 탈의실이어도(5-23) 추격은 늘 경기장 하늘
     const me = pic(mk("div", "mx-flyer"), "broom_draconia");
@@ -919,7 +919,7 @@ const MINIGAMES = (() => {
       await Promise.all([foeImg, meImg].map((i) => (i.decode ? i.decode().catch(() => {}) : 0)));
       pFoe.num.textContent = `${hp} / ${MAX_FOE}`; pMe.num.textContent = `${me} / ${MAX_ME}`;
       items.forEach((b) => (b.disabled = true));
-      if (St && St.sound.bgm) St.sound.bgm("battle");
+      if (St && St.sound.bgm) St.sound.bgm(ally ? "finale" : "battle");  // 12-01 그분과의 최종 결투는 최종 결전 곡
       await intro();
       await say(`${josa(foe, "이", "가")} 지팡이를 든다!`);
       await wait(400);
