@@ -809,14 +809,16 @@ const ENDING_HINT = {
 };
 
 // 음악 출처(12-01 부터 자체 제작 12곡 + 쓴 악기 소리)
-function creditsScreen() {
-  const list = el("ul", "endings");
-  for (const [use, title, who, lic, url] of CREDITS) {
+function creditsScreen(page = 0) {
+  // 14곡이 한 화면을 넘겨 닫기 버튼이 밑으로 밀려서 쪽을 나눔(첫 쪽은 안내 글 + 5곡, 그 뒤 6곡씩)
+  const items = CREDITS.map(([use, title, who, lic, url]) => {
     const li = el("li");
     li.append(el("span", "grade", use), `"${title}" — ${who} · ${lic}`, el("div", "sub", url));
-    list.append(li);
-  }
-  paged("음악 출처", [[el("p", "sub", "배경음악 9곡은 이 게임을 위해 새로 쓴 곡이고(드라코니아의 주제 선율이 곡마다 모습을 바꿔 나옵니다), 3곡은 freesound.org 의 무료 음원입니다. 악기 소리: VSCO 2 Community Edition(CC0) · Splendid Grand Piano(퍼블릭 도메인) · J. Learman Rhodes(CC0) · Sample Pi(CC0) · TR-808 samples by Michael Fischer. 효과음은 게임 안에서 직접 만든 소리입니다."), list]], 0, creditsScreen);
+    return li;
+  });
+  const pages = [items.slice(0, 5), ...chunk(items.slice(5), 6)].map((part) => { const list = el("ul", "endings"); part.forEach((li) => list.append(li)); return [list]; });
+  pages[0].unshift(el("p", "sub", "배경음악 9곡은 이 게임을 위해 새로 쓴 곡이고(드라코니아의 주제 선율이 곡마다 모습을 바꿔 나옵니다), 3곡은 freesound.org 의 무료 음원입니다. 악기 소리: VSCO 2 Community Edition(CC0) · Splendid Grand Piano(퍼블릭 도메인) · J. Learman Rhodes(CC0) · Sample Pi(CC0) · TR-808 samples by Michael Fischer. 효과음은 게임 안에서 직접 만든 소리입니다."));
+  paged("음악 출처", pages, page, creditsScreen);
 }
 
 function endingList(page = 0) {
