@@ -5,6 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow"><!-- 아는 사람끼리만 공유: 검색 엔진에 올리지 않음 -->
 <title>악역영애 말포이</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="art/ui/icon-192.png">
+<link rel="apple-touch-icon" href="art/ui/icon-192.png">
+<meta name="theme-color" content="#0e1512">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
@@ -587,5 +591,6 @@
 <script src="stage.js"></script>
 <script src="testpath.js"></script>
 <script src="game.js"></script>
+<script>if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').catch(() => {}); // PWA(sw.js) — 파일로 열 때는 안 씀</script>
 </body>
 </html>
