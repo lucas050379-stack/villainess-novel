@@ -16,3 +16,4 @@ if __name__ == "__main__":
         assert im.size[0] == im.size[1] * 8 or im.size[0] == im.size[1] * 32, (n, im.size)  # 8칸 시트인지
         im.save(DST / f"{n}.webp", quality=90, method=5)
         print(n, im.size)
+    __import__("make_files").main()   # 전부 받아 두기 목록(files.json)도 새로

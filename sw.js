@@ -1,9 +1,9 @@
 // 악역영애 말포이 PWA(12-04) — 주소창 설치 아이콘 · 따로 창 · 한 번 본 것은 인터넷 없이도.
 // 코드 · 대본은 깔 때 받아 두고 늘 새 판을 먼저 찾음(네트워크 우선 → 안 되면 저장본).
-// 그림 · 음악(370MB)은 처음에 다 받지 않고 한 번 쓴 것만 저장(저장본 우선). 세이브는 localStorage 라 여기와 상관없음.
+// 그림 · 음악(약 160MB)은 처음에 다 받지 않고 한 번 쓴 것만 저장(저장본 우선). 세이브는 localStorage 라 여기와 상관없음.
 const VER = 'malfoy-v1';
-const CORE = ['./', 'index.html', 'manifest.webmanifest', 'story.js', 'art/manifest.js', 'stagedata.js', 'minigames.js', 'profiles.js', 'stage.js', 'testpath.js', 'game.js', 'art/ui/icon-192.png'];
-const FRESH = /\.(html|css|js|webmanifest)$|\/$/;
+const CORE = ['./', 'index.html', 'manifest.webmanifest', 'offline.js', 'story.js', 'art/manifest.js', 'stagedata.js', 'minigames.js', 'profiles.js', 'stage.js', 'testpath.js', 'game.js', 'art/ui/icon-192.png'];
+const FRESH = /\.(html|css|js|json|webmanifest)$|\/$/; // files.json(전부 받아 두기 목록)도 늘 새 판 먼저
 
 self.addEventListener('install', e => { e.waitUntil(caches.open(VER).then(c => c.addAll(CORE)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => {

@@ -790,7 +790,31 @@ function settingsScreen() {
   pick("호감 변화 표시", "gain", [["켬", true], ["끔", false]]);
   if (cleared()) pick("선택 결과 미리 보기", "peek", [["켬", true], ["끔", false]]);
   else body.append(el("p", "sub", "엔딩을 한 번 보면 '선택 결과 미리 보기'가 열립니다."));
+  if (Offline.ok) body.append(offlineRow());
   overlay("설정", body, []);
+}
+
+// 전부 받아 두기(offline.js, 12-04) — 와이파이에서 한 번 받으면 비행기 모드로도 끝까지. 지우기는 그림 · 음악만(세이브 그대로)
+function offlineRow() {
+  const row = el("div", "set-row set-wide"), info = el("span", "set-num off-info", "…");
+  const get = el("button", "set-opt", "전부 받아 두기"), del = el("button", "set-opt", "받은 것 지우기");
+  row.append(el("span", "set-name", "인터넷 없이"), info, get, del);
+  const draw = async () => {
+    if (!row.isConnected) return off();
+    const j = Offline.job();
+    if (j) { info.textContent = `받는 중 ${j.done} / ${j.total || "…"}`; get.disabled = del.disabled = true; return; }
+    try {
+      const s = await Offline.status();
+      info.textContent = `그림 · 음악 ${Offline.mb(s.bytes)} / ${Offline.mb(s.totalBytes)}MB 받아 둠`;
+      get.textContent = s.n === s.total ? "다 받음" : `전부 받아 두기 (${Offline.mb(s.totalBytes - s.bytes)}MB)`;
+      get.disabled = s.n === s.total; del.disabled = !s.n;
+    } catch (e) { info.textContent = "목록을 못 읽음 — 인터넷 연결 후 다시"; get.disabled = del.disabled = true; }
+  };
+  const off = Offline.on(draw);
+  get.onclick = () => { const j = Offline.getAll(); j.run.then(() => toast(j.fail ? `${j.fail}개를 못 받음 — 다시 누르면 남은 것만` : "다 받았습니다 — 이제 인터넷 없이도 됩니다")); };
+  del.onclick = async () => { if (confirm("받아 둔 그림 · 음악을 지울까요? 세이브는 그대로입니다.")) { await Offline.clear(); toast("받아 둔 그림 · 음악을 지웠습니다"); } };
+  setTimeout(draw);
+  return row;
 }
 
 // 회차 요소: 엔딩을 하나라도 보면 못 본 엔딩의 조건 힌트가 보임

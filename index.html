@@ -274,6 +274,7 @@
   .set-opt { width: auto; margin: 0; padding: calc(6px * var(--u)) calc(14px * var(--u)); }
   .set-opt.on { border-color: var(--gold); color: var(--gold); }
   .set-row input[type=range] { flex: 1; accent-color: #c9a24a; }
+  .settings > .set-wide { grid-column: 1 / -1; flex-wrap: wrap; } .off-info { flex: 1; width: auto; color: var(--dim, #b8ab8c); }
   .set-num { width: calc(36px * var(--u)); text-align: right; color: var(--dim); }
   .cleared { color: var(--gold); }
   .endings .hint { display: block; font-size: calc(13px * var(--u)); color: var(--dim); margin-top: 2px; }
@@ -608,6 +609,7 @@
 <script src="profiles.js"></script>
 <script src="stage.js"></script>
 <script src="testpath.js"></script>
+<script src="offline.js" data-cache="malfoy-"></script>
 <script src="game.js"></script>
 <script>if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').catch(() => {}); // PWA(sw.js) — 파일로 열 때는 안 씀</script>
 </body>

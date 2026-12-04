@@ -184,3 +184,4 @@ if __name__ == "__main__":
                                      + ";\nconst CHARS = new Set(ART.char);\n", encoding="utf-8")
     (DST / "manifest.json").unlink(missing_ok=True)
     print({k: len(v) for k, v in man.items()})
+    __import__("make_files").main()   # 전부 받아 두기 목록(files.json)도 새로
