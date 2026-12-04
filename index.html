@@ -18,6 +18,10 @@
     --accent: #b9c7bd; --silver: #cfd6d1; --green: #2f6b4f; --gold: #c9a24a; --danger: #b5523f;
   }
   * { box-sizing: border-box; }
+  /* 12-04 휴대폰: 꾹 누르면 글자가 파랗게 선택되거나 누른 자리가 깜빡이던 것 끔(입력 칸은 그대로) */
+  html { -webkit-tap-highlight-color: transparent; }
+  body { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+  input, textarea { -webkit-user-select: text; user-select: text; }
   html, body { margin: 0; background: var(--bg); color: var(--ink); }
   body {
     font-family: "Noto Serif KR", "Batang", serif; font-weight: 500; line-height: 1.85; font-size: calc(18px * var(--u));
@@ -423,7 +427,7 @@
   body[data-mode=panel] main:has(.pager-row) > .card { max-height: min(90vh, calc(900px * var(--u))); display: flex; flex-direction: column; width: min(calc(1120px * var(--u)), 94vw); max-width: none; } /* 11-29: 쪽을 넘겨도 창 크기 · 버튼 자리가 그대로(내용 길이로 높이가 바뀌어 위치가 흔들렸음), 앨범이 작아 넓힘 */
   body[data-mode=panel] main:has(.pager-row) .page { flex: 1 1 auto; overflow-y: auto; min-height: 0; } /* 12-04 휴대폰: 쪽이 넘치면 밀어서 봄(전엔 잘려 아래 항목 · 쪽 단추가 안 보임) */
   /* 12-04 휴대폰(낮은 화면): 겹쳐 뜨는 창을 넓히고 저장 칸은 세 줄 · 설정은 두 단으로 — 아래가 잘리던 불러오기 · 설정 */
-  @media (max-height: 640px) {
+  @media (max-height: 640px) and (pointer: coarse) {
     .overlay .card { max-width: 94vw; }
     body[data-mode=panel] main:not(:has(.pager-row)) > .card { max-width: 94vw; } /* 분량 고르기 등: 좁고 길어 '돌아가기'가 잘렸음 */
     body[data-mode=panel] main .choices:not(.pager-row) { display: grid; grid-template-columns: 1fr 1fr; gap: calc(8px * var(--u)) calc(14px * var(--u)); }
@@ -433,7 +437,7 @@
     .settings > :not(.set-row) { grid-column: 1 / -1; }
     .set-row { margin: calc(5px * var(--u)) 0; } .set-name { width: calc(140px * var(--u)); white-space: nowrap; }
   }
-  @media (max-height: 640px) { body[data-mode=panel] main:has(.pager-row) > .card { height: min(90vh, calc(900px * var(--u))); } body[data-mode=panel] main:has(.pager-row) .page { min-height: 0 !important; } } /* 최대 높이만으로는 안의 쪽이 안 줄어듦 — 낮은 화면에선 높이를 정해 쪽이 그 안에서 밀리게 */
+  @media (max-height: 640px) and (pointer: coarse) { body[data-mode=panel] main:has(.pager-row) > .card { height: min(90vh, calc(900px * var(--u))); } body[data-mode=panel] main:has(.pager-row) .page { min-height: 0 !important; } } /* 최대 높이만으로는 안의 쪽이 안 줄어듦 — 낮은 화면에선 높이를 정해 쪽이 그 안에서 밀리게 */
   .pager-row { flex-direction: row !important; gap: calc(8px * var(--u)); margin-top: calc(12px * var(--u)) !important; }
   .pager-row button { flex: 1; text-align: center; margin: 0; }
   .pager-row button:disabled { opacity: .35; cursor: default; }
@@ -596,7 +600,7 @@
 </head>
 <body>
 <main id="app" aria-live="polite"></main>
-<script>{ const fit = () => document.documentElement.style.setProperty('--u', Math.max(0.7, Math.min(1, innerWidth / 1280, innerHeight / 760)).toFixed(3)); fit(); addEventListener('resize', fit); } // 12-04 작은 화면(휴대폰)에서 글자 · 메뉴를 화면에 맞게 줄임(0.7 아래로는 안 줄임 — 글자가 안 읽혀서)</script>
+<script>{ const fit = () => { const coarse = matchMedia('(pointer: coarse)').matches; const k = coarse ? Math.min(innerWidth / 1280, innerHeight / 760) : Math.min(innerWidth / 1600, innerHeight / 900); document.documentElement.style.setProperty('--u', Math.min(4, Math.max(coarse ? 0.7 : 1, k)).toFixed(3)); }; fit(); addEventListener('resize', fit); } // 12-04 배율: 휴대폰 · 태블릿은 화면에 맞게 줄임(최소 0.7), PC 는 1600×900 보다 크면 키움(최대 4 — 큰 모니터 · 브라우저 축소에서 메뉴 · 로고가 아주 작아지던 것, 사용자 지적). PC 가 작으면 그대로</script>
 <script src="story.js"></script>
 <script src="art/manifest.js"></script>
 <script src="stagedata.js"></script>
