@@ -306,7 +306,7 @@ const BGM_OF_BG = {
   astronomy_tower: "night", old_townhouse: "night", courtroom: "manor",
 };
 
-// 음악 출처(12-01 최종: 9곡은 이 게임을 위해 새로 씀 · 3곡(설렘 · 수수께끼 · 소동)은 예전 freesound 곡을 다시 씀 — earshot 비교로 선별. 처음엔 12곡 모두 새로 씀 — tools/orch, 드라코니아 주제 선율로 묶음). 예전 곡(freesound)은 C:/dev/source/villainess-malfoy/sound/bgm_old_1201
+// 음악 출처(12-01 최종: 9곡은 이 게임을 위해 새로 씀 · 3곡(설렘 · 수수께끼 · 소동)은 예전 freesound 곡을 다시 씀 — earshot 비교로 선별. 처음엔 12곡 모두 새로 씀 — _tools/orch, 드라코니아 주제 선율로 묶음). 예전 곡(freesound)은 C:/dev/_source/villainess-malfoy/sound/bgm_old_1201
 // [쓰는 곳, 곡 제목, 만든 이, 라이선스, 악기 소리]
 const CREDITS = [
   ["타이틀", "말포이 가의 딸", "이 게임을 위해 작곡", "자체 제작", "현악 · 호른 · 하프 · 그랜드 피아노"],

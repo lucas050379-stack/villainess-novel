@@ -1,5 +1,5 @@
-"""C:/dev/source/villainess-malfoy/art 의 생성 원본 → 게임 art/ (webp, 배경색 번짐 정리).
-C:/dev/tools/sprite-gen/.venv/Scripts/python.exe tools/import_art.py
+"""C:/dev/_source/villainess-malfoy/art 의 생성 원본 → 게임 art/ (webp, 배경색 번짐 정리).
+C:/dev/_tools/sprite-gen/.venv/Scripts/python.exe tools/import_art.py
 원본은 건드리지 않음. 결과 목록은 art/manifest.js(stage.js 가 읽음).
 """
 import json
@@ -7,7 +7,7 @@ from pathlib import Path
 import numpy as np
 from PIL import Image
 
-SRC = Path(r"C:\dev\source\villainess-malfoy\art")
+SRC = Path(r"C:\dev\_source\villainess-malfoy\art")
 DST = Path(__file__).resolve().parent.parent / "art"
 GREEN_KEY = {"umbridge", "lockhart", "fudge"}  # cast_gen.py 와 같게: 분홍 옷은 초록 키로 뽑았음
 

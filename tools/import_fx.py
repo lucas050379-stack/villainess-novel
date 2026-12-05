@@ -1,5 +1,5 @@
 """결투 이펙트 시트를 몬스터 오픈월드(같은 사용자 게임)에서 가져와 art/fx/*.webp 로.
-C:/dev/tools/sprite-gen/.venv/Scripts/python.exe tools/import_fx.py
+C:/dev/_tools/sprite-gen/.venv/Scripts/python.exe tools/import_fx.py
 시트는 가로 8칸(빔 = 512x128 칸, 나머지 = 128x128 칸). 색은 게임에서 CSS filter 로 바꿈(minigames.js duel).
 """
 from pathlib import Path
